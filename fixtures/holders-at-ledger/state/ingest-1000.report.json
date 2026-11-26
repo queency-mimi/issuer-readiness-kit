@@ -1,0 +1,26 @@
+{
+  "compressedBytes": 154800425,
+  "decodeMsP50": 942.148,
+  "decodeMsP95": 3722.132,
+  "decodeMsTotal": 1309427,
+  "decompressedChanges": 3910778,
+  "fetchMsTotal": 53160,
+  "from": 65289616,
+  "index": {
+    "changesSeen": 3910778,
+    "fileBytes": 1078472704,
+    "first": 65289616,
+    "last": 65290615,
+    "ledgers": 1000,
+    "preimageChecks": 1682236,
+    "preimageMismatches": 0,
+    "unknownBaselines": 0,
+    "versions": 1532203
+  },
+  "ledgers": 1000,
+  "to": 65290615,
+  "transactions": 275814,
+  "wallMs": 3408963,
+  "workers": 4,
+  "writeMsTotal": 3151651
+}

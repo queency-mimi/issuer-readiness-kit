@@ -1,0 +1,8 @@
+{
+  "script": "scripts/capture-resolver-vectors.sh",
+  "capturedAt": "2026-10-31T16:03:40Z",
+  "sources": ["https://api.stellar.expert/explorer/public/ledger/sequence-from-timestamp", "https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/ (HEAD only)"],
+  "network": "public",
+  "ledgers": "see vectors",
+  "notes": "Read-only. No bodies downloaded from the lake."
+}

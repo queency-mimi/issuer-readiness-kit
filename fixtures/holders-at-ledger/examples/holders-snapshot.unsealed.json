@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "HoldersSnapshot",
+  "network": { "name": "public", "passphrase": "Public Global Stellar Network ; September 2015" },
+  "asset": {
+    "type": "classic",
+    "canonical": "TEST:GD7777777777777777777777777777777777777777777777777773DB",
+    "code": "TEST",
+    "issuer": "GD7777777777777777777777777777777777777777777777777773DB",
+    "decimals": 7
+  },
+  "at": { "ledgerSequence": 60559443, "closedAt": "2025-12-31T23:59:56Z", "closedAtUnix": 1767225596 },
+  "holders": [
+    {
+      "address": "BAAAAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4H2TOM",
+      "holderType": "claimable_balance",
+      "balance": "500000",
+      "claimants": [{ "destination": "GAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB7JZX", "predicateXdr": "AAAAAA==" }]
+    },
+    { "address": "CAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB6N4O", "holderType": "contract", "balance": "1000000" },
+    { "address": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF", "holderType": "account", "balance": "5000000", "trustlineFlags": 1 },
+    { "address": "GAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB7JZX", "holderType": "account", "balance": "2500000", "trustlineFlags": 1 },
+    { "address": "LAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB6UWD", "holderType": "liquidity_pool", "balance": "1000000", "poolTotalShares": "3000000" }
+  ],
+  "coverage": {
+    "account": { "included": true, "count": 2, "sum": "7500000" },
+    "contract": { "included": true, "count": 1, "sum": "1000000" },
+    "claimableBalance": { "included": true, "count": 1, "sum": "500000" },
+    "liquidityPool": { "included": true, "count": 1, "sum": "1000000" }
+  },
+  "reconciliation": {
+    "status": "exact",
+    "holdersSum": "10000000",
+    "referenceSupply": "10000000",
+    "referenceMethod": "event_delta",
+    "delta": "0",
+    "checks": [{ "id": "RC-01", "status": "pass" }, { "id": "RC-02", "status": "pass" }]
+  },
+  "provenance": {
+    "note": "SYNTHETIC EXAMPLE. Holder data is invented; ledger 60559443 and its close time are real (Stellar Expert + Galexie, 2026-10-31). Not a capture.",
+    "generator": { "name": "hand-written", "version": "n/a" }
+  }
+}

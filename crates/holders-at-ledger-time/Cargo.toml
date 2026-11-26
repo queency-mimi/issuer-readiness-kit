@@ -1,0 +1,15 @@
+[package]
+name = "sik-holders-at-ledger-time"
+description = "Time to ledger resolution: Stellar Expert primary, lake bisection fallback."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hal_time"
+
+[dependencies]
+hal-core = { workspace = true }
+thiserror = { workspace = true }

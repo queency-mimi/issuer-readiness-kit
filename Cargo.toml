@@ -1,11 +1,19 @@
 [workspace]
 resolver = "2"
-# Filled as the Rust projects move in: holders-at-ledger crates, then token-invariants crates.
+# holders-at-ledger crates (M4); token-invariants crates join in M5.
 # Kept OUT of this workspace (own [workspace], own Cargo.lock), because their soroban-sdk
 # versions cannot share a lockfile with the rest:
 #   fork-test/           soroban-sdk =29.0.1 (holders-at-ledger fork export check)
 #   contracts/rwa-demo/  soroban-sdk 25 + OZ stellar-tokens =0.7.1 (maker-checker demo token)
-members = []
+members = [
+  "crates/holders-at-ledger-core",
+  "crates/holders-at-ledger-time",
+  "crates/holders-at-ledger-sources",
+  "crates/holders-at-ledger-assets",
+  "crates/holders-at-ledger-reconcile",
+  "crates/holders-at-ledger-state",
+  "crates/holders-at-ledger-cli",
+]
 
 [workspace.package]
 version = "0.0.0"
@@ -24,10 +32,31 @@ clap = { version = "4", features = ["derive"] }
 # =28.0.0 is what soroban-env 29.0.x pins (protocol 29); both holders-at-ledger and the
 # token-invariants census already use it.
 stellar-xdr = { version = "=28.0.0", default-features = false, features = ["std", "base64", "serde"] }
+jsonschema = { version = "0.30", default-features = false }
+zstd = { version = "=0.13.4", default-features = false }
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+redb = "2.6"
+base64 = "0.22"
+
+hal-core = { package = "sik-holders-at-ledger-core", path = "crates/holders-at-ledger-core" }
+hal-time = { package = "sik-holders-at-ledger-time", path = "crates/holders-at-ledger-time" }
+hal-sources = { package = "sik-holders-at-ledger-sources", path = "crates/holders-at-ledger-sources" }
+hal-assets = { package = "sik-holders-at-ledger-assets", path = "crates/holders-at-ledger-assets" }
+hal-reconcile = { package = "sik-holders-at-ledger-reconcile", path = "crates/holders-at-ledger-reconcile" }
+hal-state = { package = "sik-holders-at-ledger-state", path = "crates/holders-at-ledger-state" }
 
 # Host binaries (CLI, JSON-RPC server): unwind on panic, keep overflow checks.
 [profile.release]
 overflow-checks = true
+
+# holders-at-ledger: decoding real ledgers in unoptimised code is ~10x slower; optimise the
+# heavy dependencies in dev/test builds so `cargo test` over the lake slice stays quick.
+[profile.dev.package.stellar-xdr]
+opt-level = 2
+[profile.dev.package.redb]
+opt-level = 2
+[profile.dev.package.zstd-sys]
+opt-level = 2
 
 # Soroban wasm builds (token-invariants subjects): build with `--profile release-wasm`.
 [profile.release-wasm]

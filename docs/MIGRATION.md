@@ -49,8 +49,9 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 |---|---|---|
 | `holders-at-ledger/schemas/holders-snapshot.schema.json` | `schemas/holders-at-ledger/` | copied early (M2, dtc-kit reconciliation reads it) |
 | `holders-at-ledger/fixtures/golden/robovac-65290900.*` | `fixtures/holders-at-ledger/golden/` | copied early (M2, dtc-kit reconciliation test) |
-| `holders-at-ledger/crates/{core,time,sources,assets,reconcile,state,cli}` | `crates/holders-at-ledger-{...}`; `cli/src/main.rs` `include_str!` and `sources/src/csv_baseline.rs` fixture path move to `schemas/holders-at-ledger/` and `fixtures/holders-at-ledger/` | planned (M4) |
-| `holders-at-ledger/{fixtures,examples,scripts}` (rest) | `fixtures/holders-at-ledger/`, `scripts/holders-at-ledger/` | planned (M4) |
+| `holders-at-ledger/crates/{core,time,sources,assets,reconcile,state,cli}` | `crates/holders-at-ledger-{...}` (package names `sik-holders-at-ledger-*` and lib names `hal_*` unchanged); `cli/src/main.rs` `include_str!` and `sources/src/csv_baseline.rs` fixture path move to `schemas/holders-at-ledger/` and `fixtures/holders-at-ledger/` | done (M4) |
+| `holders-at-ledger/{fixtures,examples,scripts}` (rest) | `fixtures/holders-at-ledger/` (`examples/` as `fixtures/holders-at-ledger/examples/`), `scripts/holders-at-ledger/` | done (M4) |
+| `holders-at-ledger/Cargo.lock` | root `Cargo.lock`, so every dependency keeps the version it was tested with | done (M4) |
 | `token-invariants/crates/{spec,harness,subject-min,subject-oz,cli,census}` | `crates/token-invariants-{...}`; `cli/src/main.rs` `include_str!` moves to `schemas/token-invariants/` | planned (M5) |
 | `token-invariants/{schemas,fixtures,census,scripts}` | `schemas/token-invariants/`, `fixtures/token-invariants/`, `scripts/token-invariants/` | planned (M5) |
 
@@ -58,7 +59,7 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 
 | Source | Target | Why separate | Status |
 |---|---|---|---|
-| `holders-at-ledger/fork-test` | `fork-test/` | soroban-sdk =29.0.1 | planned (M4) |
+| `holders-at-ledger/fork-test` | `fork-test/` (own `Cargo.lock` and `rust-toolchain.toml` kept) | soroban-sdk =29.0.1 | done (M4) |
 | `maker-checker/contracts/rwa-demo` | `contracts/rwa-demo` (own `Cargo.lock` and `rust-toolchain.toml` kept) | soroban-sdk 25 + OZ =0.7.1 | done (M3) |
 
 ## Web and docs
@@ -66,8 +67,10 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | Source | Target | Status |
 |---|---|---|
 | five `*/web` apps (same stack: Vite 8, React 19, Tailwind v4, kit tokens) | `web/` one console, one section per tool | planned (M19) |
-| `holders-at-ledger/site` (Astro + Starlight) | decide: kit docs site or drop | open |
-| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3) copied; others with their move; links in M7 |
+| `holders-at-ledger/site` (Astro + Starlight) | decide: kit docs site or drop | open (not copied in M4) |
+| `holders-at-ledger/web/test/verify.test.ts` (third, browser-side verifier over `fixtures/explorer/`) | moves with the web console; until then the Rust and Python verifiers cover the same fixtures | planned (M19) |
+| `holders-at-ledger/drafts/` (unsent upstream comment, G-OUTREACH) | stays in the source project; not part of the kit | not moved |
+| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3), holders-at-ledger (M4) copied; token-invariants with its move; links in M7 |
 
 ## Cross-tool links rewritten on the move
 
@@ -81,6 +84,13 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `maker-checker/scripts/lib/world.ts`, `package.json` `contract:*` | `fixtures/wasm/rwa-demo.wasm`, `contracts/rwa-demo` | `fixtures/maker-checker/wasm/rwa-demo.wasm`, `contracts/rwa-demo` at the repo root | done (M3) |
 | `fixtures/maker-checker/capture/capture-auth-entries.ts` (MKR-016 stub) | `../../src/errors.ts`, default out `fixtures/auth-entries` | `../../../packages/maker-checker/src/errors.ts`, `fixtures/maker-checker/auth-entries`; `fixtures/**/*.ts` is now typechecked | done (M3) |
 | both tools' `scripts/lint.ts` | walked the project root | walk the package plus `fixtures/<tool>`, `schemas/<tool>`, `docs/<tool>` (and `contracts/rwa-demo` for maker-checker) under their old relative paths, so every rule still applies to the same files | done (M3) |
+| `crates/holders-at-ledger-cli/src/main.rs` | `include_str!("../../../schemas/holders-snapshot.schema.json")` | `../../../schemas/holders-at-ledger/holders-snapshot.schema.json` | done (M4) |
+| `crates/holders-at-ledger-sources/src/csv_baseline.rs` | `../../fixtures/baseline` | `../../fixtures/holders-at-ledger/baseline` | done (M4) |
+| `crates/holders-at-ledger-cli/tests/smoke.rs` | `schemas/holders-snapshot.schema.json`, `examples/holders-snapshot.example.json` | `schemas/holders-at-ledger/...`, `fixtures/holders-at-ledger/examples/...` (one line re-wrapped by `cargo fmt`) | done (M4) |
+| `crates/holders-at-ledger-state/tests/{slice,batch}.rs` | `fixtures/lake/slice-001` | `fixtures/holders-at-ledger/lake/slice-001` | done (M4) |
+| `fork-test/tests/load_fork.rs` | `../fixtures/fork` | `../fixtures/holders-at-ledger/fork` | done (M4) |
+| `scripts/holders-at-ledger/*` | `cd "$(dirname "$0")/.."`, `fixtures/<x>`, `schemas/`, `examples/` | `cd "$(dirname "$0")/../.."`, `fixtures/holders-at-ledger/<x>`, `schemas/holders-at-ledger/`; provenance these scripts write now names `scripts/holders-at-ledger/...` (provenance already committed keeps the old path). `gen-baseline-fixtures.py` still regenerates the committed baseline fixtures byte for byte | done (M4) |
+| `scripts/holders-at-ledger/check.sh` | whole workspace | the seven `sik-holders-at-ledger-*` packages plus the Python verifier; `scripts/check.sh` runs the Python verifier too | done (M4) |
 
 ## Known doc mismatch carried over (fix in M7)
 

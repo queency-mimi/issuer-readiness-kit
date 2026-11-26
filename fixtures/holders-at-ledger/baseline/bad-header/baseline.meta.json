@@ -1,0 +1,7 @@
+{
+  "asOfLedger": 65289000,
+  "asOfClosedAtUnix": 1793730000,
+  "source": "hubble-csv",
+  "exportedAt": "2026-11-03T00:00:00Z",
+  "query": "SYNTHETIC fixture (scripts/gen-baseline-fixtures.py); not a Hubble export"
+}

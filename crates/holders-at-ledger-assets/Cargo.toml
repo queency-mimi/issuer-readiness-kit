@@ -1,0 +1,17 @@
+[package]
+name = "sik-holders-at-ledger-assets"
+description = "Per-asset-class holder resolvers (trustline, claimable balance, LP shares, SAC, SEP-41)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hal_assets"
+
+[dependencies]
+hal-core = { workspace = true }
+hal-sources = { workspace = true }
+thiserror = { workspace = true }
+stellar-xdr = { workspace = true }

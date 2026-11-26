@@ -1,0 +1,2586 @@
+{
+  "comparedAt": "2026-11-04T00:46:51Z",
+  "comparedAtLedger": 65293391,
+  "countsByType": {
+    "account": {
+      "match": 31,
+      "skipped_changed_after_head": 9
+    },
+    "claimable_balance": {
+      "match": 5,
+      "match_absent": 14
+    },
+    "contract_data": {
+      "match": 22,
+      "match_absent": 13,
+      "skipped_changed_after_head": 4,
+      "unresolved": 1
+    },
+    "liquidity_pool": {
+      "match": 39,
+      "skipped_changed_after_head": 1
+    },
+    "offer": {
+      "local_live_rpc_absent_maybe_removed_after_head": 2,
+      "match": 16,
+      "match_absent": 17,
+      "skipped_changed_after_head": 5
+    },
+    "trustline": {
+      "match": 32,
+      "skipped_changed_after_head": 8
+    }
+  },
+  "indexWindow": [
+    65293142,
+    65293391
+  ],
+  "perType": 40,
+  "rows": [
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293281,
+        "localLiveUntil": null,
+        "localXdrSha": "cf6715034fcfa56c",
+        "rpcLastModified": 65293281,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "cf6715034fcfa56c"
+      },
+      "key": "AAAAAAAAAADKrXemNNNtZfAarA1KEY/JO0gE3ppZL4PQzaytg1XiIw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293354,
+        "localLiveUntil": null,
+        "localXdrSha": "7435c27d5178751f",
+        "rpcLastModified": 65293354,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7435c27d5178751f"
+      },
+      "key": "AAAAAAAAAAAZTPVCL9WXEu3gNc/UkrD113r1AUwKbMATb8FA7Nzecg==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293417
+      },
+      "key": "AAAAAAAAAAAc6w46+GNcFquWuh4hc9jTm7jNb5NwdauniLslZTb+LA==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293434
+      },
+      "key": "AAAAAAAAAABONwClUBejK8xmcoFOWW56/5gem0BesuHdwTwMjcUVRA==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293224,
+        "localLiveUntil": null,
+        "localXdrSha": "9f151d93ff879889",
+        "rpcLastModified": 65293224,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "9f151d93ff879889"
+      },
+      "key": "AAAAAAAAAADjph4NFFlUITf66f1OzIfx+F7HyAatidIOJL2HDK36dA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293423
+      },
+      "key": "AAAAAAAAAACZns+rlU4H0q4lB3zz+kOsGNWytiSRSK1Ny5InZDHlWg==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293349,
+        "localLiveUntil": null,
+        "localXdrSha": "be487d586f25cffa",
+        "rpcLastModified": 65293349,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "be487d586f25cffa"
+      },
+      "key": "AAAAAAAAAABaAMX22Mn88pcyt9cCM3aS2sIqiSYAsO11hs27kuQxMw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293354,
+        "localLiveUntil": null,
+        "localXdrSha": "ee41462e98615d2d",
+        "rpcLastModified": 65293354,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ee41462e98615d2d"
+      },
+      "key": "AAAAAAAAAAAm34Vx4GrZitpjdYuPEMs2iQ8U6YXDDGl8Vr066ehwEw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293426
+      },
+      "key": "AAAAAAAAAABAHCLkJlrRqW8mr2NuSWbqot1ETL5LU+eO4BFvz4tDQw==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293418
+      },
+      "key": "AAAAAAAAAABAxZcuYKDRC29ABaP5b8ez+oYNvIyr1QyfZEJanaNb8w==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293427
+      },
+      "key": "AAAAAAAAAADfAWhEEfsFXw1bGIO8NHiCuR30mkTsnQuHuTsK8YuUZw==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293421
+      },
+      "key": "AAAAAAAAAADuaeMi+ancs1Cue6aNzxeBFZPodvCgmivHMX/z5UDFtg==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293224,
+        "localLiveUntil": null,
+        "localXdrSha": "0d710a904eca1025",
+        "rpcLastModified": 65293224,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "0d710a904eca1025"
+      },
+      "key": "AAAAAAAAAAAbXeKQi63qleL4QyQWJkH5SAlXB8DRAdI/Q9d1rUdHAQ==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293219,
+        "localLiveUntil": null,
+        "localXdrSha": "7bda71abbc6fb778",
+        "rpcLastModified": 65293219,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7bda71abbc6fb778"
+      },
+      "key": "AAAAAAAAAADayYbyYvod46IgVXEE4FU5INbW1UvgTuHcyVcKMyiAUw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293307,
+        "localLiveUntil": null,
+        "localXdrSha": "19370ce47a6331c0",
+        "rpcLastModified": 65293307,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "19370ce47a6331c0"
+      },
+      "key": "AAAAAAAAAAAOKoxHoYvRV1Vg95DN66quzNWC9uhGMM2z5RkQC0Xt7Q==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293237,
+        "localLiveUntil": null,
+        "localXdrSha": "a50d0b8205523184",
+        "rpcLastModified": 65293237,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a50d0b8205523184"
+      },
+      "key": "AAAAAAAAAAA9Yt1An2//QzcKf51fRV8UD2tC+5EMQyiuOA+LRIIHsw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293375,
+        "localLiveUntil": null,
+        "localXdrSha": "8b814c62b0f4c3b6",
+        "rpcLastModified": 65293375,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "8b814c62b0f4c3b6"
+      },
+      "key": "AAAAAAAAAACmvtKp2my4GcJ2NhaJddvaS3q90KzyEpUONkaRUu16bA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293361,
+        "localLiveUntil": null,
+        "localXdrSha": "1f73e5623dca0105",
+        "rpcLastModified": 65293361,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "1f73e5623dca0105"
+      },
+      "key": "AAAAAAAAAABTsipYEK+2pLE+uIO3H0oTK7Rhun2UxF0z767RwWuqyQ==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293334,
+        "localLiveUntil": null,
+        "localXdrSha": "2aa6f91758858e75",
+        "rpcLastModified": 65293334,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "2aa6f91758858e75"
+      },
+      "key": "AAAAAAAAAACh41wsj6j7IXAOMim5d5IkQ58YGIfy7PitA/nsvEomjw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293172,
+        "localLiveUntil": null,
+        "localXdrSha": "70afeefb4a78ab03",
+        "rpcLastModified": 65293172,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "70afeefb4a78ab03"
+      },
+      "key": "AAAAAAAAAABMQ6exlt2KM2AqoKepEhpooq93tB+5ZCZDVjybfgJu6g==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293351,
+        "localLiveUntil": null,
+        "localXdrSha": "cd27314078701df5",
+        "rpcLastModified": 65293351,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "cd27314078701df5"
+      },
+      "key": "AAAAAAAAAADdT8N/Izxc8t8bDiY2YQP82soBEFWtW82wgqMiiFqNBg==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293365,
+        "localLiveUntil": null,
+        "localXdrSha": "b3e9ba6a6c848952",
+        "rpcLastModified": 65293365,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b3e9ba6a6c848952"
+      },
+      "key": "AAAAAAAAAACfHBghRZU3RuzJIdT4Mu3rUvOpTprAYO1+LgkKLVXwaA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293388,
+        "localLiveUntil": null,
+        "localXdrSha": "149f94f32bb7d333",
+        "rpcLastModified": 65293388,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "149f94f32bb7d333"
+      },
+      "key": "AAAAAAAAAAC4jgEXV0LaNvl8SKYbijgnmvegSbFIFhq4vzHL5MnGqw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293418
+      },
+      "key": "AAAAAAAAAAC4N4XA8sPPHU0ADh27fl5uzwuQv/cktCQn7mJNBwNQuw==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293178,
+        "localLiveUntil": null,
+        "localXdrSha": "5d4368b2cabb173b",
+        "rpcLastModified": 65293178,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "5d4368b2cabb173b"
+      },
+      "key": "AAAAAAAAAAAUOwkURBLAwFtHlNXn2Y3z1iR08NR2tev4V8lCImLLpA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293152,
+        "localLiveUntil": null,
+        "localXdrSha": "bd5961f8e58ffddd",
+        "rpcLastModified": 65293152,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "bd5961f8e58ffddd"
+      },
+      "key": "AAAAAAAAAAA7ozXRigmstWjFfzgwH+rFAaGVo4AjEU+E1E58TXXW4Q==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293316,
+        "localLiveUntil": null,
+        "localXdrSha": "4b3d82292eb10bf9",
+        "rpcLastModified": 65293316,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "4b3d82292eb10bf9"
+      },
+      "key": "AAAAAAAAAAAmfFuy5ZUomJs3wwEQDyda4qYvrMW1F2tMqXfrdsdzFg==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293359,
+        "localLiveUntil": null,
+        "localXdrSha": "be8575700949a18a",
+        "rpcLastModified": 65293359,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "be8575700949a18a"
+      },
+      "key": "AAAAAAAAAAA95pz2dIUn/WwuoODQTOnY7d57YXLGtN4fnIs36iJ2FA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293244,
+        "localLiveUntil": null,
+        "localXdrSha": "891c86e86985c5ac",
+        "rpcLastModified": 65293244,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "891c86e86985c5ac"
+      },
+      "key": "AAAAAAAAAABE5XVo5drjBQK5N+6yrQ/KL1NDZydXx5IweXDC4YIs/A==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293292,
+        "localLiveUntil": null,
+        "localXdrSha": "144dae2a493fde81",
+        "rpcLastModified": 65293292,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "144dae2a493fde81"
+      },
+      "key": "AAAAAAAAAACkcysn0fJITi4ihRYeIbkT2mripkI809fieA23Cdl1vQ==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293298,
+        "localLiveUntil": null,
+        "localXdrSha": "cc02b28d04f153d8",
+        "rpcLastModified": 65293298,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "cc02b28d04f153d8"
+      },
+      "key": "AAAAAAAAAADeCqdjys6pc28xr44p/iHFwZbV3ZMs8O33ziSBxQcvMg==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293359,
+        "localLiveUntil": null,
+        "localXdrSha": "52cfa9459c4081ef",
+        "rpcLastModified": 65293359,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "52cfa9459c4081ef"
+      },
+      "key": "AAAAAAAAAACPNHfXGck45PZWhIK6RVTPlUxoDtOev0fcOxQXlI1RFw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293159,
+        "localLiveUntil": null,
+        "localXdrSha": "390a12ef8da823cc",
+        "rpcLastModified": 65293159,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "390a12ef8da823cc"
+      },
+      "key": "AAAAAAAAAACEbVuW+eoy+3Azi6RacI2KDlHnW4qJ3e6PWGaD3XkNCw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293385,
+        "localLiveUntil": null,
+        "localXdrSha": "7d8163c89dae9702",
+        "rpcLastModified": 65293385,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7d8163c89dae9702"
+      },
+      "key": "AAAAAAAAAABLUF+0I9r7alhheyuafhbURQnE0dE+aarNClg03kKpHQ==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293387,
+        "localLiveUntil": null,
+        "localXdrSha": "59a6f11922ee3e19",
+        "rpcLastModified": 65293387,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "59a6f11922ee3e19"
+      },
+      "key": "AAAAAAAAAAAuv0fWqx9AvS+brZYjtI7OMsv/lahq0Q98s38Pyc6bpA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293365,
+        "localLiveUntil": null,
+        "localXdrSha": "ccd2070bd96518c1",
+        "rpcLastModified": 65293365,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ccd2070bd96518c1"
+      },
+      "key": "AAAAAAAAAADtkOu/Yruv9hrhR4D+vgGPTR+bUwvRroUjERopI85sHA==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293154,
+        "localLiveUntil": null,
+        "localXdrSha": "305743c7e40d8847",
+        "rpcLastModified": 65293154,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "305743c7e40d8847"
+      },
+      "key": "AAAAAAAAAACqEwFYUezTWqoaQ/nalquRs+zSnn5CnfdG8qWRwCOE2g==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293430
+      },
+      "key": "AAAAAAAAAADo0W4jtLQ0bUJXRNPxKuO1dUHlx5Vlc/qrsJS8c+tTEA==",
+      "type": "account",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293353,
+        "localLiveUntil": null,
+        "localXdrSha": "b8721381c433ccc7",
+        "rpcLastModified": 65293353,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b8721381c433ccc7"
+      },
+      "key": "AAAAAAAAAADYpjjqViXKzOER+TzdpS/Yr6hg+gmV+aHfkxJUUW4ymw==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293220,
+        "localLiveUntil": null,
+        "localXdrSha": "0288cd73dbfb96a3",
+        "rpcLastModified": 65293220,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "0288cd73dbfb96a3"
+      },
+      "key": "AAAAAAAAAADYz86MMEYbvI4HMeGLX5TbMZfJ7oTVehMZjm0RKEvrrg==",
+      "type": "account",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAAbdiwdZRfVsXgx7zNGtaa0J9/TOd1LUki3J1zLOFalCw==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293260,
+        "localLiveUntil": null,
+        "localXdrSha": "96836cc5154e94a2",
+        "rpcLastModified": 65293260,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "96836cc5154e94a2"
+      },
+      "key": "AAAABAAAAAAG9HEsg0CB9VRyc1m2xrNs4PSeceNCpOY9IvnB1mHNUg==",
+      "type": "claimable_balance",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAADMmYZ8J+ZkJY+44JVXWvry7a2KengmtdAqFesigTbT6g==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAABZSPl+VikE+RlzKzrwQ+s3rIsdnDSAxSFsB+4J6lT5eQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293384,
+        "localLiveUntil": null,
+        "localXdrSha": "45b2bcb7a2f8550f",
+        "rpcLastModified": 65293384,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "45b2bcb7a2f8550f"
+      },
+      "key": "AAAABAAAAAAFKsn5GLoDZML+cp7P9U5BfZ9WqKfOVfw/Ky5FkQCa/Q==",
+      "type": "claimable_balance",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAA1S3TOwX5/B8RX5wytO6ZBbDXCUEA3VJBEbqjLE3idwQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAADLuR4B9PEOaZACSQQm55SArVsgnfmF+T6bU5VthltjaQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAABVg3JF0irUFcGw/Ace4lS1tz1AZLP9S2MmhpOIqIr/8A==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293152,
+        "localLiveUntil": null,
+        "localXdrSha": "ef1c7ad21a1b763f",
+        "rpcLastModified": 65293152,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ef1c7ad21a1b763f"
+      },
+      "key": "AAAABAAAAAAx/+/8qfQ0roLsLsQqbxAvQHP7kYJJpsZ2uRN7BIomyw==",
+      "type": "claimable_balance",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAACkgSalIfFrSWQndEQgZVv2CPosAnWd6QQDJ53MefY/wQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293243,
+        "localLiveUntil": null,
+        "localXdrSha": "a4ddd9ca7952b751",
+        "rpcLastModified": 65293243,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a4ddd9ca7952b751"
+      },
+      "key": "AAAABAAAAAB8meU96PrPZt+o9lU6wFxExP1MC9MgwoocJCIE/09YBw==",
+      "type": "claimable_balance",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAB55AcgmspGS06eVk/Vsm/9h0mp9RVZaWXRBuA7evqwIg==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAAhfs2wXTu6iUd3A4Fi+X6thiUxXUB2JGoiElYQLmeliQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAA7sk8Q/slT1ZYPCJEIjUlhl0rm9poPijDsD/gBi76+AA==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAADCfyoyeTDI6LpWqIwOvLbPsF0LdoJdevEqONaf6/A+nQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAAwVhz2jv4ENxpzEuVkFe/xOZIV5utCKlWUGNW1rIAaXQ==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAAVx6wAHXPq3jfC4UFEAf7pwUCMOkxIUrW6e3ARf2TvCA==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABAAAAAB4HJBQX5Yax9v7QqSEVByH/E30waJwJPtwuIY5lgh4+w==",
+      "type": "claimable_balance",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293279,
+        "localLiveUntil": null,
+        "localXdrSha": "8f354c097b43df13",
+        "rpcLastModified": 65293279,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "8f354c097b43df13"
+      },
+      "key": "AAAABAAAAACbExe2prxZ+q+ToMLmoojwEfLl4IfAN0xyUsU6uP95Tw==",
+      "type": "claimable_balance",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293241,
+        "localLiveUntil": 65310520,
+        "localXdrSha": "71b25c212d3fed62",
+        "rpcLastModified": 65293241,
+        "rpcLiveUntil": 65310520,
+        "rpcXdrSha": "71b25c212d3fed62"
+      },
+      "key": "AAAABgAAAAFrdK3bR2NZt7YvFHaxH2pDVbn09te6kyXBTycDqLXrfQAAABUgpsJ4D/3h9AAAAAA=",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAG37ckieQYzlHg1U7Fol8+QCmmqUlF/Yv4ajAESHPhSMAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293408
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAEaBQ/VK+e/49l1DDiFi2AUKcsXeJzHh5zj4HluIwzzZAAAAAwADBCgAAAAA",
+      "type": "contract_data",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293235,
+        "localLiveUntil": 65310514,
+        "localXdrSha": "9f2b95f26aa12382",
+        "rpcLastModified": 65293235,
+        "rpcLiveUntil": 65310514,
+        "rpcXdrSha": "9f2b95f26aa12382"
+      },
+      "key": "AAAABgAAAAAAAAAA2K5Z7V+1okkVJWRWK4A37Cp3+jv59D8jcQz7q4ukFJsAAAAVcdXpkuzlC8kAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAADAwJMcrHiL6zszwluV63gMruuEWtx4omaa6KpPXZeweAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293217,
+        "localLiveUntil": 65310451,
+        "localXdrSha": "9a910aeb527c958f",
+        "rpcLastModified": 65293217,
+        "rpcLiveUntil": 65310451,
+        "rpcXdrSha": "9a910aeb527c958f"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAAWabnz2+tWcxOtEv1x0zPgdk1jHo5/f4gMEy7vbldFIAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293304,
+        "localLiveUntil": 65310583,
+        "localXdrSha": "071fc32a39517fab",
+        "rpcLastModified": 65293304,
+        "rpcLiveUntil": 65310583,
+        "rpcXdrSha": "071fc32a39517fab"
+      },
+      "key": "AAAABgAAAAAAAAAAzcAD8dSmXzGZMHheLgpwO4bKhS+SXoSm2Cqyl3lHAVMAAAAVF+DUB6ErKGIAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAFDLlZYVZhN3FwM3oloDjZhf2AzZZTxdEJfrwGsldePiAAAAAwADBB8AAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293236,
+        "localLiveUntil": 65310515,
+        "localXdrSha": "00dce0c14eced7dc",
+        "rpcLastModified": 65293236,
+        "rpcLiveUntil": 65310515,
+        "rpcXdrSha": "00dce0c14eced7dc"
+      },
+      "key": "AAAABgAAAAAAAAAAE7e/DbKXB4osp0QmaaByWv3N5OXpTGTBYZz3TP/k0QAAAAAVTybz/Fghx6sAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293290,
+        "localLiveUntil": 68310579,
+        "localXdrSha": "135170d0e2625e9b",
+        "rpcLastModified": 65293290,
+        "rpcLiveUntil": 68310579,
+        "rpcXdrSha": "135170d0e2625e9b"
+      },
+      "key": "AAAABgAAAAHIHtykzda/lfQPS8uOJ4y188IoUPddWkpoSb/wK4D5+QAAABQAAAAB",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293396
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAACoiLMcC4QIrec190LLP5Dp5HvB2mTc9l4COdOkLqL4SAAAAAwADBCgAAAAA",
+      "type": "contract_data",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293168,
+        "localLiveUntil": 65310447,
+        "localXdrSha": "8078802853ba15b1",
+        "rpcLastModified": 65293168,
+        "rpcLiveUntil": 65310447,
+        "rpcXdrSha": "8078802853ba15b1"
+      },
+      "key": "AAAABgAAAAAAAAAACVRLngBCjKmVGNr7HqnS8yGkThjy2+KYt8JfB8FfTdkAAAAVRYBnR4uJrmEAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293236,
+        "localLiveUntil": 65310515,
+        "localXdrSha": "9d0737098ba7f93d",
+        "rpcLastModified": 65293236,
+        "rpcLiveUntil": 65310515,
+        "rpcXdrSha": "9d0737098ba7f93d"
+      },
+      "key": "AAAABgAAAAAAAAAAHKMf6v9dlaU9x3W2MfNbzKYRXPIOJVKrNUGJhr5Yu2kAAAAVPmNpUWjqTWsAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293184,
+        "localLiveUntil": 65310463,
+        "localXdrSha": "3cd34b3eb2b64554",
+        "rpcLastModified": 65293184,
+        "rpcLiveUntil": 65310463,
+        "rpcXdrSha": "3cd34b3eb2b64554"
+      },
+      "key": "AAAABgAAAAAAAAAAXXrOBebg6TyfWEGjzCm0F3N9bGr+Epgz7L69llbsQ18AAAAVI8ligErTCTcAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAALFvq7RrGJxosmzKkoSM1WGa1pJaX3bOyabAF2MrUIN8AAAAAwADBB4AAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293396
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAGWnhMyVVMGPxXYTuBdT10FLUrh6Ma5dI5T9ZH9ehpUPAAAAAwADBCgAAAAA",
+      "type": "contract_data",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAAju+BqUv4DR0HM/S+41rqHIIGnAANxeeN/Cz3Rpp6hDAAAAAwADBBoAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293273,
+        "localLiveUntil": 65310518,
+        "localXdrSha": "88307fc9cf48d45c",
+        "rpcLastModified": 65293273,
+        "rpcLiveUntil": 65310518,
+        "rpcXdrSha": "88307fc9cf48d45c"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAKPkWlFYdt99lchC9OkBUTc+PiR2gSb+7Lkak8FW/eI5AAAAAwADBCYAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAKNPvSPta4MOuMW63y6xGbFoZ9RkZ1V2HQiA9L0Ut67/AAAAAwADBCMAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAKCYul6XcGaLG2RCjN+5wvTtbJ7Zsi1wNLkjJWQA1BrPAAAAAwADBB0AAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAANYUx/TmS2bjLn/GB86iKnJq8QRVeJPbRCzjvrsvlRnPAAAAAwADBBYAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293238,
+        "localLiveUntil": 65310517,
+        "localXdrSha": "35e03acf43f1cf7c",
+        "rpcLastModified": 65293238,
+        "rpcLiveUntil": 65310517,
+        "rpcXdrSha": "35e03acf43f1cf7c"
+      },
+      "key": "AAAABgAAAAAAAAAAyQE6NWlypGCEX3dO//R1zXZrrcIims/gX5wZqzF9Pz8AAAAVKBr7U43M6vYAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAJ9Azh7dEw/mdvdJXDsa2104t29c5Ub42u3AKNfAZcemAAAAAwADBBoAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293204,
+        "localLiveUntil": 65310453,
+        "localXdrSha": "491489b51e1f148d",
+        "rpcLastModified": 65293204,
+        "rpcLiveUntil": 65310453,
+        "rpcXdrSha": "491489b51e1f148d"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAADXTbS4krzUBtShV+PTlJqKT/nq8C8ZxQXP+Kb6aaalWAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293237,
+        "localLiveUntil": 65310516,
+        "localXdrSha": "d15cd955320ede63",
+        "rpcLastModified": 65293237,
+        "rpcLiveUntil": 65310516,
+        "rpcXdrSha": "d15cd955320ede63"
+      },
+      "key": "AAAABgAAAAAAAAAAzUTN0P2RXqHbHjoScj/9qVJBZnuRFTrf8/7yYsWK+BYAAAAVfQ1bkZW4ZtwAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293401
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAPM88eDOon9DmonuWiS3hz2+O8rgjj/55MOGQMVzshMqAAAAAwADBCgAAAAA",
+      "type": "contract_data",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293300,
+        "localLiveUntil": 65310579,
+        "localXdrSha": "5af833ca80ebab37",
+        "rpcLastModified": 65293300,
+        "rpcLiveUntil": 65310579,
+        "rpcXdrSha": "5af833ca80ebab37"
+      },
+      "key": "AAAABgAAAAAAAAAA5Yr51BTAWF7r2xGb42WOzKg+gwYf1XliOu4Ij00G4cAAAAAVKhxw9YZYWZcAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293242,
+        "localLiveUntil": 65310521,
+        "localXdrSha": "91afc7425418015a",
+        "rpcLastModified": 65293242,
+        "rpcLiveUntil": 65310521,
+        "rpcXdrSha": "91afc7425418015a"
+      },
+      "key": "AAAABgAAAAAAAAAAlpcXB6Ga1J8fsAPSjFb3L5BmOqlzP3loKap8Z1TogxcAAAAVO6izD9o7vyAAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293268,
+        "localLiveUntil": 65310518,
+        "localXdrSha": "38e34472bedf7542",
+        "rpcLastModified": 65293268,
+        "rpcLiveUntil": 65310518,
+        "rpcXdrSha": "38e34472bedf7542"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAGvkB/msI4dsE8wAPRbP2qBK/br50iJI/pdNon4+7+FWAAAAAwADBCYAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293205,
+        "localLiveUntil": 65310454,
+        "localXdrSha": "ce983d4465a8774a",
+        "rpcLastModified": 65293205,
+        "rpcLiveUntil": 65310454,
+        "rpcXdrSha": "ce983d4465a8774a"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAMJyOBt8ADHtROFVpXQgD1ibAg4hCDJ43LCKJVgC0YiBAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293173,
+        "localLiveUntil": 65310452,
+        "localXdrSha": "d4050566cf797515",
+        "rpcLastModified": 65293173,
+        "rpcLiveUntil": 65310452,
+        "rpcXdrSha": "d4050566cf797515"
+      },
+      "key": "AAAABgAAAAAAAAAA/wYgPsAVtxEn4OIJy4DSixpaPz60TmYKk2jpBldAB2oAAAAVIvx+9FvTzowAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAANpTKixEm3p34JQdGNGioiKurTFmBDqyGQ6p0CUW8bM3AAAAAwADBCMAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293207,
+        "localLiveUntil": 65310446,
+        "localXdrSha": "80be3f42f2384c53",
+        "rpcLastModified": 65293207,
+        "rpcLiveUntil": 65310446,
+        "rpcXdrSha": "80be3f42f2384c53"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAPqopnEruybyJkh4Ll+BgxxBTxgxjJf7vt/YnOVzm2ItAAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAHjVBEzwulDGb4Op7aNxio5yGwYE51mRZqSHF8e74TgOAAAAAwADBBwAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAGSdNLBYloRu8DcKF4t1fu+MfJSp0iF98w5eb7GKrZthAAAAAwADBCEAAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293365,
+        "localLiveUntil": 65310644,
+        "localXdrSha": "7824ef5b6076818c",
+        "rpcLastModified": 65293365,
+        "rpcLiveUntil": 65310644,
+        "rpcXdrSha": "7824ef5b6076818c"
+      },
+      "key": "AAAABgAAAAAAAAAAOlmJgdnVJtW8GMzpS3+zJopuH4KfLtxd/4lSEOTtYEIAAAAVDgySEUloim0AAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293221,
+        "localLiveUntil": 65310455,
+        "localXdrSha": "6ba957a3ac9fe08e",
+        "rpcLastModified": 65293221,
+        "rpcLiveUntil": 65310455,
+        "rpcXdrSha": "6ba957a3ac9fe08e"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAIvLdfBVpgJmkTCvjXOm6AdMOdELPNg/W2HDYJZFFtG4AAAAAwADBCUAAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": true,
+        "localLastModified": 65293368,
+        "localLiveUntil": 65310647,
+        "localXdrSha": "0e27b7b86c828924",
+        "rpcLastModified": 65293368,
+        "rpcLiveUntil": 65310647,
+        "rpcXdrSha": "0e27b7b86c828924"
+      },
+      "key": "AAAABgAAAAAAAAAAmPgtclzvEsNa3gs5iTXfS7oS13wcylemJ1f2oudENlsAAAAVfWUyehxcxJ8AAAAA",
+      "type": "contract_data",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "reason": "TTL unchanged in the window and the upstream returned no liveUntilLedgerSeq"
+      },
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAAFzYS3R+50fwxpSaVe8rKH1ffSN6LgBub57sb1Z5tDXKAAAAAwADBCQAAAAA",
+      "type": "contract_data",
+      "verdict": "unresolved"
+    },
+    {
+      "detail": {},
+      "key": "AAAABgAAAAHX/kS9CvEdYCsQkfL0ofTfIS1ETQMh6jKts8wcu6sKBAAAABAAAAABAAAAAwAAAA8AAAAEUGFpbAAAABIAAAAAAAAAACSeDNcmx3oZ5UPSZBCceDhVSpezPHQj6uiTlWhxs/KzAAAAAwADBB8AAAAA",
+      "type": "contract_data",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293151,
+        "localLiveUntil": null,
+        "localXdrSha": "ee72565609b4cc76",
+        "rpcLastModified": 65293151,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ee72565609b4cc76"
+      },
+      "key": "AAAABQTcCJ5bB/bUdii3zJPmJQmyFSHrrkoAfKiXiM0o/9Bw",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293152,
+        "localLiveUntil": null,
+        "localXdrSha": "1d5b7d46a3be45a4",
+        "rpcLastModified": 65293152,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "1d5b7d46a3be45a4"
+      },
+      "key": "AAAABQHxWA/t0zFC8lVaguk5REogOz9h/ZflE52JoLA0MVou",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293174,
+        "localLiveUntil": null,
+        "localXdrSha": "42e3067da04086b1",
+        "rpcLastModified": 65293174,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "42e3067da04086b1"
+      },
+      "key": "AAAABbmCVrGbTw8PV8bG+4wSGUiF+kyIuJ4W9RMWj6n74LRl",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293287,
+        "localLiveUntil": null,
+        "localXdrSha": "030e40aa6675f6c6",
+        "rpcLastModified": 65293287,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "030e40aa6675f6c6"
+      },
+      "key": "AAAABTED2RBAQEzx98bYBQx8mk22k4r/P/OSVig26g4tuCUQ",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293171,
+        "localLiveUntil": null,
+        "localXdrSha": "1cc806581c83ef1b",
+        "rpcLastModified": 65293171,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "1cc806581c83ef1b"
+      },
+      "key": "AAAABWDk5tR7Bu9GM3lb/Ge+QTXm7ck66DK0/SGlMIgxWv+J",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293154,
+        "localLiveUntil": null,
+        "localXdrSha": "879164f7b416f469",
+        "rpcLastModified": 65293154,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "879164f7b416f469"
+      },
+      "key": "AAAABZPTPb/JL2gEL7W2mwUSC8h5THUhN96NTGmF9JCUOdJ/",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293321,
+        "localLiveUntil": null,
+        "localXdrSha": "a68176c08928464d",
+        "rpcLastModified": 65293321,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a68176c08928464d"
+      },
+      "key": "AAAABbMeLdbls1mAqRVp9X4jlpD7LsouUlVq6pLbF0W6mvWm",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293157,
+        "localLiveUntil": null,
+        "localXdrSha": "372b0af2e0663ac3",
+        "rpcLastModified": 65293157,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "372b0af2e0663ac3"
+      },
+      "key": "AAAABWzkXsB8JanduvonmbtacEwhiGKtYQZidqP0YGrMmzDH",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293247,
+        "localLiveUntil": null,
+        "localXdrSha": "7c16e49f4607ebd4",
+        "rpcLastModified": 65293247,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7c16e49f4607ebd4"
+      },
+      "key": "AAAABXA6Vh54wrgL2gNHTeOOE/ZP+QvQ8JO96nvEMsa2JyTs",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293242,
+        "localLiveUntil": null,
+        "localXdrSha": "a85fbc0e409aae71",
+        "rpcLastModified": 65293242,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a85fbc0e409aae71"
+      },
+      "key": "AAAABerpNUzdxAgi2k/d65/fpD78Sqy2TpzWQl9sSpDocEXO",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293178,
+        "localLiveUntil": null,
+        "localXdrSha": "ed23b7fc0920a6b4",
+        "rpcLastModified": 65293178,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ed23b7fc0920a6b4"
+      },
+      "key": "AAAABbH4ePCRFRCOYkVZ8zuzZckIL7rXMAF6iJU5RwZsi6EX",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293311,
+        "localLiveUntil": null,
+        "localXdrSha": "16455066a4ff024e",
+        "rpcLastModified": 65293311,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "16455066a4ff024e"
+      },
+      "key": "AAAABfrXTzE9pu3YogLgkOVnh8bhJdrXl7uhpZk+J4aNs57i",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293167,
+        "localLiveUntil": null,
+        "localXdrSha": "eb9e5b862470eb83",
+        "rpcLastModified": 65293167,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "eb9e5b862470eb83"
+      },
+      "key": "AAAABaeeM6L8JUeNPvpGX6qUeZh8gb7o3Jd+pb+VIla4RPF7",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293232,
+        "localLiveUntil": null,
+        "localXdrSha": "b686ac682cc8fb93",
+        "rpcLastModified": 65293232,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b686ac682cc8fb93"
+      },
+      "key": "AAAABWZNUSlWtt8tgzc++JC3lZhjHKudgiu5qtsrcY/JQ4+l",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293153,
+        "localLiveUntil": null,
+        "localXdrSha": "02c05259872f3026",
+        "rpcLastModified": 65293153,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "02c05259872f3026"
+      },
+      "key": "AAAABSb6q0UFxg5iFtK1HNwCocR9UR6RGxFQHnw9Hvl4z1kC",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293170,
+        "localLiveUntil": null,
+        "localXdrSha": "3c3cdef4fdb36e30",
+        "rpcLastModified": 65293170,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "3c3cdef4fdb36e30"
+      },
+      "key": "AAAABcrtwx8cselF0wIXyRGs3NPjjsvkK1NSHL5Lm6OL3MiD",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293302,
+        "localLiveUntil": null,
+        "localXdrSha": "fe52d5e38868fb95",
+        "rpcLastModified": 65293302,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "fe52d5e38868fb95"
+      },
+      "key": "AAAABS3JRIxAU3OQy6x+mlv2R+GPYsG5wZMvsPsSmgqPzZkv",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293309,
+        "localLiveUntil": null,
+        "localXdrSha": "2346a6399ad0376d",
+        "rpcLastModified": 65293309,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "2346a6399ad0376d"
+      },
+      "key": "AAAABXG2k5nCJl90cMp80gkY1QRCOkwCPLDQor868JJflwmz",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293152,
+        "localLiveUntil": null,
+        "localXdrSha": "4badef750bebae7b",
+        "rpcLastModified": 65293152,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "4badef750bebae7b"
+      },
+      "key": "AAAABVwRv8IHRE2KwVbWAzlALETVIO1a17/gJHSyXTiGEVVZ",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293205,
+        "localLiveUntil": null,
+        "localXdrSha": "9653a4f4ae592301",
+        "rpcLastModified": 65293205,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "9653a4f4ae592301"
+      },
+      "key": "AAAABYKGJbGKbG8vEaqb7Q1+GfVFeajdi5WABpw6cR310+4K",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293310,
+        "localLiveUntil": null,
+        "localXdrSha": "a48a3af8e19c5f08",
+        "rpcLastModified": 65293310,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a48a3af8e19c5f08"
+      },
+      "key": "AAAABU0HpT35saXngZ3fQCwadeTcQymuv+xsWEMXNqNDDAdY",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293189,
+        "localLiveUntil": null,
+        "localXdrSha": "3d2f7d53e29b8dc3",
+        "rpcLastModified": 65293189,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "3d2f7d53e29b8dc3"
+      },
+      "key": "AAAABQgNHpYVUozXgQincXkhuL/7wRawANobN5HER14vqRi7",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293387,
+        "localLiveUntil": null,
+        "localXdrSha": "dc8dbaad8d6c1523",
+        "rpcLastModified": 65293387,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "dc8dbaad8d6c1523"
+      },
+      "key": "AAAABY9rHMo93/05jWZ//2x0DXbKVx6RflJPVjscOveXBcwJ",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293298,
+        "localLiveUntil": null,
+        "localXdrSha": "a26ceb55813bc513",
+        "rpcLastModified": 65293298,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a26ceb55813bc513"
+      },
+      "key": "AAAABRwvseBOG15H1ZM4GaQt/3XYsN1sJArgc21CYxSDX4mT",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293169,
+        "localLiveUntil": null,
+        "localXdrSha": "4785ec3c48fb32b6",
+        "rpcLastModified": 65293169,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "4785ec3c48fb32b6"
+      },
+      "key": "AAAABYK3hL/5xAtJzO/G9N+gvO37BfOUFJLbjOyQTcw2oyjs",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293295,
+        "localLiveUntil": null,
+        "localXdrSha": "a0e3826dd365026d",
+        "rpcLastModified": 65293295,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a0e3826dd365026d"
+      },
+      "key": "AAAABTT0cSMdL5c3G+joSh1yS/MIITNZJHvko7n6xE1fuCdQ",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293424
+      },
+      "key": "AAAABR6f432P3Xj8tGgvE0ho8qBp/MlFiIbjMc1pCQOAQEY2",
+      "type": "liquidity_pool",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293287,
+        "localLiveUntil": null,
+        "localXdrSha": "7d0a4e0dc368eb16",
+        "rpcLastModified": 65293287,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7d0a4e0dc368eb16"
+      },
+      "key": "AAAABX0I3cb1KIgaWv+D1RJKUsqhL5dcGU8Njeif0vHF6Fkd",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293156,
+        "localLiveUntil": null,
+        "localXdrSha": "3cbc9663ecef26df",
+        "rpcLastModified": 65293156,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "3cbc9663ecef26df"
+      },
+      "key": "AAAABXTKpqm8+fnmrER53nrj1bNbOuH2SSV/ed6xF4s7JcXI",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293245,
+        "localLiveUntil": null,
+        "localXdrSha": "31563127e505198a",
+        "rpcLastModified": 65293245,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "31563127e505198a"
+      },
+      "key": "AAAABQRnzllf8Sas0MUQlkxROsBgUzEoIN2XrYP9tlH5SINj",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293161,
+        "localLiveUntil": null,
+        "localXdrSha": "885ed64e3de9c535",
+        "rpcLastModified": 65293161,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "885ed64e3de9c535"
+      },
+      "key": "AAAABes5hTwR+cksl4E/CLp3Fm9b8ZYxdOqMTxFTDHYA0d/4",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293350,
+        "localLiveUntil": null,
+        "localXdrSha": "344b61903725951f",
+        "rpcLastModified": 65293350,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "344b61903725951f"
+      },
+      "key": "AAAABWJfF88HigoQ8UOae74YH6diHr6mNINKc02aOEYDOePP",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293257,
+        "localLiveUntil": null,
+        "localXdrSha": "62ab1966d201f27e",
+        "rpcLastModified": 65293257,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "62ab1966d201f27e"
+      },
+      "key": "AAAABbvQ8DGvgMPQnzNDrFbYfsDIf38aM3HOLCEnsWqD2xvv",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293179,
+        "localLiveUntil": null,
+        "localXdrSha": "55c033e4ce6fbdba",
+        "rpcLastModified": 65293179,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "55c033e4ce6fbdba"
+      },
+      "key": "AAAABYvMtGYZrQS3mxj+jzSUMtOhDoMX/TFbANXbyvxkw5db",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293171,
+        "localLiveUntil": null,
+        "localXdrSha": "864d2c0cd5f94b3a",
+        "rpcLastModified": 65293171,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "864d2c0cd5f94b3a"
+      },
+      "key": "AAAABcwDLtNUMUOO/l10zvo0934aSTB4tC+PUzgafJkEvV29",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293235,
+        "localLiveUntil": null,
+        "localXdrSha": "b9a899735eaca426",
+        "rpcLastModified": 65293235,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b9a899735eaca426"
+      },
+      "key": "AAAABWhT0IsV3bDKKvkCXF13xT8soFqEyiNIKP5fl3mFWKFJ",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293187,
+        "localLiveUntil": null,
+        "localXdrSha": "2a2d9434eec36fe9",
+        "rpcLastModified": 65293187,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "2a2d9434eec36fe9"
+      },
+      "key": "AAAABfB2dpw86EZkj5ZkByLMK3g2bkGzVzm6EjEidLMIaCAF",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293257,
+        "localLiveUntil": null,
+        "localXdrSha": "b962efc9cf026284",
+        "rpcLastModified": 65293257,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b962efc9cf026284"
+      },
+      "key": "AAAABSq6jqss6RV9tZU63p/zY3HqCpF4HLHknk8IfvC7c0fm",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293193,
+        "localLiveUntil": null,
+        "localXdrSha": "873116ce7f1e0a0b",
+        "rpcLastModified": 65293193,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "873116ce7f1e0a0b"
+      },
+      "key": "AAAABXuypNbPpQedQug2OTekdr2/rTe5M7a1gEevb7LulnZP",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293143,
+        "localLiveUntil": null,
+        "localXdrSha": "6994873247363da5",
+        "rpcLastModified": 65293143,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "6994873247363da5"
+      },
+      "key": "AAAABU6aA4USsYPY0rioo8EKONJ/nUR142SBj4ViW/uJM7ut",
+      "type": "liquidity_pool",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAAl1HuvTDOnS3jGKrwN2PpjIivyNj7D3QRYz6vjTDe1jgAAAABvImlp",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293388,
+        "localLiveUntil": null,
+        "localXdrSha": "de9dacbac031eb1d",
+        "rpcLastModified": 65293388,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "de9dacbac031eb1d"
+      },
+      "key": "AAAAAgAAAADjkUDIjETrGcHLRFm8SsfqKkf+fREPOFPVrcroKeD4RwAAAABvInMF",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAACwsS0g4HDq3I3a9if/HbsXijTA+7VuO+853mMbupSH3QAAAABvImff",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293372,
+        "localLiveUntil": null,
+        "localXdrSha": "905dc0ecbd66eb94",
+        "rpcLastModified": 65293372,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "905dc0ecbd66eb94"
+      },
+      "key": "AAAAAgAAAABGP0tLNyMni2IbiJ9F//4sSaINhP2A1ETFYMOt6+b4RAAAAABvF8OQ",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABHyxW0y1jtI/Tbvj6yBZmXT+AgUA2R1D2M7RMgYos4MgAAAABvImjH",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293426
+      },
+      "key": "AAAAAgAAAADqwXKAYjy2qz0PsftAQ5oRsYYv9Cy/iVsp6FvSTd16cQAAAABvImqG",
+      "type": "offer",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293254,
+        "localLiveUntil": null,
+        "localXdrSha": "247ea99dfaaff664",
+        "rpcLastModified": 65293254,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "247ea99dfaaff664"
+      },
+      "key": "AAAAAgAAAAASJST+roq1j3N6NJXNyMfIB7RyEPKraOuLL6Yuf+dIBgAAAABvIm2s",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293378,
+        "localLiveUntil": null,
+        "localXdrSha": "6fc1972f6f40a795",
+        "rpcLastModified": 65293378,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "6fc1972f6f40a795"
+      },
+      "key": "AAAAAgAAAACZIOjMOo7J6bATvo+GhJWsZ0lEqYzX42oRbPI85lqz8wAAAABvInJt",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293144,
+        "localLiveUntil": null,
+        "localXdrSha": "7abfb12f18d0daf2",
+        "rpcLastModified": 65293144,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "7abfb12f18d0daf2"
+      },
+      "key": "AAAAAgAAAABEL7+UbUM/V4Mx92YDZjl3q78PRyJvjmEagMSm/VssywAAAABvImgc",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAB+aJD8o/x7XgtBktt7KwoKTHCTTOIOm16uld5U7bo3rQAAAABvInCc",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293158,
+        "localLiveUntil": null,
+        "localXdrSha": "276c9dbdf4c8c691",
+        "rpcLastModified": 65293158,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "276c9dbdf4c8c691"
+      },
+      "key": "AAAAAgAAAABrndC/umd2BujCQuF2hXumBBE1B2vFNjjUnH/+zkb5jwAAAABvImjn",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293340,
+        "localLiveUntil": null,
+        "localXdrSha": "8c8cfd433e48b686",
+        "rpcLastModified": 65293340,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "8c8cfd433e48b686"
+      },
+      "key": "AAAAAgAAAAC/DwjOX5GjinWl1kLcXbM0pVDJ/NnbsYpwEIp8OOe0nAAAAABvInEm",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "localLastModified": 65293317
+      },
+      "key": "AAAAAgAAAABYd52ZU4m6XVCNxij2D1NQE+rpZ5p27jSJcGWgwMuaKAAAAABvInBT",
+      "type": "offer",
+      "verdict": "local_live_rpc_absent_maybe_removed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAADHtSftTVr6P6ZlbHKkpk8eUPf0VF9cx73qEK4fiqjNPwAAAABvIR/t",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAADqwXKAYjy2qz0PsftAQ5oRsYYv9Cy/iVsp6FvSTd16cQAAAABvIkvt",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293163,
+        "localLiveUntil": null,
+        "localXdrSha": "5398a3037c5c9e4c",
+        "rpcLastModified": 65293163,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "5398a3037c5c9e4c"
+      },
+      "key": "AAAAAgAAAAD03bjNn42CeG9USBL0qCOK7Rujd7GDiCHX2fAwWGK30gAAAABvImkx",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293238,
+        "localLiveUntil": null,
+        "localXdrSha": "e3a2359f1b0a5451",
+        "rpcLastModified": 65293238,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "e3a2359f1b0a5451"
+      },
+      "key": "AAAAAgAAAAAYut1VpGKtZNY4h1pIlSmpr6DTBIh/qAfWdHei50tlMAAAAABvGzCj",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293434
+      },
+      "key": "AAAAAgAAAACfJpA37cKut0hWy86L4tk4NigR9Wyca3ipTaw54pFiXQAAAABvH0b1",
+      "type": "offer",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAANYu6lU8XyUbg5PUv12XDQuYhrVxOuBDj6p9DrsI3jTAAAAABvIlc1",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293405
+      },
+      "key": "AAAAAgAAAABYd52ZU4m6XVCNxij2D1NQE+rpZ5p27jSJcGWgwMuaKAAAAABuhwgi",
+      "type": "offer",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABHyxW0y1jtI/Tbvj6yBZmXT+AgUA2R1D2M7RMgYos4MgAAAABvIm/P",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAByDV7TmF3xl+nV9gICdC35x7wnM6KYpJCa58DYGHvNhwAAAABvImlB",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293424
+      },
+      "key": "AAAAAgAAAAD9zLWsmKQY/RIzqnbTbcZVR8IR3nSNeTVfVpnP9AsPlQAAAABvImpR",
+      "type": "offer",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABHyxW0y1jtI/Tbvj6yBZmXT+AgUA2R1D2M7RMgYos4MgAAAABvInJD",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABfwnDlHNcHpoZKg+rZaB4ok1G5VTR5Xw3AhyVYYJqf0gAAAABvInAa",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293434
+      },
+      "key": "AAAAAgAAAABMjow+JgH7eCqrPo8vpdkRWj+LlAXgOJ4dP1tcFIlqswAAAABvH0a8",
+      "type": "offer",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293390,
+        "localLiveUntil": null,
+        "localXdrSha": "676d407a7bbad796",
+        "rpcLastModified": 65293390,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "676d407a7bbad796"
+      },
+      "key": "AAAAAgAAAAB3neIGkuoSiICqjaE7UbMMU77n36qu1UJhSQo91dj+kgAAAABvInMp",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293280,
+        "localLiveUntil": null,
+        "localXdrSha": "754c08a56084ecc4",
+        "rpcLastModified": 65293280,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "754c08a56084ecc4"
+      },
+      "key": "AAAAAgAAAAAuIljzRRifoK7QOKcxZ0iyZEnM5SMy6bL6r7eRZ5nWVAAAAABvH3tZ",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAA0+P1/lvTLZkQhocD3KA7+F9sH2R/m4YfWX1RLkg3VeAAAAABvIhX8",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAAACWJX4ZoN2cczWQcwMNscEx9SSPBiryZz7LWSPk7aVAQAAAABvImiG",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293218,
+        "localLiveUntil": null,
+        "localXdrSha": "d860b83cf60b8ec7",
+        "rpcLastModified": 65293218,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "d860b83cf60b8ec7"
+      },
+      "key": "AAAAAgAAAACrNWknBvj999lXGm5k0Ce7dZORtQuyC54IdpHYFwRa7AAAAABu+x5k",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293385,
+        "localLiveUntil": null,
+        "localXdrSha": "e2e27f50fdea909f",
+        "rpcLastModified": 65293385,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "e2e27f50fdea909f"
+      },
+      "key": "AAAAAgAAAABbT3+O1fbCzMSrrRKb8jizE/ariuvcm+1YojjpRrEUdgAAAABvICEg",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293388,
+        "localLiveUntil": null,
+        "localXdrSha": "365e6d5cd1c6058a",
+        "rpcLastModified": 65293388,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "365e6d5cd1c6058a"
+      },
+      "key": "AAAAAgAAAAAl1HuvTDOnS3jGKrwN2PpjIivyNj7D3QRYz6vjTDe1jgAAAABvInLw",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293183,
+        "localLiveUntil": null,
+        "localXdrSha": "e87caa527537d07b",
+        "rpcLastModified": 65293183,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "e87caa527537d07b"
+      },
+      "key": "AAAAAgAAAABtME/pzK82IVBh1LGBcQeyEhVen8r4jQJ8AtsLIPYnvwAAAABvImL3",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "localLastModified": 65293389
+      },
+      "key": "AAAAAgAAAABHyxW0y1jtI/Tbvj6yBZmXT+AgUA2R1D2M7RMgYos4MgAAAABvInMg",
+      "type": "offer",
+      "verdict": "local_live_rpc_absent_maybe_removed_after_head"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAADX6TZ/zvhd9upWkuVM5TYSplFFm7ggyQU7NcOpVJC9XQAAAABvIkEE",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293391,
+        "localLiveUntil": null,
+        "localXdrSha": "008c0a75bd635663",
+        "rpcLastModified": 65293391,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "008c0a75bd635663"
+      },
+      "key": "AAAAAgAAAAApRptgclxDHqoU9Rx5iWypcDca1H/s/5oF1cEpdyNxPQAAAABvF28q",
+      "type": "offer",
+      "verdict": "match"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABfwnDlHNcHpoZKg+rZaB4ok1G5VTR5Xw3AhyVYYJqf0gAAAABvImqm",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAADFwj/Pd1QLUzns5Cyop0XUObxlSFKvCfZCNkztZLleRQAAAABvIm5p",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {},
+      "key": "AAAAAgAAAABHyxW0y1jtI/Tbvj6yBZmXT+AgUA2R1D2M7RMgYos4MgAAAABvImj7",
+      "type": "offer",
+      "verdict": "match_absent"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293309,
+        "localLiveUntil": null,
+        "localXdrSha": "40c30bbd8200245c",
+        "rpcLastModified": 65293309,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "40c30bbd8200245c"
+      },
+      "key": "AAAAAQAAAAC6p6+HAyd2LQcQEjyK2TbsZ7E5KiUtWQJ7D+w/hFJn4gAAAAFRTlQAAAAAADiAczrq1+rp1YAZ5JlQ7U1fjyz46935MwknzNZhoSG5",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293142,
+        "localLiveUntil": null,
+        "localXdrSha": "1d1c855ca465f737",
+        "rpcLastModified": 65293142,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "1d1c855ca465f737"
+      },
+      "key": "AAAAAQAAAABAAU6PjJPz8RWMyT8g7ZB29nJlF91Aim+Ncpd9Eay29QAAAAFzVVNEAAAAAI9visj5mIxDBbsKlqb99ztzWQhqAEgrcgBg7wgYX2f0",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293227,
+        "localLiveUntil": null,
+        "localXdrSha": "c918a263d8ac6015",
+        "rpcLastModified": 65293227,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "c918a263d8ac6015"
+      },
+      "key": "AAAAAQAAAADio4NB9qRv5jG6OjsQH+ILCN6FJlpl0nczrJkoWfUGYgAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293299,
+        "localLiveUntil": null,
+        "localXdrSha": "2d2dcecef59bc2ad",
+        "rpcLastModified": 65293299,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "2d2dcecef59bc2ad"
+      },
+      "key": "AAAAAQAAAADDbtJYY9XUN/4bNNHSrSIJlTR15lf9Cl6vrmByw8hQYwAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293308,
+        "localLiveUntil": null,
+        "localXdrSha": "c0b6fc27f8cb468e",
+        "rpcLastModified": 65293308,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "c0b6fc27f8cb468e"
+      },
+      "key": "AAAAAQAAAACgnWu9tyVBHP/aDrrRAyKTyiNW5VbO7gggqUAfTt3wnAAAAAJTTlA1MDAAAAAAAAAAAAAAazof2fpjYzR3Xz5IbnouIY2cKnFP9kQVR1QeKprspxs=",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293250,
+        "localLiveUntil": null,
+        "localXdrSha": "c5a6a311fb6e2719",
+        "rpcLastModified": 65293250,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "c5a6a311fb6e2719"
+      },
+      "key": "AAAAAQAAAAAC5kHXzyQ0sLRhWsUXlrx9LSjHFd1vsBSYFnxkCmPDgwAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293348,
+        "localLiveUntil": null,
+        "localXdrSha": "60ca1a1fdc9c3235",
+        "rpcLastModified": 65293348,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "60ca1a1fdc9c3235"
+      },
+      "key": "AAAAAQAAAAB3cpnyfez80IH13GBXjjg7/zomkEWO9nRDMAnJOPRv1gAAAAFLWUQAAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293429
+      },
+      "key": "AAAAAQAAAADdtjUeetPCRiC/VJ3AW71/ljQgy5kH+CfgcDTLB3vhVgAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293197,
+        "localLiveUntil": null,
+        "localXdrSha": "c0979a6d2b7ad25a",
+        "rpcLastModified": 65293197,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "c0979a6d2b7ad25a"
+      },
+      "key": "AAAAAQAAAADORPpL7lxVGv5bHSFuezETr18i4blWDBg7LCs8pJMJwgAAAAFVU0RUAAAAADMDp7T41tLKRvWkIdWz+fgVgKKaxERC6T6KlD/fitOK",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293429
+      },
+      "key": "AAAAAQAAAACQy7ni0eHNixDjdOb287gFnilCLdrJN5qqkGZKYANHCwAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293327,
+        "localLiveUntil": null,
+        "localXdrSha": "31e03e32ce0d17e8",
+        "rpcLastModified": 65293327,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "31e03e32ce0d17e8"
+      },
+      "key": "AAAAAQAAAAAKanZ8GXWnajejY7LV4TIv/hGlqH114leeiYIOZfDVeAAAAAFBVUREAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293427
+      },
+      "key": "AAAAAQAAAADddobO/EvTC+uNWKJ2759I0L53+gu/cLB9OcDCKNwt1AAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293386,
+        "localLiveUntil": null,
+        "localXdrSha": "3908709e4456b11e",
+        "rpcLastModified": 65293386,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "3908709e4456b11e"
+      },
+      "key": "AAAAAQAAAABvztMwPLbHQubWzSCuVCGy+d+GUtxCOuneCLgNC4ETOQAAAAFHQlAAAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293192,
+        "localLiveUntil": null,
+        "localXdrSha": "9e66a01e9e02ba19",
+        "rpcLastModified": 65293192,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "9e66a01e9e02ba19"
+      },
+      "key": "AAAAAQAAAAB8R4idnOqGzz3JI2x190Vwmnt+sLvuUnWN9JhHGOxgxwAAAAJQTEFUSU5VTQAAAAAAAAAAazof2fpjYzR3Xz5IbnouIY2cKnFP9kQVR1QeKprspxs=",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293288,
+        "localLiveUntil": null,
+        "localXdrSha": "aa3152e9310ca62f",
+        "rpcLastModified": 65293288,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "aa3152e9310ca62f"
+      },
+      "key": "AAAAAQAAAAC31ivg6CCMJdgZCt797T4jjZZYm5vFeuzeMfo3FSOivQAAAAFYUlAAAAAAADiAczrq1+rp1YAZ5JlQ7U1fjyz46935MwknzNZhoSG5",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293322,
+        "localLiveUntil": null,
+        "localXdrSha": "d5eeb9ea30ef3c70",
+        "rpcLastModified": 65293322,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "d5eeb9ea30ef3c70"
+      },
+      "key": "AAAAAQAAAADSc29cVGPj9HvQyO28dq0jxyRj73uQAbDDpZAklxIOKAAAAAFYUGkAAAAAANxUkzstLAFolTvixL5We4e1JL8s7lygkSleHVWTjBeS",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293310,
+        "localLiveUntil": null,
+        "localXdrSha": "69a4a87fb80cf4a1",
+        "rpcLastModified": 65293310,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "69a4a87fb80cf4a1"
+      },
+      "key": "AAAAAQAAAAAdtf+ACvPYqSdwNHi5KPLTmceoCyM8JLNomjTpCuBADwAAAAFVU0RDAAAAAHKY6xIBIgmouRAUdUSJSHIt+Xp0rQ3LUN1cMETyNjHo",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293421
+      },
+      "key": "AAAAAQAAAACXdRjYyR4QXaKGOcpSOC8GpDgk/p5Uk4IFF8Vr6VaTLQAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293154,
+        "localLiveUntil": null,
+        "localXdrSha": "f7bccb8a50fc0151",
+        "rpcLastModified": 65293154,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "f7bccb8a50fc0151"
+      },
+      "key": "AAAAAQAAAAAMuOiwjlfOOS0xIKBOuNkvLBDHnwDQr+qukoIAu3q6VAAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293419
+      },
+      "key": "AAAAAQAAAACLEcKejbxVoUq+KE+ojzD9y5l07RMVz/GrJq6seixKaQAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293189,
+        "localLiveUntil": null,
+        "localXdrSha": "6f053d02fc4af3f8",
+        "rpcLastModified": 65293189,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "6f053d02fc4af3f8"
+      },
+      "key": "AAAAAQAAAACTJhmv/MM3hQ7N+QRsyxoiBw+pwfHjdw6YQJO73CU+FwAAAAFUU0xBAAAAAGs6H9n6Y2M0d18+SG56LiGNnCpxT/ZEFUdUHiqa7Kcb",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293427
+      },
+      "key": "AAAAAQAAAAAioXlZ5sPPUeEsPKMgBBo2wwGc5UlX5U0Tz5FVXdEDyAAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293210,
+        "localLiveUntil": null,
+        "localXdrSha": "a4a37d501d14b03a",
+        "rpcLastModified": 65293210,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a4a37d501d14b03a"
+      },
+      "key": "AAAAAQAAAADU6Gqx9ApJKf3lEYqy0P59cz2IGu7I00yg5791N0fudgAAAAFVU0RUAAAAADMDp7T41tLKRvWkIdWz+fgVgKKaxERC6T6KlD/fitOK",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293434
+      },
+      "key": "AAAAAQAAAADmZV9gD50RWy+cTnonDpaTUDoHKPz34OLU+AmunVKBvgAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293335,
+        "localLiveUntil": null,
+        "localXdrSha": "632ce12966d95933",
+        "rpcLastModified": 65293335,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "632ce12966d95933"
+      },
+      "key": "AAAAAQAAAAAfk000jPYpnAPCSf0Bapa0VFDLwXF54W2Oa34OCUNIogAAAAFYTE0AAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293377,
+        "localLiveUntil": null,
+        "localXdrSha": "1c6eb1f4d196016f",
+        "rpcLastModified": 65293377,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "1c6eb1f4d196016f"
+      },
+      "key": "AAAAAQAAAACf4PCwW2epDjC/7zwz4HNnwCNQY41stLsav/jLPtrqLAAAAAFUU0xBAAAAAGs6H9n6Y2M0d18+SG56LiGNnCpxT/ZEFUdUHiqa7Kcb",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293241,
+        "localLiveUntil": null,
+        "localXdrSha": "2797ec590452a4b1",
+        "rpcLastModified": 65293241,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "2797ec590452a4b1"
+      },
+      "key": "AAAAAQAAAAALzOEpg8144B5brhYnMmAKW2r1vOVwXMmyciLv1V+ZpgAAAAFVU0RDAAAAADuZETgO/piLoKiQDrHP5E82b32+lGvtB3JA9/Yk3xXF",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293250,
+        "localLiveUntil": null,
+        "localXdrSha": "576977fe255a3f21",
+        "rpcLastModified": 65293250,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "576977fe255a3f21"
+      },
+      "key": "AAAAAQAAAADvfUbtBv3yBezyIZX0N42IbqodVv7VhCl7JZfCpV2pOwAAAAFYUlAAAAAAADMDp7T41tLKRvWkIdWz+fgVgKKaxERC6T6KlD/fitOK",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293331,
+        "localLiveUntil": null,
+        "localXdrSha": "4d462a3a6c8c5002",
+        "rpcLastModified": 65293331,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "4d462a3a6c8c5002"
+      },
+      "key": "AAAAAQAAAACUdG3rZui4GKeB4KsP6U8Y4OiryTHlkru16DmIf9KcWgAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293343,
+        "localLiveUntil": null,
+        "localXdrSha": "ac1251909d5047b6",
+        "rpcLastModified": 65293343,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "ac1251909d5047b6"
+      },
+      "key": "AAAAAQAAAAApzpR2uzvDTGf3QF2tANT5PUAm+Tc0F7DwHEj5tClhfAAAAAFYUlBMAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293390,
+        "localLiveUntil": null,
+        "localXdrSha": "58257ef18af8e072",
+        "rpcLastModified": 65293390,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "58257ef18af8e072"
+      },
+      "key": "AAAAAQAAAAC3z4I9CDVVkDepPcpLVHnNp4/JBFolVyWqaICGDkYN8wAAAAFCSEQAAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293383,
+        "localLiveUntil": null,
+        "localXdrSha": "9924f78e842963fd",
+        "rpcLastModified": 65293383,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "9924f78e842963fd"
+      },
+      "key": "AAAAAQAAAADORPa6mCM7bmpyCL3pvZBB5M2645nXMKjdP4gvs52UsgAAAAJtYXhYUlAAAAAAAAAAAAAAwmDwEfj+TLIQpFJyGeCn//qmhgtQbJoIm4+gngBFSWk=",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293154,
+        "localLiveUntil": null,
+        "localXdrSha": "b814a8c27939bddf",
+        "rpcLastModified": 65293154,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "b814a8c27939bddf"
+      },
+      "key": "AAAAAQAAAABAgt8nvC/NuSgD+NbL4lhyAcY/el9fCJck23ygIfCG2gAAAAFLV0QAAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293242,
+        "localLiveUntil": null,
+        "localXdrSha": "0457bef90fcdbe9c",
+        "rpcLastModified": 65293242,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "0457bef90fcdbe9c"
+      },
+      "key": "AAAAAQAAAADrk+XSbVu3T5H2wb5YRHZuffbdAChmK2z9db7zpK8eFQAAAAFVU0RDAAAAADMDp7T41tLKRvWkIdWz+fgVgKKaxERC6T6KlD/fitOK",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293254,
+        "localLiveUntil": null,
+        "localXdrSha": "a7d303dc45bd458c",
+        "rpcLastModified": 65293254,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "a7d303dc45bd458c"
+      },
+      "key": "AAAAAQAAAABjWB6O/fW4uu/FhUQJFeyjlI0jnR1cJLJw4f8x7IuhfQAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293293,
+        "localLiveUntil": null,
+        "localXdrSha": "5d9659ee9e6978c2",
+        "rpcLastModified": 65293293,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "5d9659ee9e6978c2"
+      },
+      "key": "AAAAAQAAAAAPXgwUTgwceIzNomU99gACvhyO9kR4X6x8cxBkMGSJWQAAAAFMVEMAAAAAAHKY6xIBIgmouRAUdUSJSHIt+Xp0rQ3LUN1cMETyNjHo",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293229,
+        "localLiveUntil": null,
+        "localXdrSha": "8205d4ac73d602dc",
+        "rpcLastModified": 65293229,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "8205d4ac73d602dc"
+      },
+      "key": "AAAAAQAAAABdwCJK2VdsYzcJ+qmh6yrJSSq+lWHyUGQxzznhutv7HwAAAAF5WExNAAAAADiAczrq1+rp1YAZ5JlQ7U1fjyz46935MwknzNZhoSG5",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293214,
+        "localLiveUntil": null,
+        "localXdrSha": "d5a5867bf2b5a808",
+        "rpcLastModified": 65293214,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "d5a5867bf2b5a808"
+      },
+      "key": "AAAAAQAAAAC166wnq/ZhnlJxxHxSRJgFm+hYruxkpk9qydVv1YHbNgAAAAFDSEYAAAAAAFR+dr65ic9niXgi7/3iqxwl9n7AK11RK9EnU4aUmpm1",
+      "type": "trustline",
+      "verdict": "match"
+    },
+    {
+      "detail": {
+        "rpcLastModified": 65293421
+      },
+      "key": "AAAAAQAAAAAqIizHAuECK3nNfdCyz+Q6eR7wdpk3PZeAjnTpC6i+EgAAAAFLQUxFAAAAAEdb8qRYhyh3ioJxNp7gOVYRA//ONUlALOCkec6/Gwn1",
+      "type": "trustline",
+      "verdict": "skipped_changed_after_head"
+    },
+    {
+      "detail": {
+        "liveUntilFromIndex": false,
+        "localLastModified": 65293281,
+        "localLiveUntil": null,
+        "localXdrSha": "d13c263c984be2b3",
+        "rpcLastModified": 65293281,
+        "rpcLiveUntil": null,
+        "rpcXdrSha": "d13c263c984be2b3"
+      },
+      "key": "AAAAAQAAAABwrgtZbxaehv3wD/mIDDW95E6RmsPpLc+LmvYk+LF9KAAAAAFYREMAAAAAADiAczrq1+rp1YAZ5JlQ7U1fjyz46935MwknzNZhoSG5",
+      "type": "trustline",
+      "verdict": "match"
+    }
+  ],
+  "rpc": "https://mainnet.sorobanrpc.com",
+  "rpcLatestLedger": 65293434,
+  "sampleSeed": "hal-042",
+  "sampled": 219,
+  "summary": {
+    "match": 145,
+    "matchAbsent": 44,
+    "mismatch": 0,
+    "skippedChangedAfterHead": 27,
+    "unresolved": 1
+  }
+}

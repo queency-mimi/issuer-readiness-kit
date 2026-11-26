@@ -1,0 +1,12 @@
+{
+  "script": "holders-at-ledger compare-tip --db .cache/tip.redb --per-type 40 --out fixtures/state/tip-compare.json (index built with `index --from 65293142` from the public lake, then caught up 3 times)",
+  "capturedAt": "2026-11-04T00:46:51Z",
+  "sources": [
+    "https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/ (ledgers 65293142-65293391)",
+    "POST https://mainnet.sorobanrpc.com getLedgerEntries"
+  ],
+  "network": "public",
+  "ledgers": "65293142-65293391",
+  "bytes": 82052,
+  "notes": "read-only. Rows carry sha256 prefixes of XDR, not entries. TTL keys are not sampled (RPC refuses them); TTLs are compared through liveUntilLedgerSeq. liveUntilFromIndex=false means the TTL came from the same RPC (not an independent check)."
+}

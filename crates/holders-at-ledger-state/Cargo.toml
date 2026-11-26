@@ -1,0 +1,25 @@
+[package]
+name = "sik-holders-at-ledger-state"
+description = "State at any past ledger: a Galexie-fed ledger-entry version index, getLedgerEntries-at-ledger queries, JSON-RPC server and fork export."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hal_state"
+
+[dependencies]
+hal-core = { workspace = true }
+hal-sources = { workspace = true }
+hal-assets = { workspace = true }
+hal-reconcile = { workspace = true }
+stellar-xdr = { workspace = true }
+redb = { workspace = true }
+ureq = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }

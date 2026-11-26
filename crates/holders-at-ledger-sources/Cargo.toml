@@ -1,0 +1,21 @@
+[package]
+name = "sik-holders-at-ledger-sources"
+description = "Baseline (Hubble SCD2 export) and ledger-lake reader traits."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hal_sources"
+
+[dependencies]
+hal-core = { workspace = true }
+thiserror = { workspace = true }
+stellar-xdr = { workspace = true }
+zstd = { workspace = true }
+ureq = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+serde_json = { workspace = true }

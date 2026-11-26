@@ -1,0 +1,104 @@
+{
+  "asset": {
+    "canonical": "TEST:GD7777777777777777777777777777777777777777777777777773DB",
+    "code": "TEST",
+    "decimals": 7,
+    "issuer": "GD7777777777777777777777777777777777777777777777777773DB",
+    "type": "classic"
+  },
+  "at": {
+    "closedAt": "2025-12-31T23:59:56Z",
+    "closedAtUnix": 1767225596,
+    "ledgerSequence": 60559443
+  },
+  "coverage": {
+    "account": {
+      "count": 2,
+      "included": true,
+      "sum": "7500000"
+    },
+    "claimableBalance": {
+      "count": 1,
+      "included": true,
+      "sum": "500000"
+    },
+    "contract": {
+      "count": 1,
+      "included": true,
+      "sum": "1000000"
+    },
+    "liquidityPool": {
+      "count": 1,
+      "included": true,
+      "sum": "1000000"
+    }
+  },
+  "holders": [
+    {
+      "address": "BAAAAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4H2TOM",
+      "balance": "500000",
+      "claimants": [
+        {
+          "destination": "GAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB7JZX",
+          "predicateXdr": "AAAAAA=="
+        }
+      ],
+      "holderType": "claimable_balance"
+    },
+    {
+      "address": "CAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB6N4O",
+      "balance": "1000000",
+      "holderType": "contract"
+    },
+    {
+      "address": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
+      "balance": "5000000",
+      "holderType": "account",
+      "trustlineFlags": 1
+    },
+    {
+      "address": "GAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB7JZX",
+      "balance": "2500000",
+      "holderType": "account",
+      "trustlineFlags": 1
+    },
+    {
+      "address": "LAAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB6UWD",
+      "balance": "1000000",
+      "holderType": "liquidity_pool",
+      "poolTotalShares": "3000000"
+    }
+  ],
+  "holdersHash": "sha256:22b663a936a0132217ecabf571c82ed5d67860bc71e9c2c94ed39f5c0b942b8c",
+  "kind": "HoldersSnapshot",
+  "network": {
+    "name": "public",
+    "passphrase": "Public Global Stellar Network ; September 2015"
+  },
+  "provenance": {
+    "generator": {
+      "name": "hand-written",
+      "version": "n/a"
+    },
+    "note": "SYNTHETIC EXAMPLE. Holder data is invented; ledger 60559443 and its close time are real (Stellar Expert + Galexie, 2026-10-31). Not a capture."
+  },
+  "reconciliation": {
+    "checks": [
+      {
+        "id": "RC-01",
+        "status": "pass"
+      },
+      {
+        "id": "RC-02",
+        "status": "pass"
+      }
+    ],
+    "delta": "0",
+    "holdersSum": "10000000",
+    "referenceMethod": "event_delta",
+    "referenceSupply": "10000000",
+    "status": "exact"
+  },
+  "schemaVersion": "1.0.0",
+  "snapshotHash": "sha256:6259f52a8930543279a7f6339c7d7285643a3e1584493581fdc79b6ae37612bd"
+}

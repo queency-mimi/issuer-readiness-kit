@@ -1,0 +1,453 @@
+{
+  "index": {
+    "first": 65289616,
+    "last": 65290900,
+    "ledgers": 1285,
+    "preimageChecks": 2198642,
+    "preimageMismatches": 0
+  },
+  "items": [
+    {
+      "assertNew": true,
+      "asset": "robovac:GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD",
+      "file": "robovac-GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD/65289616.json",
+      "holders": 0,
+      "ledger": 65289616,
+      "snapshotHash": "sha256:0b8d9566b3ba55091e9d8573752b461a61e639c154d7b4865ee3e84190f5399a",
+      "status": "exact"
+    },
+    {
+      "assertNew": true,
+      "asset": "robovac:GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD",
+      "file": "robovac-GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD/65290884.json",
+      "holders": 0,
+      "ledger": 65290884,
+      "snapshotHash": "sha256:55ca4deba027a5bede1a003093c1d4434cb440eb0c815909172ee8079c85f53d",
+      "status": "exact"
+    },
+    {
+      "assertNew": true,
+      "asset": "robovac:GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD",
+      "file": "robovac-GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD/65290886.json",
+      "holders": 0,
+      "ledger": 65290886,
+      "snapshotHash": "sha256:a1761678161b9b4f7a7b96bcda4102f5182e728902a3325e20aa1cd75e090cd8",
+      "status": "exact"
+    },
+    {
+      "assertNew": true,
+      "asset": "robovac:GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD",
+      "file": "robovac-GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD/65290887.json",
+      "holders": 1,
+      "ledger": 65290887,
+      "snapshotHash": "sha256:9787089c72c1f1a0577e09d69d1e75887c96499f7574cac34d7fe50a4884ebeb",
+      "status": "exact"
+    },
+    {
+      "assertNew": true,
+      "asset": "robovac:GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD",
+      "file": "robovac-GAFB7IYPCYZCODQBB5BR5JO45JC4PPVLARUAXQSFHWTLH2KMHPWJ36GD/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:619a9a0138c1c1a69f5067e083cbb35ddbf96ad678d2af205b0e3fd5a6a24bec",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290616.json",
+      "holders": 0,
+      "ledger": 65290616,
+      "snapshotHash": "sha256:a8ed13373330b5bfa3689e994f6641cb972efdbf6b7dc604a3715959a4478248",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290630.json",
+      "holders": 0,
+      "ledger": 65290630,
+      "snapshotHash": "sha256:5526a58e1f6fecb4e6af3b298c0c03579ef60d7b032cc6bed8ade67c15ae53b9",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290645.json",
+      "holders": 0,
+      "ledger": 65290645,
+      "snapshotHash": "sha256:1726f038b88f01b9d836eab37fc9aeba0d7fb77d1bcaed8e6a5503501b94425e",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290660.json",
+      "holders": 0,
+      "ledger": 65290660,
+      "snapshotHash": "sha256:e220031c53d5ae81d0d1653198f253453298027a22a08e8361b8f30e0ad975bc",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290675.json",
+      "holders": 0,
+      "ledger": 65290675,
+      "snapshotHash": "sha256:f86be218e5c60eec39d4e17ce677fb55ebcbc21528860846a1d1f088578c981d",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290700.json",
+      "holders": 1,
+      "ledger": 65290700,
+      "snapshotHash": "sha256:7ebef17bad4eee938bc9c4a89a4ed60116ffb333399336bb6b0a9bdf4f5ff737",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290800.json",
+      "holders": 1,
+      "ledger": 65290800,
+      "snapshotHash": "sha256:154f8e9e2b8b924cc2b3c80340510ff268b1e35f1d6c8e01b2c1764428d5705d",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "ADA:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "ADA-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:f487888cf0888d17a641d2181490f475e3fbe3fe0cd91e6637a794be8f0f0bc2",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290616.json",
+      "holders": 0,
+      "ledger": 65290616,
+      "snapshotHash": "sha256:9bc31324b59323514df4d94a884e36ae02ca3bbad313ebbd057388bd30ab59ec",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290630.json",
+      "holders": 0,
+      "ledger": 65290630,
+      "snapshotHash": "sha256:f9efe85a78c88e55ba2f67404a72171aea700e6cbd08fc10c85d27559c98af74",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290645.json",
+      "holders": 0,
+      "ledger": 65290645,
+      "snapshotHash": "sha256:d579baa6a821d11587a01ca87ae3f064a148283c2304c9875fa083ca61abb931",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290660.json",
+      "holders": 0,
+      "ledger": 65290660,
+      "snapshotHash": "sha256:d2bf4bf63874c6c77c5ba230cf36f47484ed2795313dd939e3eab1a695683dd6",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290675.json",
+      "holders": 1,
+      "ledger": 65290675,
+      "snapshotHash": "sha256:365fcc7cde89b6581c5c7b3b72f2318078b54a657ec7fed97f605e492896295a",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290700.json",
+      "holders": 1,
+      "ledger": 65290700,
+      "snapshotHash": "sha256:36f5f5ea1cf4deb9f2212fad0d51172cd20455780d6eae874286de9b969b2a3d",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290800.json",
+      "holders": 1,
+      "ledger": 65290800,
+      "snapshotHash": "sha256:bdf997e94c3b0ae5c4915f9c5fbb3729cbc48f1ae8e4db08e42b0087fde41f58",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LINK:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LINK-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:b6ecabf70ce5e4bfc664d88db83cf8725af70cd34612837c978e64ca623ab92a",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290616.json",
+      "holders": 0,
+      "ledger": 65290616,
+      "snapshotHash": "sha256:3f220fe949f1efc651a46f4e10d87d263c7aa52f442ab47a8849885a2cb5f6e0",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290630.json",
+      "holders": 0,
+      "ledger": 65290630,
+      "snapshotHash": "sha256:0d583cb5589282361ff766d31d2ad6a90c31cdb277d8dc1ea84edcf38796d5da",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290645.json",
+      "holders": 0,
+      "ledger": 65290645,
+      "snapshotHash": "sha256:607d11beb5dec158061c0154a82992a379879f9f0533d3dd49940ef10682130b",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290660.json",
+      "holders": 0,
+      "ledger": 65290660,
+      "snapshotHash": "sha256:acea8162b9d568ad4776cf806c8a0b065726563f99ad3fe5b43f0baadff58dc2",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290675.json",
+      "holders": 1,
+      "ledger": 65290675,
+      "snapshotHash": "sha256:5bffdc065831493eca57e075d5f3fc5b4bf16cac60ca8c288ab35e1fa347358a",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290700.json",
+      "holders": 1,
+      "ledger": 65290700,
+      "snapshotHash": "sha256:b999d0400e48efa78d17e3cbf6f30d5196e031e8c8c74b3276dff558fadc6344",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290800.json",
+      "holders": 1,
+      "ledger": 65290800,
+      "snapshotHash": "sha256:17bf522fe2646557a186eade795e3cbbbd9231b98041237ef9447c6c96b6147d",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "LTC:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "LTC-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:c8be23718ca93869c985ceb039413e4014fd064479c8f6edde6be2339e0f57b6",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290616.json",
+      "holders": 0,
+      "ledger": 65290616,
+      "snapshotHash": "sha256:a6b52c7315162616cbc9a4194aa911069aa216a9da36f43c7a54ae4275b5fa75",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290630.json",
+      "holders": 0,
+      "ledger": 65290630,
+      "snapshotHash": "sha256:3afe8fdcc0da49800425dd968b752df9c0f89253cfb082bd35dc708b43e5c7f4",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290645.json",
+      "holders": 1,
+      "ledger": 65290645,
+      "snapshotHash": "sha256:88f4e10b6893fa8e47bf7b6996ce9e2d8098ba6543f4aee530476d33c8766ed7",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290660.json",
+      "holders": 1,
+      "ledger": 65290660,
+      "snapshotHash": "sha256:ff43e830527b91ae90cbdaf886d0121d4f3cc3b2d2bf840f6c58ec92a4979923",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290675.json",
+      "holders": 1,
+      "ledger": 65290675,
+      "snapshotHash": "sha256:4a7dd707a626cc43d2cb2e4ac874646f90c38399291254ded392739db69d3264",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290700.json",
+      "holders": 1,
+      "ledger": 65290700,
+      "snapshotHash": "sha256:abcb3c677f0630d891d3af25c2a0d7efb27ab992ee523139bca83ac38838c3f3",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290800.json",
+      "holders": 1,
+      "ledger": 65290800,
+      "snapshotHash": "sha256:cafd499242ee946bd349c4be96bf5e4682008adf4f1aeea30223c55ce1bcb855",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "DOGE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "DOGE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:97d57cc6509ed8779187e68f902062f5d1f1eea41cd972ca9156c136b723a01c",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290616.json",
+      "holders": 0,
+      "ledger": 65290616,
+      "snapshotHash": "sha256:923b991d9015f7167ad0cf945ef62b6b2f6e8b4f719d97b2d2d65a6dc1f17fe4",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290630.json",
+      "holders": 0,
+      "ledger": 65290630,
+      "snapshotHash": "sha256:00b2a57e86a128869df87f2507e1ef79314d21eb642e0e1ff6606fa1e86bbbc1",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290645.json",
+      "holders": 0,
+      "ledger": 65290645,
+      "snapshotHash": "sha256:bc03dbd79bb428b69a7c066709a321e1f25341935357949f9f4b598058977553",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290660.json",
+      "holders": 1,
+      "ledger": 65290660,
+      "snapshotHash": "sha256:a85dec67da7cb40654b827e3f6eaab9704ba7fee89123f00cf8f199accb36e34",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290675.json",
+      "holders": 1,
+      "ledger": 65290675,
+      "snapshotHash": "sha256:8fd0d1a385c0ce8408e4a7e0cdc2749c13a8af3dd264f5eab2b903169a31a22e",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290700.json",
+      "holders": 1,
+      "ledger": 65290700,
+      "snapshotHash": "sha256:fbc09dda264fdf85b79fba9e35cf0e0bed35b5abb284d2c201090e84ed0a9ca0",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290800.json",
+      "holders": 1,
+      "ledger": 65290800,
+      "snapshotHash": "sha256:a114a8351c3c8dea5928b86d1fb56dc09fc4b88af964debe9ef9d88405704936",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "PEPE:GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y",
+      "file": "PEPE-GDZ4MUPGJAUN4U7S6RQMKMP6J3YDRGZJKFYPUORQW5U5JGZXWFBHTC6Y/65290900.json",
+      "holders": 1,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:bd409b3bb588a52b80ca76b9970b7b47bf0cc2189d04a175227acff91a894735",
+      "status": "exact"
+    },
+    {
+      "assertNew": false,
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "file": "USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN/65290000.json",
+      "holders": 4196,
+      "ledger": 65290000,
+      "snapshotHash": "sha256:feec9e66038b93b1e6a1b63ccf4b5bb9956ad649e4079489a96bb1b2c60e82fc",
+      "status": "unreconciled"
+    },
+    {
+      "assertNew": false,
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "file": "USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN/65290450.json",
+      "holders": 4201,
+      "ledger": 65290450,
+      "snapshotHash": "sha256:d8bbcb4eba3ee20184f5f8308dcfbb83658b8850a382f10e644824415b7c63c0",
+      "status": "unreconciled"
+    },
+    {
+      "assertNew": false,
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "file": "USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN/65290900.json",
+      "holders": 4216,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:86e71795f4e016a4a06e66bea0797e2d08747fa5a46cca14c1717570668a2c66",
+      "status": "unreconciled"
+    },
+    {
+      "assertNew": false,
+      "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+      "file": "AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/65290900.json",
+      "holders": 490,
+      "ledger": 65290900,
+      "snapshotHash": "sha256:b3576e2ff80818f5618952f58cd5a7eef327b21c9215c799ac110424d981f2e9",
+      "status": "unreconciled"
+    }
+  ],
+  "kind": "HoldersSnapshotBatch"
+}

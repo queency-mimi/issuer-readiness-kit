@@ -1,0 +1,8 @@
+{
+  "script": "holders-at-ledger index --db .cache/index.redb --from 65289616 --to 65290900 --lake-url file:///nonexistent-offline --cache-dir .cache/lake --workers 3 --batch 50 --report fixtures/state/ingest-rebuild-1285.report.json",
+  "capturedAt": "2026-11-08T03:55:57Z",
+  "sources": ["1,285 cached pubnet lake objects (ledgers 65289616-65290900) in .cache/lake, originally fetched from https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/ on 2026-11-03/04; no network used (bogus lake URL, every object read from the cache)"],
+  "network": "public",
+  "ledgers": "65289616-65290900",
+  "notes": "Rebuild of the 1,285-ledger index with the final decoder (SPEC 14.1 apply order). preimageMismatches 0 over 2,198,642 checks; 3 ttlStalePreimages are the parallel TTL extensions documented in SPEC 14.1/14.2 (final state = max). 15 min 07 s wall, 182 s user + 56 s system, max RSS 958 MiB, on the shared 4-core i5-6300U at load ~5. Replaces the 2026-11-04 index built with the earlier order."
+}

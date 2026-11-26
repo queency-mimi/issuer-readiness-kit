@@ -17,6 +17,8 @@ else
   cargo fmt --all -- --check
   cargo clippy --workspace --all-targets -- -D warnings
   cargo test --workspace
+  echo "== holders-at-ledger: independent Python verifier"
+  python3 -I scripts/holders-at-ledger/verify-snapshot.py fixtures/holders-at-ledger/examples/holders-snapshot.example.json
 fi
 
 for ws in fork-test contracts/rwa-demo; do

@@ -1,0 +1,19 @@
+{
+  "script": "scripts/capture-explorer.sh (holders-at-ledger snapshot-batch --plan fixtures/explorer/plan.json --index .cache/index.redb --cache-dir .cache/lake --workers 3)",
+  "capturedAt": "2026-11-08T04:30:45Z",
+  "network": "public",
+  "ledgers": "65289616-65290900",
+  "sources": [
+    "State index .cache/index.redb rebuilt 2026-11-08 from 1,285 cached pubnet lake objects (fixtures/state/ingest-rebuild-1285.provenance.json)",
+    "RC-03 supply events read from the same cached lake objects (https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/pubnet/, fetched 2026-11-03/04)"
+  ],
+  "run": [
+    "49 snapshots, 0 failed, 96 s, manifest fixtures/explorer/snapshots/manifest.json",
+    "97.75 s wall, 59.65 s user, 5.18 s sys, 242648 KiB max RSS"
+  ],
+  "verifiedBy": [
+    "holders-at-ledger verify",
+    "scripts/verify-snapshot.py"
+  ],
+  "planSha256": "e151a6e3c338c81a65b6d49e0b4b9db0ba3b253b1043764302f3102f5a6b0bd4"
+}

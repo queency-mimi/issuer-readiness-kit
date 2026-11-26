@@ -27,7 +27,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 | dtc-kit | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 260 tests passing |
 | preflight-harness | TypeScript | `packages/preflight-harness` | In repo: 87 tests (1 opt-in skip), read-only |
 | maker-checker | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
-| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | Planned (M4) |
+| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 63 tests offline; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
 | token-invariants | Rust | `crates/token-invariants-*` | Planned (M5) |
 
 The full plan to a working MVP, a single evidence pack from one command and a web console to view it, is in [`MILESTONES.md`](MILESTONES.md).
@@ -38,7 +38,8 @@ The full plan to a working MVP, a single evidence pack from one command and a we
 
 - Node.js 22.18 or later (24 recommended; see `.nvmrc`). TypeScript runs directly through Node's type stripping, so there is no build step.
 - pnpm 10.22.0
-- Rust 1.97.1 with the `wasm32v1-none` target, pinned in `rust-toolchain.toml` (needed from M4 onwards)
+- Rust 1.97.1 with the `wasm32v1-none` target, pinned in `rust-toolchain.toml`
+- Python 3 with `jsonschema` (the independent holders-at-ledger verifier)
 
 ### Install and verify
 
@@ -87,6 +88,16 @@ pnpm mkr:contract:test        # the demo SEP-57 token (contracts/rwa-demo)
 
 Demo only: testnet, unaudited, never holds keys.
 
+### Record-date holders (holders-at-ledger)
+
+```sh
+cargo run -p sik-holders-at-ledger-cli -- verify fixtures/holders-at-ledger/golden/robovac-65290900.json
+python3 -I scripts/holders-at-ledger/verify-snapshot.py fixtures/holders-at-ledger/golden/robovac-65290900.json
+bash scripts/holders-at-ledger/check.sh   # this tool's crates and the Python verifier only
+```
+
+The CLI and the Python script share no code, so the snapshot hash is checked by two implementations. Read-only mainnet: the lake and state index it builds live in `.cache/`, which is never committed.
+
 ## Repository layout
 
 ```
@@ -108,7 +119,7 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/adr/ADR-0001-monorepo.md`](docs/adr/ADR-0001-monorepo.md): why the five tools share one repository
 - [`docs/MIGRATION.md`](docs/MIGRATION.md): where each source file lands, and its move status
-- [`docs/dtc-kit/`](docs/dtc-kit/), [`docs/preflight-harness/`](docs/preflight-harness/), [`docs/maker-checker/`](docs/maker-checker/): each tool's specification, architecture, risks and testing
+- [`docs/dtc-kit/`](docs/dtc-kit/), [`docs/preflight-harness/`](docs/preflight-harness/), [`docs/maker-checker/`](docs/maker-checker/), [`docs/holders-at-ledger/`](docs/holders-at-ledger/): each tool's specification, architecture, risks and testing
 
 ## License
 
