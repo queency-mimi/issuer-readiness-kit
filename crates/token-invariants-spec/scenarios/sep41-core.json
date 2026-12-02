@@ -1,0 +1,79 @@
+[
+  {
+    "id": "SC-S41-01",
+    "invariant": "IV-S41-01",
+    "title": "transfer moves exactly the amount and nothing else",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "1000" }, "expect": { "ok": true, "events": [{ "topics": ["mint", "alice"], "data": "1000" }] } },
+      { "op": "transfer", "args": { "from": "alice", "to": "bob", "amount": "300" }, "expect": { "ok": true, "events": [{ "topics": ["transfer", "alice", "bob"], "data": "300" }] } }
+    ],
+    "assert": { "balances": { "alice": "700", "bob": "300", "carol": "0" }, "totalSupply": "1000" }
+  },
+  {
+    "id": "SC-S41-02",
+    "invariant": "IV-S41-04",
+    "title": "transfer above balance fails atomically",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "100" }, "expect": { "ok": true } },
+      { "op": "transfer", "args": { "from": "alice", "to": "bob", "amount": "101" }, "expect": { "ok": false, "events": [] } }
+    ],
+    "assert": { "balances": { "alice": "100", "bob": "0" }, "totalSupply": "100" }
+  },
+  {
+    "id": "SC-S41-03",
+    "invariant": "IV-S41-07",
+    "title": "approve overwrites rather than adds",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "1000" }, "expect": { "ok": true } },
+      { "op": "approve", "args": { "from": "alice", "spender": "spender", "amount": "500", "expires_in": "1000" }, "expect": { "ok": true } },
+      { "op": "approve", "args": { "from": "alice", "spender": "spender", "amount": "200", "expires_in": "1000" }, "expect": { "ok": true } }
+    ],
+    "assert": { "allowances": [{ "from": "alice", "spender": "spender", "amount": "200" }], "balances": { "alice": "1000" } }
+  },
+  {
+    "id": "SC-S41-04",
+    "invariant": "IV-S41-09",
+    "title": "transfer_from consumes the allowance by exactly the amount",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "1000" }, "expect": { "ok": true } },
+      { "op": "approve", "args": { "from": "alice", "spender": "spender", "amount": "400", "expires_in": "1000" }, "expect": { "ok": true } },
+      { "op": "transfer_from", "args": { "spender": "spender", "from": "alice", "to": "bob", "amount": "150" }, "expect": { "ok": true, "events": [{ "topics": ["transfer", "alice", "bob"], "data": "150" }] } }
+    ],
+    "assert": { "allowances": [{ "from": "alice", "spender": "spender", "amount": "250" }], "balances": { "alice": "850", "bob": "150" }, "totalSupply": "1000" }
+  },
+  {
+    "id": "SC-S41-05",
+    "invariant": "IV-S41-10",
+    "title": "transfer_from above allowance fails atomically",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "1000" }, "expect": { "ok": true } },
+      { "op": "approve", "args": { "from": "alice", "spender": "spender", "amount": "100", "expires_in": "1000" }, "expect": { "ok": true } },
+      { "op": "transfer_from", "args": { "spender": "spender", "from": "alice", "to": "bob", "amount": "101" }, "expect": { "ok": false, "events": [] } }
+    ],
+    "assert": { "allowances": [{ "from": "alice", "spender": "spender", "amount": "100" }], "balances": { "alice": "1000", "bob": "0" } }
+  },
+  {
+    "id": "SC-S41-06",
+    "invariant": "IV-S41-13",
+    "title": "burn lowers balance and supply by exactly the amount",
+    "tags": ["@sep41"],
+    "steps": [
+      { "op": "mint", "args": { "to": "alice", "amount": "1000" }, "expect": { "ok": true } },
+      { "op": "burn", "args": { "from": "alice", "amount": "400" }, "expect": { "ok": true, "events": [{ "topics": ["burn", "alice"], "data": "400" }] } }
+    ],
+    "assert": { "balances": { "alice": "600" }, "totalSupply": "600" }
+  },
+  {
+    "id": "SC-S41-07",
+    "invariant": "IV-S41-18",
+    "title": "an address that never held tokens has balance 0",
+    "tags": ["@sep41"],
+    "steps": [],
+    "assert": { "balances": { "carol": "0" }, "totalSupply": "0" }
+  }
+]

@@ -1,0 +1,54 @@
+[package]
+name = "sik-token-invariants-subject-min"
+description = "Minimal SEP-41 reference token written for this project; the smoke-test subject. DEMO-ONLY, not for value."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[features]
+# Planted bugs used to prove the invariants can fail (INV-006). Off by default.
+# Each one enables `planted`, which switches off the conforming-subject tests.
+# scripts/mutants.sh runs them one by one and checks the named invariant fires.
+planted = []
+bug-transfer-burns-one = ["planted"]
+bug-approve-adds = ["planted"]
+bug-transfer-from-keeps-allowance = ["planted"]
+bug-burn-from-keeps-allowance = ["planted"]
+bug-burn-keeps-supply = ["planted"]
+bug-mint-no-event = ["planted"]
+bug-transfer-event-wrong-amount = ["planted"]
+bug-allows-overdraft = ["planted"]
+bug-negative-amount-accepted = ["planted"]
+bug-transfer-no-auth = ["planted"]
+bug-transfer-from-auths-owner = ["planted"]
+bug-approve-reserves = ["planted"]
+bug-metadata-mutates = ["planted"]
+bug-balance-emits = ["planted"]
+bug-clawback-emits-burn = ["planted"]
+bug-allowance-ignores-expiry = ["planted"]
+bug-muxed-drops-id = ["planted"]
+bug-self-transfer-stale-read = ["planted"]
+bug-zero-spend-clears-allowance = ["planted"]
+bug-approve-past-expiry = ["planted"]
+bug-mint-inexact = ["planted"]
+bug-burn-inexact = ["planted"]
+bug-clawback-inexact = ["planted"]
+bug-transfer-from-overdraft = ["planted"]
+bug-transfer-from-no-event = ["planted"]
+bug-burn-event-wrong-amount = ["planted"]
+bug-balance-negative-unknown = ["planted"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+sik-token-invariants-harness = { path = "../token-invariants-harness" }
+sik-token-invariants-spec = { path = "../token-invariants-spec" }
+proptest = { workspace = true }

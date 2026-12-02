@@ -1,0 +1,3997 @@
+{
+  "capture": {
+    "capturedFrom": "2026-11-04T01:48:23Z",
+    "capturedTo": "2026-11-04T01:48:57Z",
+    "datalakeUrl": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet",
+    "ledgerMax": 65293974,
+    "ledgerMin": 65173046,
+    "ledgersRead": 94,
+    "rpcLedgerRange": [
+      65173015,
+      65293974
+    ],
+    "rpcUrls": [
+      "https://mainnet.sorobanrpc.com"
+    ]
+  },
+  "format": "sik.token-census",
+  "formatVersion": "0.1.0",
+  "limits": [
+    "Population is what Stellar Expert lists as contract tokens with >= minHolders holders (its `trustlines.total`), plus the Hubble `contract_token_balance_sources` seed rows and a small SAC baseline. Tokens Stellar Expert does not list are missing; its sort by holders is not strictly monotonic, so a token near the threshold can be missed.",
+    "Replay is checked per transaction on sampled ledgers (getEvents sample spread over the RPC retention window, plus a short trailing window), not over full history. `consistent` means no mismatch in the sample, not that the token is correct.",
+    "Ledgers are chosen from the token's own events, so a token that changes balances in ledgers where it emits nothing is only caught if such a change falls in the trailing window or in a sampled ledger.",
+    "Balance storage layout is inferred (key `Vec[Symbol, .., Address]` with one address and a numeric or `amount`/`balance` value). Tokens that keep balances elsewhere (instance storage, share math) show `layout-unknown`.",
+    "Native XLM `G...` balances and the SAC issuer are out of scope of the replay check; classic account reconciliation is SDF's Go `token_transfer.VerifyEvents`.",
+    "Interface checks read the declared `contractspecv0`, not behaviour. SEP-57 detection is by function names (>= 3 markers).",
+    "Tip checks compare `balance()` (RPC simulation, read-only) with the holder's storage entry read at roughly the same ledger; a holder that moved between the two reads can show a spurious difference.",
+    "Nothing here is an audit or a certification. Every network read was read-only; no transaction was signed or sent."
+  ],
+  "population": {
+    "capturedAt": "2026-11-04T01:31:52Z",
+    "minHolders": 100,
+    "sources": [
+      "https://api.stellar.expert/explorer/public/asset?sort=trustlines&order=desc (74 pages of 200)",
+      "https://raw.githubusercontent.com/stellar/stellar-dbt-public/master/seeds/contract_token_balance_sources.csv"
+    ],
+    "tokens": 45
+  },
+  "summary": {
+    "byEventShapeVerdict": {
+      "legacy-shapes": 5,
+      "none-seen": 30,
+      "sep41-v0.5": 7,
+      "sep41-v0.5+map": 3
+    },
+    "byReplayVerdict": {
+      "consistent": 14,
+      "no-activity-in-sample": 30,
+      "no-comparable-change": 1
+    },
+    "drift": [],
+    "legacyOrDeviatingShapes": [
+      "CCA2ZJP5BVRXYTQH4FAGHCAUMRYCXVC4CRYC2NXHWMR7TIVX36U7F5HR (MERU)",
+      "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D (POOL)",
+      "CC767WIU5QGJMXYHDDYJAJEF2YWPHOXOZDWD3UUAZVS4KQPRXCKPT2YZ (SVT)",
+      "CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ (POOL)",
+      "CDZ4QRNY63YKJY7FLBTJUVPX3Z3U56JY5KHNHQEYI5F5MYLMC5YNRIXE (POOL)"
+    ],
+    "mapShapedEvents": [
+      "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA (XLM)",
+      "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 (USDC)",
+      "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO (XAUM)"
+    ],
+    "metadataIssues": [
+      "CCSNFZ5RA2EHTSMK2A5ZDXRCAQBYBVFAPJFNWP5BJECLIL4J5UBLLUQG (BLT)"
+    ],
+    "missingSep41Functions": [],
+    "sep57Claimed": [],
+    "tipDifferences": [],
+    "toMuxedIdSeen": [
+      "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA (XLM)",
+      "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 (USDC)",
+      "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO (XAUM)"
+    ],
+    "tokens": 45,
+    "transferToIsAddress": [
+      "CCA2ZJP5BVRXYTQH4FAGHCAUMRYCXVC4CRYC2NXHWMR7TIVX36U7F5HR (MERU)",
+      "CDHVVCZ46PXDTGZ6NZJCS4544ZHYIVROAOWEDJNXYXPYA2MPWXQFMTR5 (KLT)",
+      "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM (CPAL)",
+      "CC767WIU5QGJMXYHDDYJAJEF2YWPHOXOZDWD3UUAZVS4KQPRXCKPT2YZ (SVT)",
+      "CBNKCU3HGFKHFOF7JTGXQCNKE3G3DXS5RDBQUKQMIIECYKXPIOUGB2S3 (BNSUSDC)",
+      "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN (SolvBTC)",
+      "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV (deJTRSY)",
+      "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J (xSolvBTC)",
+      "CAIZ3NMNPEN5SQISJV7PD2YY6NI6DIPFA4PCRUBOGDE4I7A3DXDLK5OI (BNSEURC)",
+      "CA3EM2NJSNY5NUQPUXGPGYYLNMGMWMYPIEEU6IGCP6U3N7A5RZTW3TLD (PC000)",
+      "CAEZVGE4HOFFP6B7AA4OGTT4WJG45QAIXVXSVEI3PMWEAXWBUYBRV7DD (PC000)",
+      "CAOCXWNXCG63U43DCJSS52FDAFT2ZXY2T2UZF3ZYVZ4LLLFVFRF2GM6Z (PC000)",
+      "CASDV5U5YOAQDEF4K6PRHQB5CDRCJJSPAGOLWPXAKQHW6O6ET5XRJPGX (PC000)",
+      "CAUG7XBC3Q4PNAFFA2OEELTVB4CVVLQ2IHIYEEOU6EXMCCND7BFLNP5A (PC000)",
+      "CB42I4CUI4VHF5JEOOAPGDS7WKHTZ3W6ODUKC2ARTMERGAE3KAIAWY4H (PC000)",
+      "CB53TITR65ZKTREWEWEEKMFAQZAE6IPJONH32JWOFOWJPHZL6ODP6R4F (PC004)",
+      "CB54KJME7PKX3LGNPGLDWFHPBIG7Q4RIPUV7ZXVDZTWGW4X3Q3ZIHAKH (PC000)",
+      "CBFVIMDN6DIJV6P5TLOTOD5OI3ZDLF4OEKZSGNDUUTMZWIPH7EHCKHCU (PC022)",
+      "CBIYNKPYSB7MNWT6GAC2HI3ZARTMMAVFDLTVGVNE3RJCFYWMGMSJXH5H (PC683)",
+      "CBJEMENPPZRWAFEFKFO36NXFL3ZHKUA52NVPFRALBG3OAHAGV5DZGTGZ (PC004)",
+      "CCAOTG4TATUWKAB2YDIFWT2Y36VDWVVS3BJMZ5Z7MVXJJOCNTJO3KJ6M (PC000)",
+      "CCKXPBTQ7NIF4ZNTZR7VG3NMCRIGUSQ6POWR5725PBE6OBAZRBWN5C4L (PC054)",
+      "CCRJPLCJCVU27DFGGEBMXRXT5SC33IZP7AFOU7K5O5CG5AJCNS6X73QZ (PC000)",
+      "CD23Z563UVH3F6RBT2V3V7HA5TGBNP67WJCDGOONESELAFWC65NZZUBX (PC000)",
+      "CD7NSKQJDENO7K7VS54EUBMRBTQFLBUERZJFMIFJ5IBS5UCTTZVKGOT5 (PC000)",
+      "CDBAHE7CX674ZZLWUPIU5BYR27DIAIO4JJGD4UEAXUYBAQL6K2S76AIG (PC000)",
+      "CDBGLIZXR2P7R6OON3SFJDQ3AHSKHLE4Q4KVY7FJSY75Y6KDDHVG6ZTL (PC683)",
+      "CDHSV2IR5OBFKYUPIS7WGHTZRZLRSL3D37AGHQTI6JVCOJHSRLOPASST (PC000)",
+      "CDIOOHZ26D75IOS2NZAWOKEHO2EZW53BKI64MGHXKIMEAOTFUIIUZDO5 (PC875)",
+      "CDKDI2MDCLYWNNX32TU3VQAWYXNQTYHYEASRCT25SYY3KXPLUBSQGMDP (PC000)",
+      "CDNAOMKO7226TS6IWE4CYBYFBXKBFUCTE2BAJJ5ROND44TIADBDYRYXR (PC000)",
+      "CDRU6URDNSDMUN5KT5ZEBAXMVYIZSCMHKLOEZIH4BMAOL3UV6BUKWNLC (PC054)",
+      "CDTAEVHNBQ6244VKQDGR6EV3BAA4OVGM5FVZPJDJBZAWO72AEP6YKBPC (PC006)"
+    ],
+    "zeroMuxedIdSeen": []
+  },
+  "tokens": [
+    {
+      "code": "XLM",
+      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "eventShapeVerdict": "sep41-v0.5+map",
+      "events": {
+        "classes": {
+          "conforming-extra-topics": 86
+        },
+        "customEventNames": [
+          "fee"
+        ],
+        "dataFormats": {
+          "map": 6,
+          "single": 80
+        },
+        "ledgerEventsSampled": 86,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {
+          "L": 33
+        },
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "fee [addr:G] -> i128": 76,
+          "transfer [addr:G,addr:G,str] -> i128": 47,
+          "transfer [addr:G,addr:G,str] -> map{amount:i128,to_muxed_id:str}": 6,
+          "transfer [addr:G,addr:L,str] -> i128": 19,
+          "transfer [addr:L,addr:G,str] -> i128": 14
+        },
+        "toMuxedIdTypes": {
+          "str": 6
+        },
+        "zeroMuxedId": 0
+      },
+      "executable": "stellar-asset",
+      "holdersReported": 11142637,
+      "hubbleSeedSuggestion": null,
+      "interface": null,
+      "interfaceNote": "stellar-asset contract: interface implemented by the host, not read from a Wasm spec",
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "native",
+        "symbol": "native"
+      },
+      "notes": [
+        "377 sampled transactions dropped by the per-token cap",
+        "native XLM: only contract (C...) holders reconciled; account balances also move by fees (SDF Go VerifyEvents covers them)"
+      ],
+      "origin": [
+        "sac-baseline"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [
+          {
+            "field": "amount",
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 65,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 40,
+        "txsWithSep41Events": 40,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-comparable-change",
+      "sdkVersion": null,
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": null
+    },
+    {
+      "code": "USDC",
+      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "eventShapeVerdict": "sep41-v0.5+map",
+      "events": {
+        "classes": {
+          "conforming-extra-topics": 136
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "map": 29,
+          "single": 107
+        },
+        "ledgerEventsSampled": 36,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {
+          "L": 22
+        },
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "mint [addr:C,str] -> i128": 1,
+          "transfer [addr:C,addr:G,str] -> i128": 2,
+          "transfer [addr:G,addr:C,str] -> i128": 2,
+          "transfer [addr:G,addr:G,str] -> i128": 80,
+          "transfer [addr:G,addr:G,str] -> map{amount:i128,to_muxed_id:str}": 28,
+          "transfer [addr:G,addr:G,str] -> map{amount:i128,to_muxed_id:u64}": 1,
+          "transfer [addr:G,addr:L,str] -> i128": 11,
+          "transfer [addr:L,addr:G,str] -> i128": 11
+        },
+        "toMuxedIdTypes": {
+          "str": 28,
+          "u64": 1
+        },
+        "zeroMuxedId": 0
+      },
+      "executable": "stellar-asset",
+      "holdersReported": 2520133,
+      "hubbleSeedSuggestion": null,
+      "interface": null,
+      "interfaceNote": "stellar-asset contract: interface implemented by the host, not read from a Wasm spec",
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "pass",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+        "symbol": "USDC"
+      },
+      "notes": [
+        "1848 sampled transactions dropped by the per-token cap"
+      ],
+      "origin": [
+        "sac-baseline"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "trustline": 49
+        },
+        "chosenLayouts": [
+          {
+            "field": "amount",
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          },
+          {
+            "kind": "trustline"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 25,
+        "matches": 25,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 15,
+        "txsInSample": 40,
+        "txsWithSep41Events": 16,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": null,
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": null
+    },
+    {
+      "code": "AQUA",
+      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming-extra-topics": 112
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 112
+        },
+        "ledgerEventsSampled": 12,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {
+          "L": 71
+        },
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "transfer [addr:C,addr:C,str] -> i128": 9,
+          "transfer [addr:C,addr:G,str] -> i128": 6,
+          "transfer [addr:G,addr:C,str] -> i128": 2,
+          "transfer [addr:G,addr:G,str] -> i128": 24,
+          "transfer [addr:G,addr:L,str] -> i128": 32,
+          "transfer [addr:L,addr:G,str] -> i128": 39
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "stellar-asset",
+      "holdersReported": 192192,
+      "hubbleSeedSuggestion": null,
+      "interface": null,
+      "interfaceNote": "stellar-asset contract: interface implemented by the host, not read from a Wasm spec",
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+        "symbol": "AQUA"
+      },
+      "notes": [
+        "113 sampled transactions dropped by the per-token cap"
+      ],
+      "origin": [
+        "sac-baseline"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "trustline": 37
+        },
+        "chosenLayouts": [
+          {
+            "field": "amount",
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          },
+          {
+            "kind": "trustline"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 3,
+        "matches": 3,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 3,
+        "txsInSample": 40,
+        "txsWithSep41Events": 6,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": null,
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": null
+    },
+    {
+      "code": "MERU",
+      "contract": "CCA2ZJP5BVRXYTQH4FAGHCAUMRYCXVC4CRYC2NXHWMR7TIVX36U7F5HR",
+      "eventShapeVerdict": "legacy-shapes",
+      "events": {
+        "classes": {
+          "conforming": 30,
+          "legacy-admin-topic": 28
+        },
+        "customEventNames": [
+          "<str>"
+        ],
+        "dataFormats": {
+          "single": 58
+        },
+        "ledgerEventsSampled": 16,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "<str> [sym] -> map{amounts:vec[i128],depositor:addr:G,df_tokens_minted:i128,total_managed_funds_before:vec[map{asset:addr:C,idle_amount:i128,invested_amount:i128,strategy_allocations:vec[map{amount:i128,paused:bool,strategy_address:addr:C},map{amount:i128,paused:bool,strategy_address:addr:C}],total_amount:i128}],total_supply_before:i128}": 28,
+          "<str> [sym] -> map{amounts_withdrawn:vec[i128],df_tokens_burned:i128,total_managed_funds_before:vec[map{asset:addr:C,idle_amount:i128,invested_amount:i128,strategy_allocations:vec[map{amount:i128,paused:bool,strategy_address:addr:C},map{amount:i128,paused:bool,strategy_address:addr:C}],total_amount:i128}],total_supply_before:i128,withdrawer:addr:G}": 30,
+          "burn [addr:G] -> i128": 30,
+          "mint [addr:C,addr:G] -> i128": 28
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 26774,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 44,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "fail",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "DeFindex-Vault-Meru",
+        "symbol": "MERU"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 8
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 1,
+        "createdReconstructed": 1,
+        "holderChecks": 8,
+        "matches": 8,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 8,
+        "txsInSample": 8,
+        "txsWithSep41Events": 8,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.6#0c47dcfa187069d241f11fb082730f667b55e802",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+    },
+    {
+      "code": "BLT",
+      "contract": "CCSNFZ5RA2EHTSMK2A5ZDXRCAQBYBVFAPJFNWP5BJECLIL4J5UBLLUQG",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 5000,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 20,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "allowance: (owner, spender) vs SEP-41 (from, spender)",
+          "approve: (owner, spender, amount, live_until_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": null,
+        "issues": [
+          "decimals() failed: HostError: Error(Contract, #105)",
+          "name() failed: HostError: Error(Contract, #105)",
+          "symbol() failed: HostError: Error(Contract, #105)"
+        ],
+        "name": null,
+        "symbol": null
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "25.3.1#e50d95af029c83196dd122f0154bac3f1302394b",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "7fc336bee7129a452374451348d5a666cd1f5c6296620deb5782383996b409d4"
+    },
+    {
+      "code": "KLT",
+      "contract": "CDHVVCZ46PXDTGZ6NZJCS4544ZHYIVROAOWEDJNXYXPYA2MPWXQFMTR5",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 23
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 23
+        },
+        "ledgerEventsSampled": 6,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 17,
+        "shapes": {
+          "burn [addr:G] -> i128": 1,
+          "mint [addr:G] -> i128": 22
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 1021,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": true,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "allowance: (owner, spender) vs SEP-41 (from, spender)",
+          "approve: (owner, spender, amount, live_until_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "pass",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "LOYALTY TOKEN BY KEYBAN",
+        "symbol": "KLT"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 6
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 6,
+        "matches": 6,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 6,
+        "txsInSample": 6,
+        "txsWithSep41Events": 6,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.8#f46e9e0610213bbb72285566f9dd960ff96d03d8",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "a0db88b6da6f83bf1c2c8fafcc8fa9cf9d2abc7f8507d831d086aa2c6ad5fc1b"
+    },
+    {
+      "code": "POOL",
+      "contract": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+      "eventShapeVerdict": "legacy-shapes",
+      "events": {
+        "classes": {
+          "conforming": 7,
+          "legacy-admin-topic": 6
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 13
+        },
+        "ledgerEventsSampled": 6,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 7,
+        "shapes": {
+          "burn [addr:G] -> i128": 7,
+          "mint [addr:C,addr:G] -> i128": 6
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 625,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "fail",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 6
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 6,
+        "matches": 6,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 6,
+        "txsInSample": 6,
+        "txsWithSep41Events": 6,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "CPAL",
+      "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 6
+        },
+        "customEventNames": [
+          "POOL"
+        ],
+        "dataFormats": {
+          "single": 6
+        },
+        "ledgerEventsSampled": 3,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 6,
+        "shapes": {
+          "POOL [sym] -> map{caller:addr:C,token_amount_in:i128,token_amount_out:i128,token_in:addr:C,token_out:addr:C}": 3,
+          "transfer [addr:C,addr:G] -> i128": 4,
+          "transfer [addr:G,addr:G] -> i128": 2
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 608,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 30,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Comet Pool Token",
+        "symbol": "CPAL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 6
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 6,
+        "matches": 6,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 3,
+        "txsInSample": 3,
+        "txsWithSep41Events": 3,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "20.5.0#9e2c3022b4355b224a7a814e13ba51761eeb14bb",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36"
+    },
+    {
+      "code": "SVT",
+      "contract": "CC767WIU5QGJMXYHDDYJAJEF2YWPHOXOZDWD3UUAZVS4KQPRXCKPT2YZ",
+      "eventShapeVerdict": "legacy-shapes",
+      "events": {
+        "classes": {
+          "conforming": 8,
+          "legacy-admin-topic": 2
+        },
+        "customEventNames": [
+          "<str>"
+        ],
+        "dataFormats": {
+          "single": 10
+        },
+        "ledgerEventsSampled": 10,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 10,
+        "shapes": {
+          "<str> [sym] -> map{amounts:vec[i128],depositor:addr:G,df_tokens_minted:i128,total_managed_funds_before:vec[map{asset:addr:C,idle_amount:i128,invested_amount:i128,strategy_allocations:vec[map{amount:i128,paused:bool,strategy_address:addr:C},map{amount:i128,paused:bool,strategy_address:addr:C}],total_amount:i128}],total_supply_before:i128}": 2,
+          "<str> [sym] -> map{amounts_withdrawn:vec[i128],df_tokens_burned:i128,total_managed_funds_before:vec[map{asset:addr:C,idle_amount:i128,invested_amount:i128,strategy_allocations:vec[map{amount:i128,paused:bool,strategy_address:addr:C},map{amount:i128,paused:bool,strategy_address:addr:C}],total_amount:i128}],total_supply_before:i128,withdrawer:addr:G}": 8,
+          "burn [addr:G] -> i128": 8,
+          "mint [addr:C,addr:G] -> i128": 2
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 511,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 44,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "fail",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "DeFindex-Vault-SeevVault",
+        "symbol": "SVT"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 5
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 5,
+        "matches": 5,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 5,
+        "txsInSample": 5,
+        "txsWithSep41Events": 5,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.6#0c47dcfa187069d241f11fb082730f667b55e802",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+    },
+    {
+      "code": "BNSUSDC",
+      "contract": "CBNKCU3HGFKHFOF7JTGXQCNKE3G3DXS5RDBQUKQMIIECYKXPIOUGB2S3",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 339,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 44,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "DeFindex-Vault-BeansUsdcVault",
+        "symbol": "BNSUSDC"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.6#0c47dcfa187069d241f11fb082730f667b55e802",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+    },
+    {
+      "code": "POOL",
+      "contract": "CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ",
+      "eventShapeVerdict": "legacy-shapes",
+      "events": {
+        "classes": {
+          "conforming": 6,
+          "legacy-admin-topic": 2
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 8
+        },
+        "ledgerEventsSampled": 4,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 4,
+        "shapes": {
+          "burn [addr:G] -> i128": 6,
+          "mint [addr:C,addr:G] -> i128": 2
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 330,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "fail",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 4
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 1,
+        "createdReconstructed": 1,
+        "holderChecks": 4,
+        "matches": 4,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 4,
+        "txsInSample": 4,
+        "txsWithSep41Events": 4,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "SolvBTC",
+      "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 108
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 108
+        },
+        "ledgerEventsSampled": 8,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "transfer [addr:C,addr:C] -> i128": 7,
+          "transfer [addr:C,addr:G] -> i128": 51,
+          "transfer [addr:G,addr:C] -> i128": 50
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 274,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 36,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "allowance: (owner, spender) vs SEP-41 (from, spender)",
+          "approve: (owner, spender, amount, live_until_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 8,
+        "issues": [],
+        "name": "Solv BTC",
+        "symbol": "SolvBTC"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 16
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 16,
+        "matches": 16,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 8,
+        "txsInSample": 8,
+        "txsWithSep41Events": 8,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.8#f46e9e0610213bbb72285566f9dd960ff96d03d8",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f"
+    },
+    {
+      "code": "deJTRSY",
+      "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 6
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 6
+        },
+        "ledgerEventsSampled": 3,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 3,
+        "shapes": {
+          "transfer [addr:C,addr:G] -> i128": 2,
+          "transfer [addr:G,addr:C] -> i128": 4
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 247,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 32,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "allowance: (owner, spender) vs SEP-41 (from, spender)",
+          "approve: (owner, spender, amount, live_until_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 18,
+        "issues": [],
+        "name": "deJTRSY",
+        "symbol": "deJTRSY"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 6
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 6,
+        "matches": 6,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 3,
+        "txsInSample": 3,
+        "txsWithSep41Events": 3,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.8#f46e9e0610213bbb72285566f9dd960ff96d03d8",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "5afd1577414b3183f73b1bff0b53611ab7ba71fc3948c874e588d56496a1677d"
+    },
+    {
+      "code": "xSolvBTC",
+      "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 108
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 108
+        },
+        "ledgerEventsSampled": 8,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 100,
+        "shapes": {
+          "transfer [addr:C,addr:G] -> i128": 55,
+          "transfer [addr:G,addr:C] -> i128": 53
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 233,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 36,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "allowance: (owner, spender) vs SEP-41 (from, spender)",
+          "approve: (owner, spender, amount, live_until_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 8,
+        "issues": [],
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 16
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 16,
+        "matches": 16,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 8,
+        "txsInSample": 8,
+        "txsWithSep41Events": 8,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "22.0.8#f46e9e0610213bbb72285566f9dd960ff96d03d8",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "f11078394fd06b3992b4274611a7c47809707bdce61254cffa6dd40fcaad364f"
+    },
+    {
+      "code": "POOL",
+      "contract": "CDOY7ILRR7PDGLBXZUPSENB6XOET77PR2JY3HXDGQS3TS4T764OYBUGO",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 206,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "POOL",
+      "contract": "CAE7QJ6YLLAOBSDUIFTHD3UH7RJ6IUZVXOOTOX4PXEUNYEQ3N5TYTZSI",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 173,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "POOL",
+      "contract": "CAFEXSVTYRXJSAQWI6JZE5VL3US5XMDKDNQFACPYTKJNSHCHCU2ER4YE",
+      "eventShapeVerdict": "sep41-v0.5",
+      "events": {
+        "classes": {
+          "conforming": 2
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 2
+        },
+        "ledgerEventsSampled": 1,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 1,
+        "shapes": {
+          "burn [addr:G] -> i128": 2
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 167,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "pass",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 1
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 1,
+        "matches": 1,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 1,
+        "txsInSample": 1,
+        "txsWithSep41Events": 1,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 1,
+        "differences": [],
+        "matches": 1
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "POOL",
+      "contract": "CDB6M5RVCMJ5LDUGBEA76GFNGJDQTPZPXDFT4B7NXIUDTADYDVS4RUCA",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 160,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "POOL",
+      "contract": "CDZ4QRNY63YKJY7FLBTJUVPX3Z3U56JY5KHNHQEYI5F5MYLMC5YNRIXE",
+      "eventShapeVerdict": "legacy-shapes",
+      "events": {
+        "classes": {
+          "legacy-admin-topic": 4
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "single": 4
+        },
+        "ledgerEventsSampled": 2,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 2,
+        "shapes": {
+          "mint [addr:C,addr:G] -> i128": 4
+        },
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 137,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 19,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": false,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "fail",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Pool Share Token",
+        "symbol": "POOL"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 2
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 2,
+        "createdReconstructed": 2,
+        "holderChecks": 2,
+        "matches": 2,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 2,
+        "txsInSample": 2,
+        "txsWithSep41Events": 2,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "25.3.0#dcbea44513feb7734af6b6c4aced2c4a7a2715d0",
+      "tip": {
+        "checked": 2,
+        "differences": [],
+        "matches": 2
+      },
+      "wasmHash": "72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624"
+    },
+    {
+      "code": "BNSEURC",
+      "contract": "CAIZ3NMNPEN5SQISJV7PD2YY6NI6DIPFA4PCRUBOGDE4I7A3DXDLK5OI",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": 112,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 44,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "DeFindex-Vault-BeansEurcVault",
+        "symbol": "BNSEURC"
+      },
+      "notes": [],
+      "origin": [
+        "stellar-expert"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.6#0c47dcfa187069d241f11fb082730f667b55e802",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "ae3409a4090bc087b86b4e9b444d2b8017ccd97b90b069d44d005ab9f8e1468b"
+    },
+    {
+      "code": "PC000",
+      "contract": "CA3EM2NJSNY5NUQPUXGPGYYLNMGMWMYPIEEU6IGCP6U3N7A5RZTW3TLD",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000094",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CAEZVGE4HOFFP6B7AA4OGTT4WJG45QAIXVXSVEI3PMWEAXWBUYBRV7DD",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000006",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CAOCXWNXCG63U43DCJSS52FDAFT2ZXY2T2UZF3ZYVZ4LLLFVFRF2GM6Z",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000001",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CASDV5U5YOAQDEF4K6PRHQB5CDRCJJSPAGOLWPXAKQHW6O6ET5XRJPGX",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000464",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CAUG7XBC3Q4PNAFFA2OEELTVB4CVVLQ2IHIYEEOU6EXMCCND7BFLNP5A",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0009510",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CB42I4CUI4VHF5JEOOAPGDS7WKHTZ3W6ODUKC2ARTMERGAE3KAIAWY4H",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000017",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC004",
+      "contract": "CB53TITR65ZKTREWEWEEKMFAQZAE6IPJONH32JWOFOWJPHZL6ODP6R4F",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0048343",
+        "symbol": "PC004"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CB54KJME7PKX3LGNPGLDWFHPBIG7Q4RIPUV7ZXVDZTWGW4X3Q3ZIHAKH",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000095",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC022",
+      "contract": "CBFVIMDN6DIJV6P5TLOTOD5OI3ZDLF4OEKZSGNDUUTMZWIPH7EHCKHCU",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0227697",
+        "symbol": "PC022"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC683",
+      "contract": "CBIYNKPYSB7MNWT6GAC2HI3ZARTMMAVFDLTVGVNE3RJCFYWMGMSJXH5H",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal68376563",
+        "symbol": "PC683"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC004",
+      "contract": "CBJEMENPPZRWAFEFKFO36NXFL3ZHKUA52NVPFRALBG3OAHAGV5DZGTGZ",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0048343",
+        "symbol": "PC004"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "XAUM",
+      "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+      "eventShapeVerdict": "sep41-v0.5+map",
+      "events": {
+        "classes": {
+          "conforming": 28
+        },
+        "customEventNames": [],
+        "dataFormats": {
+          "map": 28
+        },
+        "ledgerEventsSampled": 11,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 17,
+        "shapes": {
+          "transfer [addr:C,addr:C] -> map{amount:i128,to_muxed_id:void}": 24,
+          "transfer [addr:C,addr:G] -> map{amount:i128,to_muxed_id:void}": 2,
+          "transfer [addr:G,addr:C] -> map{amount:i128,to_muxed_id:void}": 2
+        },
+        "toMuxedIdTypes": {
+          "void": 28
+        },
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 52,
+        "hasClawback": false,
+        "hasMint": false,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "transfer: (from, to_muxed, amount) vs SEP-41 (from, to, amount)"
+        ],
+        "sep41TypeDeviations": [],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [
+          "forced_transfer"
+        ],
+        "sep57Missing": [],
+        "transferToType": "muxed_address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "pass",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "pass",
+        "IV-S41-03": "pass"
+      },
+      "metadata": {
+        "decimals": 9,
+        "issues": [],
+        "name": "Matrixdock Gold",
+        "symbol": "XAUM"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {
+          "Vec[Symbol(Balance),Address@1] -> i128": 12
+        },
+        "chosenLayouts": [
+          {
+            "field": null,
+            "holder_index": 1,
+            "kind": "contractData",
+            "symbol": "Balance",
+            "value_type": "i128"
+          }
+        ],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 12,
+        "matches": 12,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 6,
+        "txsInSample": 6,
+        "txsWithSep41Events": 6,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "consistent",
+      "sdkVersion": "23.5.3#d3e1ab2424388b10893b796b0c8e405c5edd03d2",
+      "tip": {
+        "checked": 3,
+        "differences": [],
+        "matches": 3
+      },
+      "wasmHash": "2f91a70d1a90673e280644e0489923858d135dab330fb5ef8e32e64029ecabdd"
+    },
+    {
+      "code": "PC000",
+      "contract": "CCAOTG4TATUWKAB2YDIFWT2Y36VDWVVS3BJMZ5Z7MVXJJOCNTJO3KJ6M",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000067",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC054",
+      "contract": "CCKXPBTQ7NIF4ZNTZR7VG3NMCRIGUSQ6POWR5725PBE6OBAZRBWN5C4L",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0548041",
+        "symbol": "PC054"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CCRJPLCJCVU27DFGGEBMXRXT5SC33IZP7AFOU7K5O5CG5AJCNS6X73QZ",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0006519",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CD23Z563UVH3F6RBT2V3V7HA5TGBNP67WJCDGOONESELAFWC65NZZUBX",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000107",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CD7NSKQJDENO7K7VS54EUBMRBTQFLBUERZJFMIFJ5IBS5UCTTZVKGOT5",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000035",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CDBAHE7CX674ZZLWUPIU5BYR27DIAIO4JJGD4UEAXUYBAQL6K2S76AIG",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000109",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC683",
+      "contract": "CDBGLIZXR2P7R6OON3SFJDQ3AHSKHLE4Q4KVY7FJSY75Y6KDDHVG6ZTL",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal68376563",
+        "symbol": "PC683"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CDHSV2IR5OBFKYUPIS7WGHTZRZLRSL3D37AGHQTI6JVCOJHSRLOPASST",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000065",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC875",
+      "contract": "CDIOOHZ26D75IOS2NZAWOKEHO2EZW53BKI64MGHXKIMEAOTFUIIUZDO5",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal875452551",
+        "symbol": "PC875"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CDKDI2MDCLYWNNX32TU3VQAWYXNQTYHYEASRCT25SYY3KXPLUBSQGMDP",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0003577",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC000",
+      "contract": "CDNAOMKO7226TS6IWE4CYBYFBXKBFUCTE2BAJJ5ROND44TIADBDYRYXR",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0000094",
+        "symbol": "PC000"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC054",
+      "contract": "CDRU6URDNSDMUN5KT5ZEBAXMVYIZSCMHKLOEZIH4BMAOL3UV6BUKWNLC",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0548041",
+        "symbol": "PC054"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    },
+    {
+      "code": "PC006",
+      "contract": "CDTAEVHNBQ6244VKQDGR6EV3BAA4OVGM5FVZPJDJBZAWO72AEP6YKBPC",
+      "eventShapeVerdict": "none-seen",
+      "events": {
+        "classes": {},
+        "customEventNames": [],
+        "dataFormats": {},
+        "ledgerEventsSampled": 0,
+        "muxedAddressTopics": 0,
+        "nonHolderCounterparties": {},
+        "rpcEventsSampled": 0,
+        "shapes": {},
+        "toMuxedIdTypes": {},
+        "zeroMuxedId": 0
+      },
+      "executable": "wasm",
+      "holdersReported": null,
+      "hubbleSeedSuggestion": null,
+      "interface": {
+        "functionsDeclared": 71,
+        "hasClawback": false,
+        "hasMint": true,
+        "hasTotalSupply": true,
+        "sep41Missing": [],
+        "sep41ParamNameDifferences": [
+          "approve: (from, spender, amount, expiration_ledger) vs SEP-41 (from, spender, amount, live_until_ledger)",
+          "balance: (account) vs SEP-41 (id)"
+        ],
+        "sep41TypeDeviations": [
+          "transfer: inputs (address, address, i128) expected (address, muxed_address, i128)"
+        ],
+        "sep57ArityDeviations": [],
+        "sep57Claimed": false,
+        "sep57Markers": [],
+        "sep57Missing": [],
+        "transferToType": "address"
+      },
+      "interfaceNote": null,
+      "invariantsObserved": {
+        "IV-EVT-01": "not-observed",
+        "IV-EVT-03": "not-observed",
+        "IV-EVT-04": "not-observed",
+        "IV-EVT-07": "not-observed",
+        "IV-S41-03": "not-observed"
+      },
+      "metadata": {
+        "decimals": 7,
+        "issues": [],
+        "name": "Private Credit Direct Deal0066237",
+        "symbol": "PC006"
+      },
+      "notes": [],
+      "origin": [
+        "hubble-seed"
+      ],
+      "reconciliation": {
+        "candidateLayouts": {},
+        "chosenLayouts": [],
+        "createdInSample": 0,
+        "createdReconstructed": 0,
+        "holderChecks": 0,
+        "matches": 0,
+        "mismatchCount": 0,
+        "mismatches": [],
+        "outOfScopeHolderDeltas": 0,
+        "silentStorageChanges": 0,
+        "txsCompared": 0,
+        "txsInSample": 0,
+        "txsWithSep41Events": 0,
+        "undecodableSep41Events": 0
+      },
+      "replayVerdict": "no-activity-in-sample",
+      "sdkVersion": "22.0.11#34f7f53ae31e0fd02aab436a9872e79fa671ca02",
+      "tip": {
+        "checked": 0,
+        "differences": [],
+        "matches": 0
+      },
+      "wasmHash": "91f2e5903d7318c831cbde0f42d82e83a5f477bccfafece9c3b3310fa695f421"
+    }
+  ]
+}

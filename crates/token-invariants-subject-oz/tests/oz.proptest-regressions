@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 18c36bf5330f70052eb4a5dfe97b17a05bac8e3f6404d5c5f2f47d487da959f9 # shrinks to steps = [Token(Transfer { from: 3, to: 0, amount: 1 })]

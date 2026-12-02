@@ -1,0 +1,17 @@
+[package]
+name = "sik-token-invariants-cli"
+description = "CLI: list the catalogue, export scenario packs, validate exports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "token-invariants"
+path = "src/main.rs"
+
+[dependencies]
+sik-token-invariants-spec = { path = "../token-invariants-spec" }
+serde_json = { workspace = true }
+clap = { workspace = true }

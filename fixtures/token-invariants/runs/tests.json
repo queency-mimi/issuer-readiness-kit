@@ -1,0 +1,345 @@
+{
+  "format": "sik.test-run",
+  "formatVersion": "0.1.0",
+  "recordedAt": "2026-11-08T20:47:33Z",
+  "command": "cargo test --workspace",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "wallSeconds": 186,
+  "proptestCasesPerProperty": 24,
+  "passed": 69,
+  "failed": 0,
+  "suites": [
+    {
+      "source": "src/lib.rs",
+      "binary": "sik_token_invariants_census",
+      "tests": [
+        {
+          "name": "capture::tests::envelope_is_valid_xdr",
+          "result": "pass"
+        },
+        {
+          "name": "capture::tests::expert_ids_and_spread",
+          "result": "pass"
+        },
+        {
+          "name": "datalake::tests::decompress_reads_a_zstd_frame",
+          "result": "pass"
+        },
+        {
+          "name": "datalake::tests::object_path_matches_the_published_layout",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::consistent_transfer_and_created_holder",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::event_without_storage_change_is_drift",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::non_balance_layout_chosen_by_fit",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::removed_entry_counts_as_zero",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::sac_rows_use_host_layouts_and_skip_native_accounts",
+          "result": "pass"
+        },
+        {
+          "name": "drift::tests::silent_mint_is_drift",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::approve_vec_and_map_accepted",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::deviations_are_reported_not_replayed",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::legacy_admin_mint_credits_second_address",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::sac_transfer_with_asset_topic_and_memo_map",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::sep41_single_value_transfer",
+          "result": "pass"
+        },
+        {
+          "name": "interface::tests::address_transfer_and_missing_burn_from_are_reported",
+          "result": "pass"
+        },
+        {
+          "name": "interface::tests::conforming_spec_has_no_deviations",
+          "result": "pass"
+        },
+        {
+          "name": "net::tests::utc_formatting",
+          "result": "pass"
+        },
+        {
+          "name": "scval::tests::muxed_folds_to_base_account",
+          "result": "pass"
+        },
+        {
+          "name": "scval::tests::numbers_and_shapes",
+          "result": "pass"
+        },
+        {
+          "name": "wasm::tests::reads_custom_sections_and_skips_others",
+          "result": "pass"
+        }
+      ],
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "source": "tests/fixtures.rs",
+      "binary": "fixtures",
+      "tests": [
+        {
+          "name": "committed_census_is_reproducible_from_fixtures",
+          "result": "pass"
+        },
+        {
+          "name": "every_observation_has_provenance_and_decodes",
+          "result": "pass"
+        }
+      ],
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "source": "src/lib.rs",
+      "binary": "sik_token_invariants_harness",
+      "tests": [
+        {
+          "name": "events::tests::decodes_negative_and_large_i128",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::events_both_formats_and_extra_keys_accepted",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::events_extra_trailing_topics_accepted",
+          "result": "pass"
+        },
+        {
+          "name": "events::tests::events_wrong_leading_topics_rejected",
+          "result": "pass"
+        },
+        {
+          "name": "listed::tests::allowlist_gates_both_ends_and_owner_paths",
+          "result": "pass"
+        },
+        {
+          "name": "listed::tests::blocklist_is_the_mirror",
+          "result": "pass"
+        },
+        {
+          "name": "model::tests::expiry_and_past_ledger_rules",
+          "result": "pass"
+        },
+        {
+          "name": "model::tests::model_tracks_supply_and_allowance",
+          "result": "pass"
+        },
+        {
+          "name": "rwa::tests::mint_requires_a_verified_recipient_and_burn_is_not_sep41",
+          "result": "pass"
+        },
+        {
+          "name": "rwa::tests::transfer_gates_follow_the_oz_check_order",
+          "result": "pass"
+        }
+      ],
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "source": "tests/sac.rs",
+      "binary": "sac",
+      "tests": [
+        {
+          "name": "sac_fixed_sequence",
+          "result": "pass"
+        },
+        {
+          "name": "sac_sep41_core_invariants_hold",
+          "result": "pass"
+        }
+      ],
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "source": "src/lib.rs",
+      "binary": "sik_token_invariants_spec",
+      "tests": [
+        {
+          "name": "catalogue::tests::ids_are_unique_well_formed_and_in_known_packs",
+          "result": "pass"
+        },
+        {
+          "name": "catalogue::tests::spec_md_lists_exactly_the_catalogue",
+          "result": "pass"
+        },
+        {
+          "name": "pack::tests::every_pack_exports_and_hash_verifies",
+          "result": "pass"
+        },
+        {
+          "name": "pack::tests::export_is_deterministic",
+          "result": "pass"
+        },
+        {
+          "name": "pack::tests::scenarios_reference_known_invariants_and_have_no_floats",
+          "result": "pass"
+        },
+        {
+          "name": "pack::tests::tampering_breaks_the_hash",
+          "result": "pass"
+        },
+        {
+          "name": "pack::tests::unknown_pack_is_an_error",
+          "result": "pass"
+        }
+      ],
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "source": "tests/invariants.rs",
+      "binary": "invariants",
+      "tests": [
+        {
+          "name": "allowance_is_not_a_reservation",
+          "result": "pass"
+        },
+        {
+          "name": "auth_required_signers_checked",
+          "result": "pass"
+        },
+        {
+          "name": "clawback_emits_only_clawback",
+          "result": "pass"
+        },
+        {
+          "name": "expiry_allowance_reads_zero_after_live_until",
+          "result": "pass"
+        },
+        {
+          "name": "exported_scenarios_execute_against_the_subject",
+          "result": "pass"
+        },
+        {
+          "name": "model_rejects_what_the_token_rejects",
+          "result": "pass"
+        },
+        {
+          "name": "muxed_transfer_credits_base_and_carries_id",
+          "result": "pass"
+        },
+        {
+          "name": "negative_amounts_rejected",
+          "result": "pass"
+        },
+        {
+          "name": "sep41_core_invariants_hold",
+          "result": "pass"
+        }
+      ],
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "source": "tests/oz.rs",
+      "binary": "oz",
+      "tests": [
+        {
+          "name": "allowlist_default_deny_and_both_ends",
+          "result": "pass"
+        },
+        {
+          "name": "allowlist_idempotent_changes_emit_nothing_and_need_operator",
+          "result": "pass"
+        },
+        {
+          "name": "allowlist_owner_gates_approve_and_burn",
+          "result": "pass"
+        },
+        {
+          "name": "blocklist_default_allow_and_either_end",
+          "result": "pass"
+        },
+        {
+          "name": "list_packs_report_a_list_violation",
+          "result": "pass"
+        },
+        {
+          "name": "oz_0_7_1_rwa_drops_to_muxed_id",
+          "result": "pass"
+        },
+        {
+          "name": "oz_0_7_1_rwa_forced_transfer_accepts_unverified_recipient",
+          "result": "pass"
+        },
+        {
+          "name": "oz_allowlist_pack_holds",
+          "result": "pass"
+        },
+        {
+          "name": "oz_blocklist_pack_holds",
+          "result": "pass"
+        },
+        {
+          "name": "oz_fungible_fixed_sequence",
+          "result": "pass"
+        },
+        {
+          "name": "oz_fungible_self_and_zero_transfers",
+          "result": "pass"
+        },
+        {
+          "name": "oz_fungible_sep41_core_holds",
+          "result": "pass"
+        },
+        {
+          "name": "oz_rwa_sep41_paths_hold_for_verified_participants",
+          "result": "pass"
+        },
+        {
+          "name": "oz_rwa_sep57_pack_holds",
+          "result": "pass"
+        },
+        {
+          "name": "rwa_freeze_rules",
+          "result": "pass"
+        },
+        {
+          "name": "rwa_mint_supply_burn_forced",
+          "result": "pass"
+        },
+        {
+          "name": "rwa_operator_authority",
+          "result": "pass"
+        },
+        {
+          "name": "rwa_recovery_pause_compliance_setters",
+          "result": "pass"
+        }
+      ],
+      "passed": 18,
+      "failed": 0
+    }
+  ]
+}

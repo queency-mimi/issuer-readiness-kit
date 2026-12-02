@@ -1,0 +1,516 @@
+{
+  "format": "sik.mutant-run",
+  "formatVersion": "0.1.0",
+  "recordedAt": "2026-11-08T20:30:03Z",
+  "command": "bash scripts/mutants.sh",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "caught": 56,
+  "total": 56,
+  "mutants": [
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-burns-one",
+      "expected": [
+        "IV-S41-01"
+      ],
+      "violation": "IV-S41-01 violated at step 1: Token(Transfer { from: 0, to: 1, amount: 10 }): balance of actor 0 is 89, model says 90"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-approve-adds",
+      "expected": [
+        "IV-EVT-02",
+        "IV-S41-07"
+      ],
+      "violation": "IV-EVT-02 violated at step 1: Approve { from: 0, spender: 3, amount: 200, expires_in: 100 }: expected exactly Decoded { name: \"approve\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: AmountAndLedger(200, 200), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed [Decoded { name: \"approve\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: AmountAndLedger(700, 200), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-from-keeps-allowance",
+      "expected": [
+        "IV-S41-09"
+      ],
+      "violation": "IV-S41-09 violated at step 2: Token(TransferFrom { spender: 3, from: 0, to: 1, amount: 20 }): allowance(0,3) is 50, model says 30"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-burn-from-keeps-allowance",
+      "expected": [
+        "IV-S41-14"
+      ],
+      "violation": "IV-S41-14 violated at step 2: Token(BurnFrom { spender: 3, from: 0, amount: 20 }): allowance(0,3) is 50, model says 30"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-burn-keeps-supply",
+      "expected": [
+        "IV-S41-20"
+      ],
+      "violation": "IV-S41-20 violated at step 1: total_supply()=100, sum of balances=90, model supply=90"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-mint-no-event",
+      "expected": [
+        "IV-EVT-03"
+      ],
+      "violation": "IV-EVT-03 violated at step 0: Mint { to: 0, amount: 10 }: expected exactly Decoded { name: \"mint\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(10), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed []"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-event-wrong-amount",
+      "expected": [
+        "IV-EVT-01"
+      ],
+      "violation": "IV-EVT-01 violated at step 1: Transfer { from: 0, to: 1, amount: 5 }: expected exactly Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed [Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Amount(6), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-allows-overdraft",
+      "expected": [
+        "IV-S41-04"
+      ],
+      "violation": "IV-S41-04 violated at step 1: Transfer { from: 0, to: 1, amount: 50 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-negative-amount-accepted",
+      "expected": [
+        "IV-S41-05"
+      ],
+      "violation": "IV-S41-05 violated at step 1: Transfer { from: 0, to: 1, amount: -5 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-no-auth",
+      "expected": [
+        "IV-S41-17"
+      ],
+      "violation": "IV-S41-17 violated at step 1: Transfer { from: 0, to: 1, amount: 5 }: actor 0 did not have to authorise (auths: 0 entries)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-from-auths-owner",
+      "expected": [
+        "IV-S41-17"
+      ],
+      "violation": "IV-S41-17 violated at step 2: TransferFrom { spender: 3, from: 0, to: 1, amount: 5 }: actor 3 did not have to authorise (auths: 1 entries)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-approve-reserves",
+      "expected": [
+        "IV-S41-08"
+      ],
+      "violation": "IV-S41-08 violated at step 1: Token(Approve { from: 0, spender: 3, amount: 30, expires_in: 100 }): balance of actor 0 is 70, model says 100"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-metadata-mutates",
+      "expected": [
+        "IV-S41-19"
+      ],
+      "violation": "IV-S41-19 violated at step 0: Token(Mint { to: 0, amount: 1 }): metadata changed (decimals 7 -> 7)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-balance-emits",
+      "expected": [
+        "IV-S41-22"
+      ],
+      "violation": "IV-S41-22 violated at step 0: balance() emitted an event"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-clawback-emits-burn",
+      "expected": [
+        "IV-EVT-05"
+      ],
+      "violation": "IV-EVT-05 violated at step 1: Clawback { from: 0, amount: 5 }: expected exactly Decoded { name: \"clawback\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed [Decoded { name: \"burn\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, Decoded { name: \"clawback\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-allowance-ignores-expiry",
+      "expected": [
+        "IV-S41-11"
+      ],
+      "violation": "IV-S41-11 violated at step 2: Token(Advance { ledgers: 20 }): allowance(0,3) is 5, model says 0"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-muxed-drops-id",
+      "expected": [
+        "IV-S41-21"
+      ],
+      "violation": "IV-S41-21 violated at step 1: TransferMuxed { from: 0, to: 1, id: 7, amount: 5 }: expected exactly Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Amount(5), extra_topics: 0, to_muxed_id: Some(\"u64:7\"), map_form: false, flags: [] }, observed [Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-self-transfer-stale-read",
+      "expected": [
+        "IV-S41-02"
+      ],
+      "violation": "IV-S41-02 violated at step 1: Token(Transfer { from: 0, to: 0, amount: 4 }): balance of actor 0 is 14, model says 10"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-zero-spend-clears-allowance",
+      "expected": [
+        "IV-S41-06"
+      ],
+      "violation": "IV-S41-06 violated at step 2: Token(TransferFrom { spender: 3, from: 0, to: 1, amount: 0 }): allowance(0,3) is 0, model says 5"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-approve-past-expiry",
+      "expected": [
+        "IV-S41-12"
+      ],
+      "violation": "IV-S41-12 violated at step 1: Approve { from: 0, spender: 3, amount: 5, expires_in: -1 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-mint-inexact",
+      "expected": [
+        "IV-S41-15"
+      ],
+      "violation": "IV-S41-15 violated at step 0: Token(Mint { to: 0, amount: 10 }): balance of actor 0 is 11, model says 10"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-burn-inexact",
+      "expected": [
+        "IV-S41-13"
+      ],
+      "violation": "IV-S41-13 violated at step 1: Token(Burn { from: 0, amount: 10 }): balance of actor 0 is 89, model says 90"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-clawback-inexact",
+      "expected": [
+        "IV-S41-16"
+      ],
+      "violation": "IV-S41-16 violated at step 1: Token(Clawback { from: 0, amount: 10 }): balance of actor 0 is 89, model says 90"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-from-overdraft",
+      "expected": [
+        "IV-S41-10"
+      ],
+      "violation": "IV-S41-10 violated at step 2: TransferFrom { spender: 3, from: 0, to: 1, amount: 40 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-transfer-from-no-event",
+      "expected": [
+        "IV-EVT-09"
+      ],
+      "violation": "IV-EVT-09 violated at step 2: TransferFrom { spender: 3, from: 0, to: 1, amount: 5 }: expected exactly Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Amount(5), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed []"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-burn-event-wrong-amount",
+      "expected": [
+        "IV-EVT-04"
+      ],
+      "violation": "IV-EVT-04 violated at step 1: Burn { from: 0, amount: 10 }: expected exactly Decoded { name: \"burn\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(10), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, observed [Decoded { name: \"burn\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(11), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-min",
+      "feature": "bug-balance-negative-unknown",
+      "expected": [
+        "IV-S41-03"
+      ],
+      "violation": "IV-S41-03 violated at step 0: balance of actor 0 is -1"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-skips-to",
+      "expected": [
+        "IV-OZA-01"
+      ],
+      "violation": "IV-OZA-01 violated at step 2: Transfer { from: 0, to: 1, amount: 10 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-approve-ungated",
+      "expected": [
+        "IV-OZA-02"
+      ],
+      "violation": "IV-OZA-02 violated at step 0: Approve { from: 2, spender: 3, amount: 5, expires_in: 10 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-list-mints",
+      "expected": [
+        "IV-OZA-03"
+      ],
+      "violation": "IV-OZA-03 violated at step 0: Set { user: 0, on: true }: a list change emitted a value event Decoded { name: \"mint\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Amount(1), extra_topics: 0, to_muxed_id: None, map_form: true, flags: [] }"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-repeat-event",
+      "expected": [
+        "IV-OZA-04"
+      ],
+      "violation": "IV-OZA-04 violated at step 1: Set { user: 0, on: true }: no state change but events [Decoded { name: \"user_allowed\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000003))))], data: Empty, extra_topics: 0, to_muxed_id: None, map_form: true, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-default-allowed",
+      "expected": [
+        "IV-OZA-05"
+      ],
+      "violation": "IV-OZA-05 violated at step 0: listed(actor 0) is true, model says false"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-no-operator",
+      "expected": [
+        "IV-OZA-06"
+      ],
+      "violation": "IV-OZA-06 violated at step 0: SetByStranger { user: 1, on: true }: a non-operator call returned ok=true with events [Decoded { name: \"user_allowed\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Empty, extra_topics: 0, to_muxed_id: None, map_form: true, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-mint-gated",
+      "expected": [
+        "IV-OZA-07"
+      ],
+      "violation": "IV-OZA-07 violated at step 0: Mint { to: 2, amount: 5 }: model predicted ok=true, token returned ok=false (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-allow-wrong-code",
+      "expected": [
+        "IV-OZA-08"
+      ],
+      "violation": "IV-OZA-08 violated at step 2: Transfer { from: 0, to: 1, amount: 10 }: failed with contract error 114, expected 113"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-ignores-to",
+      "expected": [
+        "IV-OZB-01"
+      ],
+      "violation": "IV-OZB-01 violated at step 2: Transfer { from: 0, to: 1, amount: 10 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-burn-ungated",
+      "expected": [
+        "IV-OZB-02"
+      ],
+      "violation": "IV-OZB-02 violated at step 2: Burn { from: 1, amount: 1 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-list-burns",
+      "expected": [
+        "IV-OZB-03"
+      ],
+      "violation": "IV-OZB-03 violated at step 1: Ext(Set { user: 1, on: true }): balance of actor 1 is 9, model says 10"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-unblock-silent",
+      "expected": [
+        "IV-OZB-04"
+      ],
+      "violation": "IV-OZB-04 violated at step 1: Set { user: 1, on: false }: expected exactly one [user_unblocked, user] with empty data, observed []"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-default-blocked",
+      "expected": [
+        "IV-OZB-05"
+      ],
+      "violation": "IV-OZB-05 violated at step 0: listed(actor 0) is true, model says false"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-no-operator",
+      "expected": [
+        "IV-OZB-06"
+      ],
+      "violation": "IV-OZB-06 violated at step 0: SetByStranger { user: 1, on: true }: a non-operator call returned ok=true with events [Decoded { name: \"user_blocked\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000004))))], data: Empty, extra_topics: 0, to_muxed_id: None, map_form: true, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-block-wrong-code",
+      "expected": [
+        "IV-OZB-07"
+      ],
+      "violation": "IV-OZB-07 violated at step 2: Transfer { from: 0, to: 1, amount: 10 }: failed with contract error 113, expected 114"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-supply-off",
+      "expected": [
+        "IV-T57-01"
+      ],
+      "violation": "IV-T57-01 violated at step 0: total_supply()=11, sum of balances=10, model supply=10"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-mint-unverified",
+      "expected": [
+        "IV-T57-02"
+      ],
+      "violation": "IV-T57-02 violated at step 0: Mint { to: 3, amount: 10 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-burn-silent",
+      "expected": [
+        "IV-T57-03"
+      ],
+      "violation": "IV-T57-03 violated at step 1: Burn { user: 0, amount: 4 }: expected events [Decoded { name: \"burn\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005))))], data: Amount(4), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }], observed []"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-forced-mints",
+      "expected": [
+        "IV-T57-04"
+      ],
+      "violation": "IV-T57-04 violated at step 1: Ext(Forced { from: 0, to: 1, amount: 4 }): balance of actor 0 is 10, model says 6"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-forced-keeps-frozen",
+      "expected": [
+        "IV-T57-05"
+      ],
+      "violation": "IV-T57-05 violated at step 2: Forced { from: 0, to: 1, amount: 50 }: expected events [Decoded { name: \"tokens_unfrozen\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005))))], data: Amount(30), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: Amount(50), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }], observed [Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: Amount(50), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-frozen-can-receive",
+      "expected": [
+        "IV-T57-06"
+      ],
+      "violation": "IV-T57-06 violated at step 2: Transfer { from: 0, to: 1, amount: 5 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-freeze-unbounded",
+      "expected": [
+        "IV-T57-07"
+      ],
+      "violation": "IV-T57-07 violated at step 1: FreezePartial { user: 0, amount: 11 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-recover-silent",
+      "expected": [
+        "IV-T57-08"
+      ],
+      "violation": "IV-T57-08 violated at step 1: Recover { old: 0, new: 1, mapped: true }: expected events [Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: Amount(10), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }, Decoded { name: \"recovery_success\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: Empty, extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }], observed [Decoded { name: \"transfer\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005)))), Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000006))))], data: Amount(10), extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-pause-ignored",
+      "expected": [
+        "IV-T57-09"
+      ],
+      "violation": "IV-T57-09 violated at step 2: Transfer { from: 0, to: 1, amount: 5 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-ignores-compliance",
+      "expected": [
+        "IV-T57-10"
+      ],
+      "violation": "IV-T57-10 violated at step 2: Transfer { from: 0, to: 1, amount: 4 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-skips-identity",
+      "expected": [
+        "IV-T57-11"
+      ],
+      "violation": "IV-T57-11 violated at step 1: Transfer { from: 0, to: 3, amount: 4 }: model predicted ok=false, token returned ok=true (code None)"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-no-operator",
+      "expected": [
+        "IV-T57-12"
+      ],
+      "violation": "IV-T57-12 violated at step 0: SetFrozen { user: 0, freeze: true } by a non-operator: ok=true, events [Decoded { name: \"address_frozen\", addrs: [Account(AccountId(PublicKeyTypeEd25519(Uint256(0000000000000000000000000000000000000000000000000000000000000005))))], data: Empty, extra_topics: 1, to_muxed_id: None, map_form: true, flags: [true] }]"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-setter-silent",
+      "expected": [
+        "IV-T57-13"
+      ],
+      "violation": "IV-T57-13 violated at step 0: ResetCompliance: expected events [Decoded { name: \"compliance_set\", addrs: [Contract(ContractId(Hash(0000000000000000000000000000000000000000000000000000000000000003)))], data: Empty, extra_topics: 0, to_muxed_id: None, map_form: false, flags: [] }], observed []"
+    },
+    {
+      "result": "caught",
+      "subject": "subject-oz",
+      "feature": "bug-oz-rwa-transfer-from-keeps-allowance",
+      "expected": [
+        "IV-S41-09"
+      ],
+      "violation": "IV-S41-09 violated at step 2: Token(TransferFrom { spender: 1, from: 0, to: 2, amount: 3 }): allowance(0,1) is 5, model says 2"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-# holders-at-ledger crates (M4); token-invariants crates join in M5.
+# holders-at-ledger crates (M4) and token-invariants crates (M5).
 # Kept OUT of this workspace (own [workspace], own Cargo.lock), because their soroban-sdk
 # versions cannot share a lockfile with the rest:
 #   fork-test/           soroban-sdk =29.0.1 (holders-at-ledger fork export check)
@@ -13,6 +13,12 @@ members = [
   "crates/holders-at-ledger-reconcile",
   "crates/holders-at-ledger-state",
   "crates/holders-at-ledger-cli",
+  "crates/token-invariants-spec",
+  "crates/token-invariants-harness",
+  "crates/token-invariants-subject-min",
+  "crates/token-invariants-subject-oz",
+  "crates/token-invariants-cli",
+  "crates/token-invariants-census",
 ]
 
 [workspace.package]
@@ -37,6 +43,11 @@ zstd = { version = "=0.13.4", default-features = false }
 ureq = { version = "2", default-features = false, features = ["tls", "json"] }
 redb = "2.6"
 base64 = "0.22"
+# token-invariants: the Stellar CLI 25.2.0 contract template pins soroban-sdk 25
+# (docs/token-invariants/SPEC.md section 1). Its soroban stack uses stellar-xdr 25, which
+# coexists with the 28.0.0 above (different semver-major).
+soroban-sdk = "25"
+proptest = "1"
 
 hal-core = { package = "sik-holders-at-ledger-core", path = "crates/holders-at-ledger-core" }
 hal-time = { package = "sik-holders-at-ledger-time", path = "crates/holders-at-ledger-time" }
@@ -51,12 +62,15 @@ overflow-checks = true
 
 # holders-at-ledger: decoding real ledgers in unoptimised code is ~10x slower; optimise the
 # heavy dependencies in dev/test builds so `cargo test` over the lake slice stays quick.
-[profile.dev.package.stellar-xdr]
+[profile.dev.package."stellar-xdr@28.0.0"]
 opt-level = 2
 [profile.dev.package.redb]
 opt-level = 2
 [profile.dev.package.zstd-sys]
 opt-level = 2
+# token-invariants census: pure-Rust zstd over ~1 MB of ledger meta per ledger.
+[profile.dev.package.ruzstd]
+opt-level = 3
 
 # Soroban wasm builds (token-invariants subjects): build with `--profile release-wasm`.
 [profile.release-wasm]

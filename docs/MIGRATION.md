@@ -52,8 +52,8 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `holders-at-ledger/crates/{core,time,sources,assets,reconcile,state,cli}` | `crates/holders-at-ledger-{...}` (package names `sik-holders-at-ledger-*` and lib names `hal_*` unchanged); `cli/src/main.rs` `include_str!` and `sources/src/csv_baseline.rs` fixture path move to `schemas/holders-at-ledger/` and `fixtures/holders-at-ledger/` | done (M4) |
 | `holders-at-ledger/{fixtures,examples,scripts}` (rest) | `fixtures/holders-at-ledger/` (`examples/` as `fixtures/holders-at-ledger/examples/`), `scripts/holders-at-ledger/` | done (M4) |
 | `holders-at-ledger/Cargo.lock` | root `Cargo.lock`, so every dependency keeps the version it was tested with | done (M4) |
-| `token-invariants/crates/{spec,harness,subject-min,subject-oz,cli,census}` | `crates/token-invariants-{...}`; `cli/src/main.rs` `include_str!` moves to `schemas/token-invariants/` | planned (M5) |
-| `token-invariants/{schemas,fixtures,census,scripts}` | `schemas/token-invariants/`, `fixtures/token-invariants/`, `scripts/token-invariants/` | planned (M5) |
+| `token-invariants/crates/{spec,harness,subject-min,subject-oz,cli,census}` | `crates/token-invariants-{...}`, package names unchanged; source `Cargo.lock` merged into the root one (newest of each compatible version: `cc` 1.11.0, `jiff` and `jiff-static` 0.2.39, `jiff-core` 0.1.2) | done (M5) |
+| `token-invariants/{schemas,fixtures,census,scripts}` | `schemas/token-invariants/`, `fixtures/token-invariants/` (the generated `census/` report as `report/`), `scripts/token-invariants/` | done (M5) |
 
 ## Separate Rust workspaces
 
@@ -70,7 +70,7 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `holders-at-ledger/site` (Astro + Starlight) | decide: kit docs site or drop | open (not copied in M4) |
 | `holders-at-ledger/web/test/verify.test.ts` (third, browser-side verifier over `fixtures/explorer/`) | moves with the web console; until then the Rust and Python verifiers cover the same fixtures | planned (M19) |
 | `holders-at-ledger/drafts/` (unsent upstream comment, G-OUTREACH) | stays in the source project; not part of the kit | not moved |
-| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3), holders-at-ledger (M4) copied; token-invariants with its move; links in M7 |
+| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3), holders-at-ledger (M4) copied; token-invariants (M5); links in M7 |
 
 ## Cross-tool links rewritten on the move
 
@@ -90,6 +90,10 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `crates/holders-at-ledger-state/tests/{slice,batch}.rs` | `fixtures/lake/slice-001` | `fixtures/holders-at-ledger/lake/slice-001` | done (M4) |
 | `fork-test/tests/load_fork.rs` | `../fixtures/fork` | `../fixtures/holders-at-ledger/fork` | done (M4) |
 | `scripts/holders-at-ledger/*` | `cd "$(dirname "$0")/.."`, `fixtures/<x>`, `schemas/`, `examples/` | `cd "$(dirname "$0")/../.."`, `fixtures/holders-at-ledger/<x>`, `schemas/holders-at-ledger/`; provenance these scripts write now names `scripts/holders-at-ledger/...` (provenance already committed keeps the old path). `gen-baseline-fixtures.py` still regenerates the committed baseline fixtures byte for byte | done (M4) |
+| `crates/token-invariants-spec/src/catalogue.rs` | `../../SPEC.md` | `../../docs/token-invariants/SPEC.md` | done (M5) |
+| `crates/token-invariants-cli/src/main.rs` | `include_str!("../../../schemas/invariant-pack.schema.json")` | `../../../schemas/token-invariants/invariant-pack.schema.json` | done (M5) |
+| `crates/token-invariants-census` | `fixtures/census/`, `census/census.{json,md}`, `scripts/census.sh` | `fixtures/token-invariants/census/`, `fixtures/token-invariants/report/`, `scripts/token-invariants/census.sh`. `census.json` is byte-identical; `census.md` differs only in the paths its header names | done (M5) |
+| `scripts/token-invariants/*` | `cd "$(dirname "$0")/.."`; wasm built with `--release` | `cd "$(dirname "$0")/../.."`; the root release profile is for host binaries, so wasm builds use `--profile release-wasm`; `check.sh` and `record-tests.sh` are scoped to the six crates | done (M5) |
 | `scripts/holders-at-ledger/check.sh` | whole workspace | the seven `sik-holders-at-ledger-*` packages plus the Python verifier; `scripts/check.sh` runs the Python verifier too | done (M4) |
 
 ## Known doc mismatch carried over (fix in M7)

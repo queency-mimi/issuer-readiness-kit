@@ -1,0 +1,27 @@
+[package]
+name = "sik-token-invariants-census"
+description = "SEP-41 token behaviour census: enumerate mainnet tokens, sample events and ledger meta, reconcile event replay with storage, report. Read-only."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "token-census"
+path = "src/main.rs"
+
+[dependencies]
+# Own XDR line, independent of the soroban-sdk 25 pin: soroban-env 29 (protocol 29,
+# mainnet today) uses stellar-xdr =28.0.0 (checked 2026-11-03), so 28.0.0 decodes
+# current mainnet ledger meta. Different semver-major from the sdk's stellar-xdr 25,
+# so both coexist in Cargo.lock.
+stellar-xdr = { version = "=28.0.0", default-features = false, features = ["std", "base64"] }
+ruzstd = "0.9"
+base64 = "0.22"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+clap = { workspace = true }

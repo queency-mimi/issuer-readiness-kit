@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-11-04T01:31:52Z",
+  "fixture": "fixtures/census/population.json + fixtures/census/obs/*.json",
+  "parameters": {
+    "hubbleSeed": true,
+    "maxTxsPerToken": 40,
+    "minHolders": 100,
+    "sacBaseline": 3,
+    "sampleLedgersPerToken": 6,
+    "tipHolders": 3,
+    "trailingWindow": 30
+  },
+  "privateData": "none: public chain data and public API responses only; no keys",
+  "readOnly": "GET and JSON-RPC read methods only (getHealth, getLedgerEntries, getEvents, simulateTransaction); nothing signed or sent",
+  "script": "scripts/census.sh -> token-census capture",
+  "sources": {
+    "datalake": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet",
+    "population": [
+      "https://api.stellar.expert/explorer/public/asset?sort=trustlines&order=desc (74 pages of 200)",
+      "https://raw.githubusercontent.com/stellar/stellar-dbt-public/master/seeds/contract_token_balance_sources.csv"
+    ],
+    "rpc": "https://mainnet.sorobanrpc.com"
+  }
+}

@@ -19,6 +19,8 @@ else
   cargo test --workspace
   echo "== holders-at-ledger: independent Python verifier"
   python3 -I scripts/holders-at-ledger/verify-snapshot.py fixtures/holders-at-ledger/examples/holders-snapshot.example.json
+  echo "== token-invariants: wasm build, census staleness, planted bugs (SKIP_MUTANTS=1 to skip)"
+  EXTRAS_ONLY=1 bash scripts/token-invariants/check.sh
 fi
 
 for ws in fork-test contracts/rwa-demo; do

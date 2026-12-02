@@ -1,0 +1,16 @@
+[package]
+name = "sik-token-invariants-harness"
+description = "proptest harness running the invariant catalogue against a token under test."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sik-token-invariants-spec = { path = "../token-invariants-spec" }
+soroban-sdk = { workspace = true, features = ["testutils"] }
+proptest = { workspace = true }
+thiserror = { workspace = true }
+serde_json = { workspace = true }
+

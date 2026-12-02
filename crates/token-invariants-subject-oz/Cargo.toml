@@ -1,0 +1,60 @@
+[package]
+name = "sik-token-invariants-subject-oz"
+description = "Thin contract wrappers over OpenZeppelin stellar-tokens 0.7.1 (fungible, allowlist, blocklist, RWA) used as test subjects. DEMO-ONLY, not for value."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+# OZ 0.7.1 is the newest OZ release whose soroban-sdk line (^25.3.0) equals ours (INV-003, SPEC 2).
+stellar-tokens = "=0.7.1"
+stellar-macros = "=0.7.1"
+stellar-contract-utils = "=0.7.1"
+# Transitive dep of stellar-tokens; ^0.7.1 would resolve to 0.7.3 (soroban-sdk 26). Pinned to keep one SDK line.
+stellar-governance = "=0.7.1"
+
+[features]
+# Planted bugs in the wrappers (never in OZ). Each enables `planted`, which
+# switches off the conforming-subject tests; scripts/mutants.sh runs them.
+planted = []
+bug-oz-allow-skips-to = ["planted"]
+bug-oz-allow-approve-ungated = ["planted"]
+bug-oz-allow-no-operator = ["planted"]
+bug-oz-allow-repeat-event = ["planted"]
+bug-oz-allow-list-mints = ["planted"]
+bug-oz-block-ignores-to = ["planted"]
+bug-oz-block-wrong-code = ["planted"]
+bug-oz-block-burn-ungated = ["planted"]
+bug-oz-rwa-frozen-can-receive = ["planted"]
+bug-oz-rwa-pause-ignored = ["planted"]
+bug-oz-rwa-forced-keeps-frozen = ["planted"]
+bug-oz-rwa-mint-unverified = ["planted"]
+bug-oz-rwa-recover-silent = ["planted"]
+bug-oz-rwa-no-operator = ["planted"]
+bug-oz-rwa-setter-silent = ["planted"]
+bug-oz-allow-wrong-code = ["planted"]
+bug-oz-allow-default-allowed = ["planted"]
+bug-oz-allow-mint-gated = ["planted"]
+bug-oz-block-list-burns = ["planted"]
+bug-oz-block-unblock-silent = ["planted"]
+bug-oz-block-default-blocked = ["planted"]
+bug-oz-block-no-operator = ["planted"]
+bug-oz-rwa-supply-off = ["planted"]
+bug-oz-rwa-burn-silent = ["planted"]
+bug-oz-rwa-forced-mints = ["planted"]
+bug-oz-rwa-freeze-unbounded = ["planted"]
+bug-oz-rwa-ignores-compliance = ["planted"]
+bug-oz-rwa-skips-identity = ["planted"]
+bug-oz-rwa-transfer-from-keeps-allowance = ["planted"]
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+sik-token-invariants-harness = { path = "../token-invariants-harness" }
+proptest = { workspace = true }

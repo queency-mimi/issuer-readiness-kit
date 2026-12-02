@@ -1,0 +1,417 @@
+{
+  "format": "sik.census-population",
+  "formatVersion": "0.1.0",
+  "capturedAt": "2026-11-04T01:31:52Z",
+  "minHolders": 100,
+  "sources": [
+    "https://api.stellar.expert/explorer/public/asset?sort=trustlines&order=desc (74 pages of 200)",
+    "https://raw.githubusercontent.com/stellar/stellar-dbt-public/master/seeds/contract_token_balance_sources.csv"
+  ],
+  "tokens": [
+    {
+      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "holdersReported": 11142637,
+      "code": "XLM",
+      "origin": [
+        "sac-baseline"
+      ],
+      "sacAsset": "native"
+    },
+    {
+      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "holdersReported": 2520133,
+      "code": "USDC",
+      "origin": [
+        "sac-baseline"
+      ],
+      "sacAsset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    },
+    {
+      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+      "holdersReported": 192192,
+      "code": "AQUA",
+      "origin": [
+        "sac-baseline"
+      ],
+      "sacAsset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+    },
+    {
+      "contract": "CA3EM2NJSNY5NUQPUXGPGYYLNMGMWMYPIEEU6IGCP6U3N7A5RZTW3TLD",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAE7QJ6YLLAOBSDUIFTHD3UH7RJ6IUZVXOOTOX4PXEUNYEQ3N5TYTZSI",
+      "holdersReported": 173,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAEZVGE4HOFFP6B7AA4OGTT4WJG45QAIXVXSVEI3PMWEAXWBUYBRV7DD",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAFEXSVTYRXJSAQWI6JZE5VL3US5XMDKDNQFACPYTKJNSHCHCU2ER4YE",
+      "holdersReported": 167,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAIZ3NMNPEN5SQISJV7PD2YY6NI6DIPFA4PCRUBOGDE4I7A3DXDLK5OI",
+      "holdersReported": 112,
+      "code": "BNSEURC",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAOCXWNXCG63U43DCJSS52FDAFT2ZXY2T2UZF3ZYVZ4LLLFVFRF2GM6Z",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+      "holdersReported": 608,
+      "code": "CPAL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CASDV5U5YOAQDEF4K6PRHQB5CDRCJJSPAGOLWPXAKQHW6O6ET5XRJPGX",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAUG7XBC3Q4PNAFFA2OEELTVB4CVVLQ2IHIYEEOU6EXMCCND7BFLNP5A",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "holdersReported": 233,
+      "code": "xSolvBTC",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ",
+      "holdersReported": 330,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CB42I4CUI4VHF5JEOOAPGDS7WKHTZ3W6ODUKC2ARTMERGAE3KAIAWY4H",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CB53TITR65ZKTREWEWEEKMFAQZAE6IPJONH32JWOFOWJPHZL6ODP6R4F",
+      "holdersReported": null,
+      "code": "PC004",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CB54KJME7PKX3LGNPGLDWFHPBIG7Q4RIPUV7ZXVDZTWGW4X3Q3ZIHAKH",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBFVIMDN6DIJV6P5TLOTOD5OI3ZDLF4OEKZSGNDUUTMZWIPH7EHCKHCU",
+      "holdersReported": null,
+      "code": "PC022",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBI7UCH5KGSVQRO5H4SUCZUTZABCITZLRHQQZTWL2TK4RZ72TAR6IHRV",
+      "holdersReported": 247,
+      "code": "deJTRSY",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+      "holdersReported": 274,
+      "code": "SolvBTC",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBIYNKPYSB7MNWT6GAC2HI3ZARTMMAVFDLTVGVNE3RJCFYWMGMSJXH5H",
+      "holdersReported": null,
+      "code": "PC683",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBJEMENPPZRWAFEFKFO36NXFL3ZHKUA52NVPFRALBG3OAHAGV5DZGTGZ",
+      "holdersReported": null,
+      "code": "PC004",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBNKCU3HGFKHFOF7JTGXQCNKE3G3DXS5RDBQUKQMIIECYKXPIOUGB2S3",
+      "holdersReported": 339,
+      "code": "BNSUSDC",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+      "holdersReported": 625,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+      "holdersReported": null,
+      "code": "XAUM",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CC767WIU5QGJMXYHDDYJAJEF2YWPHOXOZDWD3UUAZVS4KQPRXCKPT2YZ",
+      "holdersReported": 511,
+      "code": "SVT",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CCA2ZJP5BVRXYTQH4FAGHCAUMRYCXVC4CRYC2NXHWMR7TIVX36U7F5HR",
+      "holdersReported": 26774,
+      "code": "MERU",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CCAOTG4TATUWKAB2YDIFWT2Y36VDWVVS3BJMZ5Z7MVXJJOCNTJO3KJ6M",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CCKXPBTQ7NIF4ZNTZR7VG3NMCRIGUSQ6POWR5725PBE6OBAZRBWN5C4L",
+      "holdersReported": null,
+      "code": "PC054",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CCRJPLCJCVU27DFGGEBMXRXT5SC33IZP7AFOU7K5O5CG5AJCNS6X73QZ",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CCSNFZ5RA2EHTSMK2A5ZDXRCAQBYBVFAPJFNWP5BJECLIL4J5UBLLUQG",
+      "holdersReported": 5000,
+      "code": "BLT",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CD23Z563UVH3F6RBT2V3V7HA5TGBNP67WJCDGOONESELAFWC65NZZUBX",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CD7NSKQJDENO7K7VS54EUBMRBTQFLBUERZJFMIFJ5IBS5UCTTZVKGOT5",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDB6M5RVCMJ5LDUGBEA76GFNGJDQTPZPXDFT4B7NXIUDTADYDVS4RUCA",
+      "holdersReported": 160,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDBAHE7CX674ZZLWUPIU5BYR27DIAIO4JJGD4UEAXUYBAQL6K2S76AIG",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDBGLIZXR2P7R6OON3SFJDQ3AHSKHLE4Q4KVY7FJSY75Y6KDDHVG6ZTL",
+      "holdersReported": null,
+      "code": "PC683",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDHSV2IR5OBFKYUPIS7WGHTZRZLRSL3D37AGHQTI6JVCOJHSRLOPASST",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDHVVCZ46PXDTGZ6NZJCS4544ZHYIVROAOWEDJNXYXPYA2MPWXQFMTR5",
+      "holdersReported": 1021,
+      "code": "KLT",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDIOOHZ26D75IOS2NZAWOKEHO2EZW53BKI64MGHXKIMEAOTFUIIUZDO5",
+      "holdersReported": null,
+      "code": "PC875",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDKDI2MDCLYWNNX32TU3VQAWYXNQTYHYEASRCT25SYY3KXPLUBSQGMDP",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDNAOMKO7226TS6IWE4CYBYFBXKBFUCTE2BAJJ5ROND44TIADBDYRYXR",
+      "holdersReported": null,
+      "code": "PC000",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDOY7ILRR7PDGLBXZUPSENB6XOET77PR2JY3HXDGQS3TS4T764OYBUGO",
+      "holdersReported": 206,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDRU6URDNSDMUN5KT5ZEBAXMVYIZSCMHKLOEZIH4BMAOL3UV6BUKWNLC",
+      "holdersReported": null,
+      "code": "PC054",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDTAEVHNBQ6244VKQDGR6EV3BAA4OVGM5FVZPJDJBZAWO72AEP6YKBPC",
+      "holdersReported": null,
+      "code": "PC006",
+      "origin": [
+        "hubble-seed"
+      ],
+      "sacAsset": null
+    },
+    {
+      "contract": "CDZ4QRNY63YKJY7FLBTJUVPX3Z3U56JY5KHNHQEYI5F5MYLMC5YNRIXE",
+      "holdersReported": 137,
+      "code": "POOL",
+      "origin": [
+        "stellar-expert"
+      ],
+      "sacAsset": null
+    }
+  ]
+}
