@@ -2,6 +2,7 @@
 
 **Verifiable evidence that a tokenized asset on Stellar is ready to issue.**
 
+[![check](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml/badge.svg)](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node >= 22.18](https://img.shields.io/badge/node-%3E%3D22.18-339933.svg)
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
