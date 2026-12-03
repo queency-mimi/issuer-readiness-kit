@@ -6,7 +6,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node >= 22.18](https://img.shields.io/badge/node-%3E%3D22.18-339933.svg)
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
-![Status: pre-release](https://img.shields.io/badge/status-pre--release-lightgrey.svg)
+![Status: 0.1.0, unaudited](https://img.shields.io/badge/status-0.1.0%2C%20unaudited-lightgrey.svg)
 
 The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and auditors of tokenized assets on Stellar. It walks one token through five questions and records the answer to each as evidence that can be re-checked:
 
@@ -19,7 +19,23 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 | 5 | How ready is the setup against DTC-shaped requirements, row by row? | dtc-kit |
 
 > [!IMPORTANT]
-> **Pre-release.** The kit is being assembled from five standalone tools. Nothing here is audited. Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
+> **0.1.0, unaudited.** Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
+
+![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
+
+[Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
+
+## Try it
+
+Node.js 22.18 or later and pnpm. No keys, no accounts, no Rust needed for this part.
+
+```sh
+pnpm install
+pnpm irk readiness   # writes out/readiness/demo/pack.{json,html}; exit 1 means it found failures
+pnpm web             # the console
+```
+
+The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. **Pointing it at your own token is not supported yet.**
 
 ## Status
 
@@ -31,9 +47,9 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 | holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 69 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
 | token-invariants | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
 
-The full plan to a working MVP, a single evidence pack from one command and a web console to view it, is in [`MILESTONES.md`](MILESTONES.md).
+What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTONES.md).
 
-## Getting started
+## Working on the kit
 
 ### Requirements
 
@@ -99,7 +115,7 @@ bash scripts/token-invariants/mutants.sh   # 56 planted bugs, each must trip its
 bash scripts/token-invariants/census.sh --offline   # re-derive the mainnet census from fixtures
 ```
 
-Property tests against `soroban-sdk` testutils, not an audit. Running them against a deployed token is planned (M13).
+Property tests against `soroban-sdk` testutils, not an audit. Running them against the deployed demo token is below, under the shared demo token.
 
 ### Record-date holders (holders-at-ledger)
 
@@ -172,7 +188,7 @@ packages/    TypeScript packages (one pnpm workspace); canonical/ is the shared 
 crates/      Rust crates (one Cargo workspace)
 contracts/   Soroban contracts (separate Cargo workspace; soroban-sdk pins differ)
 fork-test/   fork tests (separate Cargo workspace; soroban-sdk 29)
-web/         web console for all five tools
+web/         web console for the five checks
 fixtures/    recorded testnet and mainnet evidence, each file with provenance
 schemas/     published JSON Schemas
 scripts/     repository-wide and per-tool scripts
@@ -183,6 +199,8 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 
 ## Documentation
 
+- [`DEMO.md`](DEMO.md) and [`PITCH.md`](PITCH.md)
+- [`docs/releases/0.1.0.md`](docs/releases/0.1.0.md): release notes
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/README.md`](docs/README.md): documentation index
 - [`docs/GATES.md`](docs/GATES.md): what the kit never claims or does, including testnet-only writes
