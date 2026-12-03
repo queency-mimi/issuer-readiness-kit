@@ -8,7 +8,7 @@
 
 use crate::catalogue::{self, Invariant};
 use serde_json::{json, Map, Value};
-use sha2::{Digest, Sha256};
+use sik_canonical::canonical_hash;
 
 pub const FORMAT: &str = "sik.invariant-pack";
 pub const FORMAT_VERSION: &str = "0.1.0";
@@ -24,6 +24,8 @@ pub enum PackError {
     UnknownPack(String),
     #[error("scenario file is not valid JSON: {0}")]
     BadScenarios(String),
+    #[error("pack is not canonical JSON: {0}")]
+    NotCanonical(#[from] sik_canonical::CanonicalError),
 }
 
 /// Scenarios shipped for a pack (empty for packs without curated scenarios yet).
@@ -60,13 +62,6 @@ fn invariant_json(i: &Invariant, scenario_ids: &[String]) -> Value {
     })
 }
 
-/// Canonical bytes: compact JSON with object keys sorted (serde_json's default
-/// map is a BTreeMap), integers only. Keys in this format are ASCII, so this
-/// equals RFC 8785 for our documents. A test guards the no-float rule.
-fn canonical(v: &Value) -> Vec<u8> {
-    serde_json::to_vec(v).expect("serialising a Value cannot fail")
-}
-
 /// Build the export document for `pack`, with `contentHash` filled.
 pub fn export(pack: &str) -> Result<Value, PackError> {
     let title =
@@ -101,7 +96,7 @@ pub fn export(pack: &str) -> Result<Value, PackError> {
         json!({"scenarioPack": "unmapped", "note": "dtc-kit/conformance has not published the ScenarioPack schema; see SPEC section 6"}),
     );
     let mut v = Value::Object(doc);
-    let hash = format!("sha256:{}", hex::encode(Sha256::digest(canonical(&v))));
+    let hash = canonical_hash(&v)?;
     v.as_object_mut().expect("object").insert("contentHash".into(), json!(hash));
     Ok(v)
 }
@@ -111,7 +106,7 @@ pub fn verify_hash(doc: &Value) -> bool {
     let Some(want) = doc.get("contentHash").and_then(Value::as_str) else { return false };
     let mut d = doc.clone();
     d.as_object_mut().map(|o| o.remove("contentHash"));
-    format!("sha256:{}", hex::encode(Sha256::digest(canonical(&d)))) == want
+    canonical_hash(&d).is_ok_and(|got| got == want)
 }
 
 #[cfg(test)]

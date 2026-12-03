@@ -113,7 +113,7 @@ The CLI and the Python script share no code, so the snapshot hash is checked by 
 ## Repository layout
 
 ```
-packages/    TypeScript packages (one pnpm workspace)
+packages/    TypeScript packages (one pnpm workspace); canonical/ is the shared hash format
 crates/      Rust crates (one Cargo workspace)
 contracts/   Soroban contracts (separate Cargo workspace; soroban-sdk pins differ)
 fork-test/   fork tests (separate Cargo workspace; soroban-sdk 29)

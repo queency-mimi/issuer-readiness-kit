@@ -2283,6 +2283,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "sik-canonical"
+version = "0.0.0"
+dependencies = [
+ "hex",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "sik-holders-at-ledger-assets"
 version = "0.0.0"
 dependencies = [
@@ -2312,10 +2322,9 @@ dependencies = [
 name = "sik-holders-at-ledger-core"
 version = "0.0.0"
 dependencies = [
- "hex",
  "serde",
  "serde_json",
- "sha2",
+ "sik-canonical",
  "thiserror 2.0.21",
 ]
 
@@ -2408,10 +2417,9 @@ dependencies = [
 name = "sik-token-invariants-spec"
 version = "0.0.0"
 dependencies = [
- "hex",
  "serde",
  "serde_json",
- "sha2",
+ "sik-canonical",
  "thiserror 2.0.21",
 ]
 

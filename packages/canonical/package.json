@@ -1,0 +1,17 @@
+{
+  "name": "@sik/canonical",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Canonical JSON (RFC 8785 subset) and SHA-256. Byte-equal to crates/canonical on the shared vectors.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0"
+  }
+}

@@ -6,6 +6,7 @@ resolver = "2"
 #   fork-test/           soroban-sdk =29.0.1 (holders-at-ledger fork export check)
 #   contracts/rwa-demo/  soroban-sdk 25 + OZ stellar-tokens =0.7.1 (maker-checker demo token)
 members = [
+  "crates/canonical",
   "crates/holders-at-ledger-core",
   "crates/holders-at-ledger-time",
   "crates/holders-at-ledger-sources",
@@ -48,6 +49,8 @@ base64 = "0.22"
 # coexists with the 28.0.0 above (different semver-major).
 soroban-sdk = "25"
 proptest = "1"
+
+sik-canonical = { path = "crates/canonical" }
 
 hal-core = { package = "sik-holders-at-ledger-core", path = "crates/holders-at-ledger-core" }
 hal-time = { package = "sik-holders-at-ledger-time", path = "crates/holders-at-ledger-time" }

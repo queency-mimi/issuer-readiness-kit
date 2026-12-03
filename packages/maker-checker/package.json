@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
+    "@sik/canonical": "workspace:*",
     "@stellar/stellar-sdk": "17.4.0"
   },
   "devDependencies": {

@@ -15,6 +15,12 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/canonical:
+    dependencies:
+      '@noble/hashes':
+        specifier: 2.4.0
+        version: 2.4.0
+
   packages/dtc-kit-adapter-stellar-sac:
     dependencies:
       '@sik/dtc-kit-core':
@@ -113,6 +119,9 @@ importers:
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
+      '@sik/canonical':
+        specifier: workspace:*
+        version: link:../canonical
       '@stellar/stellar-sdk':
         specifier: 17.4.0
         version: 17.4.0

@@ -96,6 +96,14 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `scripts/token-invariants/*` | `cd "$(dirname "$0")/.."`; wasm built with `--release` | `cd "$(dirname "$0")/../.."`; the root release profile is for host binaries, so wasm builds use `--profile release-wasm`; `check.sh` and `record-tests.sh` are scoped to the six crates | done (M5) |
 | `scripts/holders-at-ledger/check.sh` | whole workspace | the seven `sik-holders-at-ledger-*` packages plus the Python verifier; `scripts/check.sh` runs the Python verifier too | done (M4) |
 
+## Shared code (after the moves)
+
+| Shared | Replaces | Status |
+|---|---|---|
+| `packages/canonical`, `crates/canonical` (canonical JSON + SHA-256, vectors in `fixtures/canonical/`) | the writers in `maker-checker/src/canonical.ts`, `holders-at-ledger-core/src/canonical.rs` and `token-invariants-spec/src/pack.rs` | done (M8) |
+
+dtc-kit keeps its own `canonicalJson` for reconciliation checksums: it writes bigints as strings and drops `undefined`, which the shared subset refuses. The Python verifier stays independent on purpose.
+
 ## Fixed doc mismatch (M7)
 
 dtc-kit's documents said the recorded-testnet conformance run gives "28 pass, 1 observed, 0 fail, 7 skipped". The CLI (`pnpm dtc:conformance run --target testnet-recorded --adapter stellar-sac`) gives 27 pass, 1 observed, 0 fail, 8 skipped, both in the original dtc-kit folder and here. The documents now say what the CLI prints.
