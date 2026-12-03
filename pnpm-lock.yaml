@@ -141,6 +141,24 @@ importers:
 
   packages/irk:
     dependencies:
+      '@sik/canonical':
+        specifier: workspace:*
+        version: link:../canonical
+      '@sik/demo-token':
+        specifier: workspace:*
+        version: link:../demo-token
+      '@sik/dtc-kit-core':
+        specifier: workspace:*
+        version: link:../dtc-kit-core
+      '@sik/dtc-kit-profile-spec':
+        specifier: workspace:*
+        version: link:../dtc-kit-profile-spec
+      '@sik/dtc-kit-reconciliation':
+        specifier: workspace:*
+        version: link:../dtc-kit-reconciliation
+      '@sik/maker-checker':
+        specifier: workspace:*
+        version: link:../maker-checker
       '@sik/preflight-harness':
         specifier: workspace:*
         version: link:../preflight-harness

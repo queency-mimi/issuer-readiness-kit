@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Readiness evidence: USDY (third-party asset, read-only observation; no affiliation)</title><style>
+:root{--bg:#FBFBFA;--card:#fff;--ink:#2F3437;--strong:#111;--muted:#787774;--line:#EAEAEA;
+--pass-bg:#EDF3EC;--pass:#346538;--fail-bg:#FDEBEC;--fail:#9F2F2D;--skip-bg:#F1F0EC;--skip:#5F5E5A;--warn-bg:#FBF3DB;--warn:#956400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'SF Pro Display','Geist Sans','Switzer','Helvetica Neue',sans-serif}
+main{max-width:62rem;margin:0 auto;padding:4rem 1.5rem 6rem}
+h1,h2{font-family:'Lyon Text','Newsreader','Instrument Serif',Georgia,serif;color:var(--strong);font-weight:500;letter-spacing:-0.025em;line-height:1.1;margin:0}
+h1{font-size:2.6rem}h2{font-size:1.7rem;margin-top:4.5rem}
+h3{font-size:.95rem;color:var(--strong);margin:0}
+p{margin:.5rem 0;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+code,.mono{font-family:'Geist Mono','SF Mono','JetBrains Mono',ui-monospace,monospace;font-size:.82em;overflow-wrap:anywhere}
+.banner{margin:2rem 0;padding:1rem 1.25rem;border:1px solid #F0E3B8;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.counts div{background:var(--card);padding:1.25rem 1.5rem}
+.counts b{display:block;font-size:2rem;font-weight:500;color:var(--strong);font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.5rem;margin:2rem 0}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.line{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.tag{justify-self:start;align-self:start;border-radius:9999px;padding:.15rem .7rem;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.pass{background:var(--pass-bg);color:var(--pass)}.fail{background:var(--fail-bg);color:var(--fail)}.not-checked{background:var(--skip-bg);color:var(--skip)}
+.meta{font-size:.8rem;color:var(--muted);margin-top:.35rem}
+details{border-bottom:1px solid var(--line);padding:.9rem 0}
+summary{cursor:pointer;color:var(--strong)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:.75rem;font-size:.82rem}
+th,td{text-align:left;vertical-align:top;padding:.45rem .75rem .45rem 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+@media (max-width:34rem){main{padding:2rem 1rem 4rem}h1{font-size:2rem}.line{grid-template-columns:minmax(0,1fr);gap:.5rem}.counts{grid-template-columns:1fr}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:.6rem}}
+@media print{body{background:#fff;font-size:11px}main{padding:0;max-width:none}h2{margin-top:2rem;break-after:avoid}}
+</style></head><body><main>
+<h1>Readiness evidence</h1>
+<p>USDY (third-party asset, read-only observation; no affiliation), Stellar mainnet</p>
+<p class="banner">DTC-shaped, not DTC-certified. This pack is not issued, reviewed or endorsed by DTCC, is not an audit and is not legal advice. A requirement marked inferred or unknown has not been published by DTCC.</p>
+<div class="counts"><div><b>9</b>pass</div><div><b>0</b>fail</div><div><b>19</b>not checked</div></div>
+<dl>
+<dt>Asset</dt><dd class="mono">USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6</dd>
+<dt>Contract</dt><dd class="mono">CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP</dd>
+<dt>Generated</dt><dd>2026-12-03T03:00:00Z</dd>
+<dt>Basis</dt><dd>Computed from recorded ledger state; each file is listed with its hash below.</dd>
+<dt>Requirement profile</dt><dd>dtc-stellar 2026-10-31</dd>
+<dt>Pack hash</dt><dd class="mono">sha256:885fc33ee8c1e85f3e7f6ff56fd42bf62ea8187e0e35942d77864ed489861199</dd>
+</dl>
+<section><h2>Discrepancies</h2><p>No line failed. Lines marked not checked are open questions, not passes.</p></section>
+<section><h2>Wallets</h2><p class="muted">Can the wallets that will hold the token receive it?</p><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Receive libraries agree with the ledger: issuer destination</h3><p>At ledger 65795790 a simulated transfer succeeds. stellar-preflight: not run; stellagate-core: can_receive; stellar-check: no answer.</p>
+<div class="meta"><span class="mono">RCV-01</span> &middot; Kit check &middot; <span class="mono">fixtures/mainnet/usdy/receive.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Receive libraries agree with the ledger: never-created destination</h3><p>At ledger 65795790 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.</p>
+<div class="meta"><span class="mono">RCV-02</span> &middot; Kit check &middot; <span class="mono">fixtures/mainnet/usdy/receive.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Receive libraries agree with the ledger: no-trustline destination</h3><p>At ledger 65795790 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.</p>
+<div class="meta"><span class="mono">RCV-03</span> &middot; Kit check &middot; <span class="mono">fixtures/mainnet/usdy/receive.json</span></div></div></div></section>
+<section><h2>Token behaviour</h2><p class="muted">Does the token behave as its token standard requires?</p><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Insufficient balance fails atomically</h3><p>transfer of 1 from an address holding nothing refused: HostError: Error(Contract, #10)</p>
+<div class="meta"><span class="mono">IV-S41-04</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Negative amounts rejected</h3><p>transfer of -1 refused: HostError: Error(Contract, #8)</p>
+<div class="meta"><span class="mono">IV-S41-05</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Authorisation requirements</h3><p>approve needs a signature from: GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6</p>
+<div class="meta"><span class="mono">IV-S41-17</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Unknown address has balance 0</h3><p>balance of a random contract address succeeded, value 0</p>
+<div class="meta"><span class="mono">IV-S41-18</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Metadata is stable</h3><p>name, symbol, decimals read twice: [&quot;USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6&quot;,&quot;USDY&quot;,7] then [&quot;USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6&quot;,&quot;USDY&quot;,7]</p>
+<div class="meta"><span class="mono">IV-S41-19</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag pass">Pass</span><div>
+<h3>Read-only functions are pure</h3><p>7 reads: no writes, events or signatures</p>
+<div class="meta"><span class="mono">IV-S41-22</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><details><summary>16 lines not checked</summary><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Transfer conserves balances</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-01</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Self-transfer neither mints nor burns</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-02</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Balances never negative</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-03</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Zero-amount operations change nothing</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-06</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Approve overwrites</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-07</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Allowance is a limit, not a reservation</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-08</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>transfer_from consumes allowance exactly</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-09</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>transfer_from checks allowance and balance atomically</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-10</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Expired allowance reads as zero</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-11</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Approve rejects past expiry unless amount is 0</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-12</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Burn is exact</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-13</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>burn_from consumes allowance exactly</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-14</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Mint is exact</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-15</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Clawback is exact</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-16</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Supply equals sum of balances</h3><p>a Stellar Asset Contract has no total supply; see the record-date result</p>
+<div class="meta"><span class="mono">IV-S41-20</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Muxed destination credits the base address</h3><p>needs a transaction; mainnet is read-only</p>
+<div class="meta"><span class="mono">IV-S41-21</span> &middot; SEP-41 standard &middot; <span class="mono">fixtures/mainnet/usdy/probes.json</span></div></div></div></details></section>
+<section><h2>Controls and audit trail</h2><p class="muted">Did every freeze, forced transfer and other administrative action go through approval, with an audit trail?</p><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>Administrative actions went through approval</h3><p>The kit has no approval records for this asset; they are held by its issuer, if anywhere.</p>
+<div class="meta"><span class="mono">CTL-01</span> &middot; Kit check</div></div></div></section>
+<section><h2>Record date</h2><p class="muted">Who held the token at the record date, reconciled to supply?</p><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>A complete holder list, reconciled to supply</h3><p>The run at ledger 65795697 is unreconciled: asset existed before the index window (starts at 65795578) and no baseline was given.</p>
+<div class="meta"><span class="mono">RD-01</span> &middot; Kit check &middot; <span class="mono">fixtures/mainnet/usdy/record-date.json</span></div></div></div></section>
+<section><h2>DTC-shaped requirements</h2><p class="muted">How does the setup stand against DTC-shaped requirements, row by row?</p><div class="line"><span class="tag not-checked">Not checked</span><div>
+<h3>DTC-shaped requirement rows</h3><p>Not applied: the kit does not rate third-party assets against DTC-shaped requirements.</p>
+<div class="meta"><span class="mono">DTC-01</span> &middot; Kit check</div></div></div></section>
+<section><h2>Records</h2><details><summary>Identity of the issuer account (1)</summary><div class="scroll"><table><thead><tr><th>Home domain</th><th>Domain file lists the issuer</th><th>Note</th><th>Checked</th></tr></thead><tbody><tr><td class="mono">ondo.finance</td><td class="mono">yes</td><td class="mono">Home domain and stellar.toml agree.</td><td class="mono">2026-12-03</td></tr></tbody></table></div></details></section>
+<section><h2>Evidence files</h2><div class="scroll"><table><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody><tr><td class="mono">fixtures/mainnet/usdy/probes.json</td><td class="mono">sha256:66ac9bd12e23e2f63dfd1f0ecc27ab40d42ba4052489a2117e852c8937cb97f2</td></tr><tr><td class="mono">fixtures/mainnet/usdy/receive.json</td><td class="mono">sha256:39a854f2cb448c40ed02902f559f8231ec82875bc72e2c1755b1c99d50e329c1</td></tr><tr><td class="mono">fixtures/mainnet/usdy/record-date.json</td><td class="mono">sha256:b782a39f4dd49c68b999cc6c848862a7bce2cf7b6f99c77b771d26226b1d0f07</td></tr></tbody></table></div>
+<p class="muted">Check this pack and its files with <code>pnpm irk verify pack.json</code>.</p></section>
+</main></body></html>

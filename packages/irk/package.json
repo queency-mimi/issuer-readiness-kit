@@ -13,7 +13,16 @@
     "mainnet": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/mainnet.ts"
   },
   "dependencies": {
+    "@sik/canonical": "workspace:*",
+    "@sik/demo-token": "workspace:*",
+    "@sik/dtc-kit-core": "workspace:*",
+    "@sik/dtc-kit-profile-spec": "workspace:*",
+    "@sik/dtc-kit-reconciliation": "workspace:*",
+    "@sik/maker-checker": "workspace:*",
     "@sik/preflight-harness": "workspace:*",
     "@stellar/stellar-sdk": "^17.3.0"
+  },
+  "bin": {
+    "irk": "src/cli.ts"
   }
 }

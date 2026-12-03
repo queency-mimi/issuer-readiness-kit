@@ -1,0 +1,443 @@
+{
+  "schema": "sik.evidence-pack/1",
+  "banner": "DTC-shaped, not DTC-certified. This pack is not issued, reviewed or endorsed by DTCC, is not an audit and is not legal advice. A requirement marked inferred or unknown has not been published by DTCC.",
+  "token": {
+    "id": "cetes",
+    "label": "CETES (third-party asset, read-only observation; no affiliation)",
+    "network": "mainnet",
+    "asset": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+    "contractId": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+  },
+  "mode": "recorded",
+  "generatedAt": "2026-12-03T03:00:00Z",
+  "profile": {
+    "id": "dtc-stellar",
+    "version": "2026-10-31"
+  },
+  "sections": [
+    {
+      "id": "receive",
+      "question": "Can the wallets that will hold the token receive it?",
+      "lines": [
+        {
+          "id": "RCV-01",
+          "title": "Receive libraries agree with the ledger: issuer destination",
+          "result": "pass",
+          "detail": "At ledger 65795795 a simulated transfer succeeds. stellar-preflight: not run; stellagate-core: can_receive; stellar-check: no answer.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/receive.json"
+          ]
+        },
+        {
+          "id": "RCV-02",
+          "title": "Receive libraries agree with the ledger: never-created destination",
+          "result": "pass",
+          "detail": "At ledger 65795795 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/receive.json"
+          ]
+        },
+        {
+          "id": "RCV-03",
+          "title": "Receive libraries agree with the ledger: no-trustline destination",
+          "result": "pass",
+          "detail": "At ledger 65795795 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/receive.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invariants",
+      "question": "Does the token behave as its token standard requires?",
+      "lines": [
+        {
+          "id": "IV-S41-01",
+          "title": "Transfer conserves balances",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-02",
+          "title": "Self-transfer neither mints nor burns",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-03",
+          "title": "Balances never negative",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-04",
+          "title": "Insufficient balance fails atomically",
+          "result": "pass",
+          "detail": "transfer of 1 from an address holding nothing refused: HostError: Error(Contract, #10)",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-05",
+          "title": "Negative amounts rejected",
+          "result": "pass",
+          "detail": "transfer of -1 refused: HostError: Error(Contract, #8)",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-06",
+          "title": "Zero-amount operations change nothing",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-07",
+          "title": "Approve overwrites",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-08",
+          "title": "Allowance is a limit, not a reservation",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-09",
+          "title": "transfer_from consumes allowance exactly",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-10",
+          "title": "transfer_from checks allowance and balance atomically",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-11",
+          "title": "Expired allowance reads as zero",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-12",
+          "title": "Approve rejects past expiry unless amount is 0",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-13",
+          "title": "Burn is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-14",
+          "title": "burn_from consumes allowance exactly",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-15",
+          "title": "Mint is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-16",
+          "title": "Clawback is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-17",
+          "title": "Authorisation requirements",
+          "result": "pass",
+          "detail": "approve needs a signature from: GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-18",
+          "title": "Unknown address has balance 0",
+          "result": "pass",
+          "detail": "balance of a random contract address succeeded, value 0",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-19",
+          "title": "Metadata is stable",
+          "result": "pass",
+          "detail": "name, symbol, decimals read twice: [\"CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC\",\"CETES\",7] then [\"CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC\",\"CETES\",7]",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-20",
+          "title": "Supply equals sum of balances",
+          "result": "not-checked",
+          "detail": "a Stellar Asset Contract has no total supply; see the record-date result",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-21",
+          "title": "Muxed destination credits the base address",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-22",
+          "title": "Read-only functions are pure",
+          "result": "pass",
+          "detail": "7 reads: no writes, events or signatures",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/probes.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "question": "Did every freeze, forced transfer and other administrative action go through approval, with an audit trail?",
+      "lines": [
+        {
+          "id": "CTL-01",
+          "title": "Administrative actions went through approval",
+          "result": "not-checked",
+          "detail": "The kit has no approval records for this asset; they are held by its issuer, if anywhere.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "record-date",
+      "question": "Who held the token at the record date, reconciled to supply?",
+      "lines": [
+        {
+          "id": "RD-01",
+          "title": "A complete holder list, reconciled to supply",
+          "result": "not-checked",
+          "detail": "The run at ledger 65795697 is unreconciled: asset existed before the index window (starts at 65795578) and no baseline was given.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/cetes/record-date.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dtc",
+      "question": "How does the setup stand against DTC-shaped requirements, row by row?",
+      "lines": [
+        {
+          "id": "DTC-01",
+          "title": "DTC-shaped requirement rows",
+          "result": "not-checked",
+          "detail": "Not applied: the kit does not rate third-party assets against DTC-shaped requirements.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "discrepancies": [],
+  "tables": [
+    {
+      "title": "Identity of the issuer account",
+      "columns": [
+        "Home domain",
+        "Domain file lists the issuer",
+        "Note",
+        "Checked"
+      ],
+      "rows": [
+        [
+          "etherfuse.com",
+          "yes",
+          "Home domain and stellar.toml agree.",
+          "2026-12-03"
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 9,
+    "fail": 0,
+    "notChecked": 19
+  },
+  "evidence": [
+    {
+      "path": "fixtures/mainnet/cetes/probes.json",
+      "sha256": "sha256:a8bde8e3d3aab880ca042e6ef43727dd91e896fa1c05fbb230474de8ce48e821"
+    },
+    {
+      "path": "fixtures/mainnet/cetes/receive.json",
+      "sha256": "sha256:d6c3d236159d559fe32f26a2ec15a3f75cced6d04805dd879039e67df4108c17"
+    },
+    {
+      "path": "fixtures/mainnet/cetes/record-date.json",
+      "sha256": "sha256:3c429cd1675d8a9931fc63c07b02728d6822ab72b6af6e06d9037009511752ed"
+    }
+  ],
+  "packHash": "sha256:0d7092af46512f396158ba04af72cec3f801acaa6de3a5c19299ce26eddd32f4"
+}

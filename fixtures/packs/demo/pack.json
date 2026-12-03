@@ -1,0 +1,1913 @@
+{
+  "schema": "sik.evidence-pack/1",
+  "banner": "DTC-shaped, not DTC-certified. This pack is not issued, reviewed or endorsed by DTCC, is not an audit and is not legal advice. A requirement marked inferred or unknown has not been published by DTCC.",
+  "token": {
+    "id": "demo",
+    "label": "SIK Demo Security (SIKD), demo token",
+    "network": "testnet",
+    "asset": "SIKD",
+    "contractId": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7"
+  },
+  "mode": "recorded",
+  "generatedAt": "2026-12-03T03:00:00Z",
+  "profile": {
+    "id": "dtc-stellar",
+    "version": "2026-10-31"
+  },
+  "sections": [
+    {
+      "id": "receive",
+      "question": "Can the wallets that will hold the token receive it?",
+      "lines": [
+        {
+          "id": "RCV-01",
+          "title": "Wallet bob (GBOF...CM6Y) can receive the token",
+          "result": "pass",
+          "detail": "A simulated transfer succeeded at ledger 6047322.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/preflight-harness/cases/sep57.ready/state.json"
+          ]
+        },
+        {
+          "id": "RCV-02",
+          "title": "Wallet carol (GBYU...BLXS) can receive the token",
+          "result": "fail",
+          "detail": "A simulated transfer was refused at ledger 6047324 with contract error #302.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/preflight-harness/cases/sep57.address-frozen/state.json"
+          ]
+        },
+        {
+          "id": "RCV-03",
+          "title": "Wallet mallory (GDJV...L5N6) can receive the token",
+          "result": "fail",
+          "detail": "A simulated transfer was refused at ledger 6047326 with contract error #304.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/preflight-harness/cases/sep57.identity-unverified/state.json"
+          ]
+        },
+        {
+          "id": "RCV-04",
+          "title": "Wallet receive libraries report the same answers",
+          "result": "not-checked",
+          "detail": "None of the receive libraries the kit runs supports a custom contract token.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "invariants",
+      "question": "Does the token behave as its token standard requires?",
+      "lines": [
+        {
+          "id": "IV-S41-01",
+          "title": "Transfer conserves balances",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-02",
+          "title": "Self-transfer neither mints nor burns",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-03",
+          "title": "Balances never negative",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-04",
+          "title": "Insufficient balance fails atomically",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-05",
+          "title": "Negative amounts rejected",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-06",
+          "title": "Zero-amount operations change nothing",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-07",
+          "title": "Approve overwrites",
+          "result": "pass",
+          "detail": "Observed on testnet (3 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-08",
+          "title": "Allowance is a limit, not a reservation",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-09",
+          "title": "transfer_from consumes allowance exactly",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-10",
+          "title": "transfer_from checks allowance and balance atomically",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-11",
+          "title": "Expired allowance reads as zero",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-12",
+          "title": "Approve rejects past expiry unless amount is 0",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-13",
+          "title": "Burn is exact",
+          "result": "not-checked",
+          "detail": "not applicable: SEP-57 replaces SEP-41 burn with the operator burn (IV-T57-03)",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-14",
+          "title": "burn_from consumes allowance exactly",
+          "result": "not-checked",
+          "detail": "not applicable: SEP-57 has no burn_from",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-15",
+          "title": "Mint is exact",
+          "result": "pass",
+          "detail": "Observed on testnet (2 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-16",
+          "title": "Clawback is exact",
+          "result": "not-checked",
+          "detail": "not applicable: the token has no clawback function",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-17",
+          "title": "Authorisation requirements",
+          "result": "pass",
+          "detail": "Observed on testnet (11 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-18",
+          "title": "Unknown address has balance 0",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-19",
+          "title": "Metadata is stable",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-20",
+          "title": "Supply equals sum of balances",
+          "result": "pass",
+          "detail": "checked as a change from the supply at the start; other holders cannot be enumerated",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-21",
+          "title": "Muxed destination credits the base address",
+          "result": "fail",
+          "detail": "transfer: expected events [transfer(5) to_muxed_id=u64:7], the token emitted [transfer(5)]",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-S41-22",
+          "title": "Read-only functions are pure",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-01",
+          "title": "Transfer event shape and amount",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-02",
+          "title": "Approve event shape",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-03",
+          "title": "Mint event shape",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-04",
+          "title": "Burn event shape",
+          "result": "not-checked",
+          "detail": "not applicable: SEP-57 replaces SEP-41 burn with the operator burn (IV-T57-03)",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-05",
+          "title": "Clawback emits only clawback",
+          "result": "not-checked",
+          "detail": "not applicable: the token has no clawback function",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-06",
+          "title": "Failed calls emit nothing",
+          "result": "not-checked",
+          "detail": "a failing call is rejected at simulation, so there is no applied transaction to inspect",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-07",
+          "title": "Events replay to state",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-08",
+          "title": "Both data formats accepted by the checker",
+          "result": "not-checked",
+          "detail": "a property of the event checker, tested locally, not of a deployed token",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-09",
+          "title": "transfer_from emits a transfer event",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-EVT-10",
+          "title": "Extra topics allowed after the defined ones",
+          "result": "not-checked",
+          "detail": "a property of the event checker, tested locally, not of a deployed token",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-01",
+          "title": "total_supply equals sum of balances",
+          "result": "pass",
+          "detail": "checked as a change from the supply at the start; other holders cannot be enumerated",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-02",
+          "title": "Mint: exact, verified recipient only, event",
+          "result": "pass",
+          "detail": "Observed on testnet (2 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-03",
+          "title": "Burn: exact and event",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-04",
+          "title": "forced_transfer conserves supply and emits transfer",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-05",
+          "title": "forced_transfer/burn unfreeze the shortfall first",
+          "result": "pass",
+          "detail": "Observed on testnet (3 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-06",
+          "title": "Frozen address cannot send or receive",
+          "result": "pass",
+          "detail": "Observed on testnet (3 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-07",
+          "title": "Partial freeze bounds free balance",
+          "result": "pass",
+          "detail": "Observed on testnet (5 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-08",
+          "title": "recover_balance moves everything and signals",
+          "result": "pass",
+          "detail": "Observed on testnet (1 transaction).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-09",
+          "title": "Pause blocks transfers",
+          "result": "pass",
+          "detail": "Observed on testnet (3 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-10",
+          "title": "Compliance rejection reverts atomically",
+          "result": "not-checked",
+          "detail": "the deployed compliance contract allows everything and cannot be made to reject",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-11",
+          "title": "Unverified recipient rejected",
+          "result": "pass",
+          "detail": "Observed on testnet (0 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-12",
+          "title": "Control functions require operator authority",
+          "result": "pass",
+          "detail": "non-operator calls rejected at simulation; operator authorisation required on every control call",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-13",
+          "title": "Connection setters emit events",
+          "result": "pass",
+          "detail": "Observed on testnet (2 transactions).",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "IV-T57-14",
+          "title": "SEP-41 invariants hold on non-privileged paths",
+          "result": "pass",
+          "detail": "the SEP-41 checks of this run, on a SEP-57 token",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-57"
+          },
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "question": "Did every freeze, forced transfer and other administrative action go through approval, with an audit trail?",
+      "lines": [
+        {
+          "id": "CTL-01",
+          "title": "The audit log is intact",
+          "result": "pass",
+          "detail": "43 entries; each one commits to the previous one, ending at fada7b762f1eb549.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/audit.jsonl",
+            "fixtures/testnet/controls/maker-checker-run.json"
+          ]
+        },
+        {
+          "id": "CTL-A1",
+          "title": "Approved action: Freeze bob",
+          "result": "pass",
+          "detail": "Approved by checker-bob, checker-carol, admin-dana; executed at ledger 6047505, transaction a118861799bf66a5.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/audit.jsonl",
+            "fixtures/testnet/controls/token-operations.json"
+          ]
+        },
+        {
+          "id": "CTL-A2",
+          "title": "Approved action: Forced transfer of 10 from frozen bob to alice",
+          "result": "pass",
+          "detail": "Approved by checker-bob, checker-carol, admin-dana; executed at ledger 6047511, transaction c54ce3375d95bda9.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/audit.jsonl",
+            "fixtures/testnet/controls/token-operations.json"
+          ]
+        },
+        {
+          "id": "CTL-A3",
+          "title": "Approved action: Unfreeze bob",
+          "result": "pass",
+          "detail": "Approved by checker-bob, checker-carol, admin-dana; executed at ledger 6047517, transaction 2d87ea3f486f909c.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/audit.jsonl",
+            "fixtures/testnet/controls/token-operations.json"
+          ]
+        },
+        {
+          "id": "CTL-A4",
+          "title": "Approved action: Forced transfer of 10 back from alice to bob",
+          "result": "pass",
+          "detail": "Approved by checker-bob, checker-carol, admin-dana; executed at ledger 6047523, transaction 0a4b78732df6cb02.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/audit.jsonl",
+            "fixtures/testnet/controls/token-operations.json"
+          ]
+        },
+        {
+          "id": "CTL-02",
+          "title": "Requests that break the policy are refused",
+          "result": "pass",
+          "detail": "a forced transfer to an account that is not on the recipients list (the token itself would allow it): MKR_E_POLICY_DENIED; the maker approves their own request: MKR_E_SOD_VIOLATION; planning before the approvals are in: MKR_E_TRANSITION_ILLEGAL",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/maker-checker-run.json"
+          ]
+        },
+        {
+          "id": "CTL-03",
+          "title": "Every administrative operation on the token has an approval record",
+          "result": "fail",
+          "detail": "4 of 44 operations between ledgers 6046841 and 6048335 have one. Without: mint 8, set_address_frozen 8, burn 8, freeze_partial_tokens 3, unfreeze_partial_tokens 3, forced_transfer 3, pause 3, unpause 3, recover_balance 1. Operations are found through the token's events; the demo token's setup and test runs used the operator key directly.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/token-operations.json",
+            "fixtures/testnet/controls/audit.jsonl"
+          ]
+        },
+        {
+          "id": "CTL-04",
+          "title": "The token itself stops a forced transfer to an unverified address",
+          "result": "fail",
+          "detail": "It does not: the simulated forced transfer succeeded at ledger 6047545. The rule has to be enforced by approval policy before the call.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/controls/sep57-semantics.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "record-date",
+      "question": "Who held the token at the record date, reconciled to supply?",
+      "lines": [
+        {
+          "id": "RD-01",
+          "title": "The holder snapshot is unaltered and is for this token",
+          "result": "pass",
+          "detail": "Both hashes recomputed: sha256:9f145ff9dc1ee0d09e375da969f141fa7519a686be49b594be2bf22c8d3d9d97.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/record-date/holders-2026-12-02.json"
+          ]
+        },
+        {
+          "id": "RD-02",
+          "title": "Holder balances add up to the token's supply",
+          "result": "pass",
+          "detail": "Status exact: 1750 held across the holders listed, ledger 6047190.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/testnet/record-date/holders-2026-12-02.json"
+          ]
+        },
+        {
+          "id": "RD-03",
+          "title": "Positions are as of the capture instant on record date 2026-12-02",
+          "result": "pass",
+          "detail": "Capture instant 2026-12-02T20:00:00-05:00; ledger 6047190 closed 2026-12-03T00:59:57Z and the next one closed after it.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "corporate_actions.position-capture-8pm-et"
+            ]
+          },
+          "evidence": [
+            "fixtures/testnet/record-date/holders-2026-12-02.json"
+          ]
+        },
+        {
+          "id": "RD-04",
+          "title": "A consolidated cash credit reconciles to client sub-ledgers",
+          "result": "not-checked",
+          "detail": "No participant books or cash credit were supplied.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "corporate_actions.cash-credit-consolidated-classic"
+            ]
+          },
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "dtc",
+      "question": "How does the setup stand against DTC-shaped requirements, row by row?",
+      "lines": [
+        {
+          "id": "wallet.only-participants-register",
+          "title": "Only DTC Participants may register wallets; the Participant is fully responsible for activity in each Registered Wallet and DTC recognises only the Participant as entitlement holder, even if a client holds the keys.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.only-participants-register"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.registration-ofac-screening",
+          "title": "Registration requires a supported blockchain that satisfies DTC's Technology Standards and DTC's own OFAC screening of the wallet.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.registration-ofac-screening"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.registration-status-taxonomy",
+          "title": "Wallet statuses published by DTCC: Processing, Completed, Failed Compliance (not allowlisted, barred from conversion orders), Failed (technical or unresolved review), Delivery Order Chill, Global Lock, Compliance Lock (sanctions via the SMF feed).",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.registration-status-taxonomy"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.control-state-semantics",
+          "title": "What each control state does on-chain: Delivery Order Chill blocks outbound delivery, Global Lock blocks all activity, Compliance Lock blocks all activity pending sanctions review.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "wallet.control-state-semantics"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.participant-kyc-aml-duty",
+          "title": "The Participant remains responsible for KYC/AML on client wallets; DTCC may at its discretion run additional OFAC or risk checks.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.participant-kyc-aml-duty"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.address-not-validated-by-dtc",
+          "title": "DTCC does not validate wallet addresses; Wallet Address is free text plus a ledger selection, and DTCC assumes the registrant owns or is authorised on the wallet.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.address-not-validated-by-dtc"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.account-model",
+          "title": "A Classic account (FreeMA/FreeNA) plus a Digital account with Client Accounts (sub-ledger wallets for custodians and prime brokers) and Internal Accounts; an Account/Client Identifier ties client wallets to a client record.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.account-model"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.csv-exports",
+          "title": "CSV exports exist for Register Wallets, Account (Balance, Activity, Wallets tabs) and Conversion Orders.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.csv-exports"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.forced-reconversion",
+          "title": "DTCC may reconvert a participant's tokens to the classic account (Forced Reconversion) for regulatory, compliance or account reasons, with advance notice where feasible.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "wallet.forced-reconversion"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.transfer-only-to-registered-wallets",
+          "title": "Tokens are transferable only to Registered Wallets, enforced by smart-contract technology.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "token.transfer-only-to-registered-wallets"
+            ]
+          },
+          "result": "pass",
+          "detail": "An ordinary transfer to a wallet missing from the demo identity registry was refused (#304). The registry stands in for DTC's registered wallets. Forced transfers are not limited this way (CTL-04).",
+          "evidence": [
+            "fixtures/preflight-harness/cases/sep57.identity-unverified/state.json"
+          ]
+        },
+        {
+          "id": "token.one-to-one-backing",
+          "title": "One token represents one share of the same CUSIP, 1:1 backed; the DTC Digital Omnibus Account holds the underlying and Cede & Co. stays the registered owner.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "token.one-to-one-backing"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.whole-tokens-only",
+          "title": "No fractional tokens: quantity is a whole number of tokens.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "token.whole-tokens-only"
+            ]
+          },
+          "result": "pass",
+          "detail": "The token has 0 decimals.",
+          "evidence": [
+            "fixtures/testnet/demo-token.json"
+          ]
+        },
+        {
+          "id": "authorities.dtc-override-root-wallet",
+          "title": "DTC holds a 'root wallet' key on each blockchain that can convert, transfer, mint or burn any Token even without the private key of the Registered Wallet; keys are in cold storage; each non-corporate-action use is reported quarterly to the SEC.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "authorities.dtc-override-root-wallet"
+            ]
+          },
+          "result": "pass",
+          "detail": "An operator key moved tokens without the holder's signature (transaction 2e62cdbc0b372431).",
+          "evidence": [
+            "fixtures/testnet/controls/adapter-run.json"
+          ]
+        },
+        {
+          "id": "authorities.force-transfer-reasons",
+          "title": "DTC-initiated claw-back or force-transfer is used for lost, stolen or erroneous transfers; participants must handle these events.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "authorities.force-transfer-reasons"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "authorities.dtc-initiated-mint-burn",
+          "title": "Mint and burn are DTC-initiated from the conversion order; participants do not issue tokens.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "authorities.dtc-initiated-mint-burn"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.protocol-must-be-compliance-aware",
+          "title": "A protocol must demonstrate 'compliance aware' features by analysis and testing before DTC supports it; DTC cited ERC-3643 as an example and will publish a list of supported protocols; participants name the protocol on a Tokenization Instruction.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "token.protocol-must-be-compliance-aware"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "network.observability-all-transfers",
+          "title": "Private chains and zero-knowledge are allowed only if DTC can review all transfers of Tokens; LedgerScan must be able to view and record transactions.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "network.observability-all-transfers"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "network.technology-standards",
+          "title": "DTC's blockchain Technology Standards: reliability/resilience/security (availability, performance, outage history, NIST-consistent cybersecurity), compliance-aware support, observability, governance and consensus (no frequent forking or governance uncertainty), priority to chains that scale without large gas-fee variation.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "network.technology-standards"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.no-collateral-value-in-ncd",
+          "title": "Tokens may not carry collateral or settlement value in DTC's Net Debit Cap or Collateral Monitor; the service is Tier 2 (RTO 4h, RPO 2 min).",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "token.no-collateral-value-in-ncd"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "operations.free-of-value",
+          "title": "DTC token movements are free-of-value.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "operations.free-of-value"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "operations.transfer-and-processing-hours",
+          "title": "Same-network transfers run 24/7.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "operations.transfer-and-processing-hours"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "operations.conversion-order-status-taxonomy",
+          "title": "Conversion order statuses: Pending Approval (Maker/Checker), Processing, Completed, Failed, Declined.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "operations.conversion-order-status-taxonomy"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "corporate_actions.phase1-scope",
+          "title": "Phase 1 (Q4 2026) covers record-date cash distributions and maturities on US Treasuries; later phases (2027+) add stock distributions, elections, reorganisations, voting and tax withholding.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "corporate_actions.phase1-scope"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "corporate_actions.cash-credit-consolidated-classic",
+          "title": "DTC computes entitlements from the position capture and credits ONE consolidated cash payment to the participant's classic account across all of its wallets.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "corporate_actions.cash-credit-consolidated-classic"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "corporate_actions.unsupported-event-convert-before-record-date",
+          "title": "For events DTC does not support on tokens, the token must be converted to book entry (detokenised) before the record date; DTC does not automatically re-tokenise afterwards.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "corporate_actions.unsupported-event-convert-before-record-date"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "corporate_actions.position-capture-8pm-et",
+          "title": "DTC captures positions at 8:00 pm ET on the record date (for maturities, the business day before the maturity date); this is the cutoff for conversions and settlements to count.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "corporate_actions.position-capture-8pm-et"
+            ]
+          },
+          "result": "pass",
+          "detail": "See RD-03.",
+          "evidence": [
+            "fixtures/testnet/record-date/holders-2026-12-02.json"
+          ]
+        },
+        {
+          "id": "compliance.quarterly-sec-report-counts",
+          "title": "DTC reports quarterly to SEC staff within 30 days: participants, shares/value tokenized, average daily volume between participants, number of registered wallets, chains used, chains rejected and why, chain outages, root-wallet uses.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "compliance.quarterly-sec-report-counts"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "access.service-accounts-and-environments",
+          "title": "API access uses service accounts (machine users) with credential rotation that overlaps (Pending Activation / Pending Removal); roles are Participant Member, Super Access Coordinator/Administrator, Affiliate, Representative; environments are PSE (pre-production) and Production; single sign-on and maker-checker are on the roadmap.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "published",
+            "rows": [
+              "access.service-accounts-and-environments"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "network.stellar-availability",
+          "title": "DTCC's product page lists Stellar (SEP-41) as anticipated in 2027 (the dtcc.com launch release does not name Stellar).",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "network.stellar-availability"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.interface",
+          "title": "The token interface on Stellar is SEP-41 (transfer, balance, allowance, burn).",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "token.interface"
+            ]
+          },
+          "result": "fail",
+          "detail": "SEP-41 invariants that failed: IV-S41-21 (Muxed destination credits the base address).",
+          "evidence": [
+            "fixtures/testnet/token-invariants-run.json"
+          ]
+        },
+        {
+          "id": "token.form",
+          "title": "Which concrete token form DTCC will use on Stellar: classic asset fronted by a SAC, an OpenZeppelin SEP-57 (T-REX) contract token, or a bespoke contract minted by DTC's tokenization engine.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "token.form"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "distribution_control.mechanism",
+          "title": "How 'transferable only to Registered Wallets' is enforced on Stellar.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "distribution_control.mechanism"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "distribution_control.registration-two-step",
+          "title": "If the classic-asset form is used, registering a wallet takes two steps: the participant creates a trustline, then DTC authorises it.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "distribution_control.registration-two-step"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "token.whole-token-enforcement-stellar",
+          "title": "Classic assets and the SAC have 7 fixed decimals, so 'no fractional tokens' cannot be enforced by asset flags; a contract token with decimals 0 can enforce it.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "token.whole-token-enforcement-stellar"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.stellar-address-binding",
+          "title": "Which Stellar address kinds can be a Registered Wallet: G-account, C-contract address, muxed M-address, smart account.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "wallet.stellar-address-binding"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "wallet.contract-address-registrable",
+          "title": "Open question: can a contract (C...) address be a Registered Wallet? It decides whether a DvP escrow or smart account can ever hold DTC tokens.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "wallet.contract-address-registrable"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "authorities.force-transfer-mechanism",
+          "title": "How the DTC root override is realised on Stellar.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "authorities.force-transfer-mechanism"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "authorities.root-key-holder",
+          "title": "Who holds DTC's 'root wallet' key on Stellar: the classic issuer account, a SAC admin contract, or a SEP-57 operator role, and whether it is multi-signature.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "authorities.root-key-holder"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "authorities.chill-freeze-mechanism",
+          "title": "How chill/lock states map to Stellar: classic AUTH_REVOCABLE (revoke authorisation) or AUTHORIZED_TO_MAINTAIN_LIABILITIES; SEP-57 set_address_frozen / freeze_partial_tokens / pause; or a DTCC-side status only with no on-chain effect.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "authorities.chill-freeze-mechanism"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "events.stellar-event-layout",
+          "title": "Token events a participant decodes: SEP-41 / CAP-67 transfer, mint, burn, approve topics (optional muxed fields); SEP-57 adds recovery_success, address-frozen, tokens-frozen events.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "events.stellar-event-layout"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "events.admin-action-visibility",
+          "title": "Whether a DTC force transfer, clawback or mint is distinguishable on-chain from an ordinary participant transfer, and how LedgerScan's Stellar scanner and retention window work.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "events.admin-action-visibility"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "Open question in the profile. Observed: this token's forced transfer emits the same transfer event as an ordinary transfer.",
+          "evidence": [
+            "fixtures/testnet/controls/sep57-semantics.json"
+          ]
+        },
+        {
+          "id": "network.finality-threshold",
+          "title": "Confirmation threshold at which DTCC marks a conversion order Completed on Stellar.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "network.finality-threshold"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "network.fee-payer",
+          "title": "Who pays Stellar fees and reserves: the participant, DTC for mint transactions, or a sponsor (sponsored reserves, fee-bump).",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "network.fee-payer"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "identifiers.cusip-asset-binding",
+          "title": "How a CUSIP maps to a Stellar asset (asset code + issuer, or contract ID) and which stellar.toml / SEP-1 data is expected.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "identifiers.cusip-asset-binding"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "access.wallet-provider-certification",
+          "title": "Whether DTCC will certify wallet providers on Stellar, the connectivity handshake in the Wallet Solution Provider Connectivity Guide, and the signature scheme its registry expects.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "unknown",
+            "rows": [
+              "access.wallet-provider-certification"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        },
+        {
+          "id": "distribution_control.sep-8-approval-fit",
+          "title": "An issuer-run SEP-8 approval server gates each payment at the issuer.",
+          "basis": {
+            "kind": "dtc-profile",
+            "status": "inferred",
+            "rows": [
+              "distribution_control.sep-8-approval-fit"
+            ]
+          },
+          "result": "not-checked",
+          "detail": "The kit has no evidence from this token for this row.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "discrepancies": [
+    {
+      "section": "receive",
+      "line": "RCV-02",
+      "title": "Wallet carol (GBYU...BLXS) can receive the token",
+      "detail": "A simulated transfer was refused at ledger 6047324 with contract error #302."
+    },
+    {
+      "section": "receive",
+      "line": "RCV-03",
+      "title": "Wallet mallory (GDJV...L5N6) can receive the token",
+      "detail": "A simulated transfer was refused at ledger 6047326 with contract error #304."
+    },
+    {
+      "section": "invariants",
+      "line": "IV-S41-21",
+      "title": "Muxed destination credits the base address",
+      "detail": "transfer: expected events [transfer(5) to_muxed_id=u64:7], the token emitted [transfer(5)]"
+    },
+    {
+      "section": "controls",
+      "line": "CTL-03",
+      "title": "Every administrative operation on the token has an approval record",
+      "detail": "4 of 44 operations between ledgers 6046841 and 6048335 have one. Without: mint 8, set_address_frozen 8, burn 8, freeze_partial_tokens 3, unfreeze_partial_tokens 3, forced_transfer 3, pause 3, unpause 3, recover_balance 1. Operations are found through the token's events; the demo token's setup and test runs used the operator key directly."
+    },
+    {
+      "section": "controls",
+      "line": "CTL-04",
+      "title": "The token itself stops a forced transfer to an unverified address",
+      "detail": "It does not: the simulated forced transfer succeeded at ledger 6047545. The rule has to be enforced by approval policy before the call."
+    },
+    {
+      "section": "dtc",
+      "line": "token.interface",
+      "title": "The token interface on Stellar is SEP-41 (transfer, balance, allowance, burn).",
+      "detail": "SEP-41 invariants that failed: IV-S41-21 (Muxed destination credits the base address)."
+    }
+  ],
+  "tables": [
+    {
+      "title": "Holders at the 2026-12-02 capture instant",
+      "columns": [
+        "Wallet",
+        "Role in the demo",
+        "Tokens"
+      ],
+      "rows": [
+        [
+          "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+          "alice",
+          "900"
+        ],
+        [
+          "GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y",
+          "bob",
+          "600"
+        ],
+        [
+          "GBYUAWFGEKO5OQXXRTHDXXVEBD7HYOBHGXITSCLSGVXDGM4E5OFRBLXS",
+          "carol",
+          "250"
+        ]
+      ]
+    },
+    {
+      "title": "Administrative operations on the token",
+      "columns": [
+        "Ledger",
+        "Operation",
+        "Transaction",
+        "Approved by"
+      ],
+      "rows": [
+        [
+          "6046849",
+          "mint",
+          "59ee21ccc5f4a620d6f7e8af451f63bdcc15fdd64144503fe2b4121e4b5fe94f",
+          "no approval record"
+        ],
+        [
+          "6046850",
+          "mint",
+          "e58512a7cac0dd4a8c2aa7741063104c3f77f93ec02489ec4372eabfca05c2ee",
+          "no approval record"
+        ],
+        [
+          "6046851",
+          "mint",
+          "30d0dff405bfbb366e8c8081bc1778db949a4dbfbb9103b505b6e05aa70ea611",
+          "no approval record"
+        ],
+        [
+          "6046853",
+          "set_address_frozen",
+          "99e9f8302fe78aaec3950289f85bc53dc50d754745b5ff089badd71886e973ad",
+          "no approval record"
+        ],
+        [
+          "6047061",
+          "mint",
+          "cdc6cb5d33cce76e200eac8c120c4753640ee4674b245bae232bf3d72ea942a8",
+          "no approval record"
+        ],
+        [
+          "6047063",
+          "mint",
+          "57c10e34ab9f962c7f34726a011db2001d22393760f811bebb937019a6368793",
+          "no approval record"
+        ],
+        [
+          "6047070",
+          "burn",
+          "88f1f14256f601bb85f2fbbb30f7d2f83cd0f1a6ba7def02dd0de82a541ebf80",
+          "no approval record"
+        ],
+        [
+          "6047072",
+          "burn",
+          "0036fa2abc639ad768512a1da672bdf756cab98ff59e4d70d1620a19a97b023e",
+          "no approval record"
+        ],
+        [
+          "6047074",
+          "burn",
+          "4cf0feb2fa2aff974d463295b9eceaa41597574f284d46cc25d4b8eb4ca19f37",
+          "no approval record"
+        ],
+        [
+          "6047095",
+          "mint",
+          "9a581ea8abad1eadb01d0af4df583158069f110079000ced2f5e35eeb8d3d40d",
+          "no approval record"
+        ],
+        [
+          "6047097",
+          "mint",
+          "28e32a745a012ac63ecc96bf86bac589561baf4ce8e9f5174b15d61fcb70345e",
+          "no approval record"
+        ],
+        [
+          "6047137",
+          "set_address_frozen",
+          "4fa332ba42abc272d5d37a4c5a53981906980f7344283425828393dda2e6e272",
+          "no approval record"
+        ],
+        [
+          "6047138",
+          "set_address_frozen",
+          "9505a55715ece99b2b420036add4fbbd80b0a2bc277b1b30dc74ead5ecf07582",
+          "no approval record"
+        ],
+        [
+          "6047140",
+          "freeze_partial_tokens",
+          "1380d144335872813f4898cb1a3eb4e8053eac6f0bd1df09daa28364bb624e6e",
+          "no approval record"
+        ],
+        [
+          "6047142",
+          "unfreeze_partial_tokens",
+          "751dd528b852723bdef1f31c5e6722fb018d34c67052554b9e5f8d03ea21a18c",
+          "no approval record"
+        ],
+        [
+          "6047143",
+          "forced_transfer",
+          "9b5514366bf948759d328c88ec6f5bd1db06a065dd60f1727ed7a403e11e485a",
+          "no approval record"
+        ],
+        [
+          "6047145",
+          "burn",
+          "f6e7e9bb599b84b66aa3e770831dafd246221dbe016255737f48c51d65d72211",
+          "no approval record"
+        ],
+        [
+          "6047146",
+          "unfreeze_partial_tokens",
+          "b3456942fc79d318889f8c27ea1f71f71f0d2e589a27eb022f7444c6aa150ebd",
+          "no approval record"
+        ],
+        [
+          "6047147",
+          "pause",
+          "500509bd6d339ee593b7b24b369fd97d5655fde37a94e8a9b16ec4de39c3d0d4",
+          "no approval record"
+        ],
+        [
+          "6047148",
+          "unpause",
+          "77326cda4922997a366e5b69e0366fd3949a39175c11b0604badf14d2179e735",
+          "no approval record"
+        ],
+        [
+          "6047152",
+          "freeze_partial_tokens",
+          "9f354ea4041b4e06dba1d1b0c4d9ac0cb08354a60aced4d5ae27fa3c6d9ec38d",
+          "no approval record"
+        ],
+        [
+          "6047153",
+          "set_address_frozen",
+          "126103003cd5b7a7115eaa23c0788e27b2672e01f3eb89b133a5b70016400961",
+          "no approval record"
+        ],
+        [
+          "6047155",
+          "recover_balance",
+          "76c467e75fbf36a1124ae398d2f21fd389ef4987d0b434195c93168f7db8f0b9",
+          "no approval record"
+        ],
+        [
+          "6047157",
+          "burn",
+          "aa79b97b284cb1265f0125afbd4a584e443e1b55007423c225996e6a013410a8",
+          "no approval record"
+        ],
+        [
+          "6047159",
+          "burn",
+          "e87404fed764cc14aa4a2af07c5fa2b474a788cb7a6be0ce077c7977fac6a2ac",
+          "no approval record"
+        ],
+        [
+          "6047161",
+          "set_address_frozen",
+          "4f32461285b90aabc32f78039aadfe02e5146f77e71718d4e6a43ab28a6f35dd",
+          "no approval record"
+        ],
+        [
+          "6047163",
+          "burn",
+          "76e29ab951e18cb9777521d28c0b108166b156187e9dbe4b84b25103bc0552c9",
+          "no approval record"
+        ],
+        [
+          "6047164",
+          "set_address_frozen",
+          "18ecc6953dc8dfb5c84ad77b20f0aa41af2712330e50533151f81f3fb6c95851",
+          "no approval record"
+        ],
+        [
+          "6047328",
+          "pause",
+          "9bef68c6e21ff06ef477445888d797780027c60d7197da35a06ec2f5a2de1ec0",
+          "no approval record"
+        ],
+        [
+          "6047332",
+          "unpause",
+          "4afd7296bd53c4d7313a09241758f7ceaf342bf3fcf244fccfff6fef9b633bb2",
+          "no approval record"
+        ],
+        [
+          "6047505",
+          "set_address_frozen",
+          "a118861799bf66a59f697330980f93373d664dee6e83bb4b691c84834693aea9",
+          "checker-bob, checker-carol, admin-dana"
+        ],
+        [
+          "6047511",
+          "forced_transfer",
+          "c54ce3375d95bda96316154d146b0718f8d5d5f91a5bb014f5d1a45266a9b13c",
+          "checker-bob, checker-carol, admin-dana"
+        ],
+        [
+          "6047517",
+          "set_address_frozen",
+          "2d87ea3f486f909c24d55d1e352ecededc99831a508ef729f524351c1ca8b1fc",
+          "checker-bob, checker-carol, admin-dana"
+        ],
+        [
+          "6047523",
+          "forced_transfer",
+          "0a4b78732df6cb026c591aa497eea141b0f4b2238eeb14abb00c8993c8ff47cc",
+          "checker-bob, checker-carol, admin-dana"
+        ],
+        [
+          "6047526",
+          "forced_transfer",
+          "2e62cdbc0b372431906537e40e2411447377552e988e3c0449dba8ecf1c74606",
+          "no approval record"
+        ],
+        [
+          "6047530",
+          "forced_transfer",
+          "b01d6faa149c6eeea0f943a5e3fbbfc3ce93b13d90e8b6db7d6ee86676ae538a",
+          "no approval record"
+        ],
+        [
+          "6047533",
+          "set_address_frozen",
+          "d0669ad91366e231953e208e4978ffb58d46d31127b8e23dd39719e074e66dff",
+          "no approval record"
+        ],
+        [
+          "6047537",
+          "set_address_frozen",
+          "023515c1e55cce6c089cf1b869ee8d888be4766e5ebfd0fcb56b42d91c2e7ece",
+          "no approval record"
+        ],
+        [
+          "6047540",
+          "mint",
+          "8d085cdef171223d8b5042b6280e090ca32f1a3e48cd68e8e9e612767c81045a",
+          "no approval record"
+        ],
+        [
+          "6047543",
+          "burn",
+          "c7ab70bd52cd4aa7923d27b602594c96ccb5d6185b23d06f3ef5c3834484aeb1",
+          "no approval record"
+        ],
+        [
+          "6047547",
+          "freeze_partial_tokens",
+          "443a1f762e503cbedcae1397e4740c670425e0dc3a6f08427dd2b874ff4c5db4",
+          "no approval record"
+        ],
+        [
+          "6047549",
+          "unfreeze_partial_tokens",
+          "e6b2915f608558d64c8b68f34a3726d73332a6d8230276d1e35235ac1b15872c",
+          "no approval record"
+        ],
+        [
+          "6047550",
+          "pause",
+          "ca959edfaee5ba35fa565d6e2691d68f2fa82fafa1bde40b29b88e25dc0e7fc8",
+          "no approval record"
+        ],
+        [
+          "6047552",
+          "unpause",
+          "bc7faf2b5f886c6355fecb208950f1fec4dc6e1276448160948efbaa60005f27",
+          "no approval record"
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 50,
+    "fail": 6,
+    "notChecked": 52
+  },
+  "evidence": [
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.address-frozen/case.json",
+      "sha256": "sha256:cbee0a2518987ad1c6dd55683d66c7ebde0310229d4464cb3384d23f32a79ede"
+    },
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.address-frozen/state.json",
+      "sha256": "sha256:59f88df7076fbc6761801b2e655aabd3d27429a76e3dd4c0e6fbbd908c2bbbdc"
+    },
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.identity-unverified/case.json",
+      "sha256": "sha256:b68547dfcc26628b111a20194f9d437e587d3727ab0554df1ee46a66ee856331"
+    },
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.identity-unverified/state.json",
+      "sha256": "sha256:eb042777d9493527d07ab2c4d0a07e2dc1ca34bb8f66dd4ddd8771849b283438"
+    },
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.ready/case.json",
+      "sha256": "sha256:f6ae2648bb33f82f7b151e2e63da1334dc80e386fcc87aaea61f4191f041c244"
+    },
+    {
+      "path": "fixtures/preflight-harness/cases/sep57.ready/state.json",
+      "sha256": "sha256:517d352e09d48ad88d8a7c05ab89a1730a4719d1ffce994f00ae585a16806dc2"
+    },
+    {
+      "path": "fixtures/testnet/controls/adapter-run.json",
+      "sha256": "sha256:9abfe399df56fcbf4fa8f00c9d7b13568af7c5e23b94b8555d724dd31fa37f89"
+    },
+    {
+      "path": "fixtures/testnet/controls/audit.jsonl",
+      "sha256": "sha256:e0bb47614894d8120c5b28a066d8d210d98851a9ea30472a36481e42e30e6746"
+    },
+    {
+      "path": "fixtures/testnet/controls/maker-checker-run.json",
+      "sha256": "sha256:66dc67358cc9ac0307efc87b9b58dc365cc2c28db3bde61ba5ec7f46e8910624"
+    },
+    {
+      "path": "fixtures/testnet/controls/sep57-semantics.json",
+      "sha256": "sha256:666ce016baa6659d668f2060143d28169792a5a1091a25dffd0b804a87325898"
+    },
+    {
+      "path": "fixtures/testnet/controls/token-operations.json",
+      "sha256": "sha256:35c353aead888ee5f1cc546e055e31d4f135393b47686c977d1c176f048893a7"
+    },
+    {
+      "path": "fixtures/testnet/demo-token.json",
+      "sha256": "sha256:c91b1d3b7b903ba75b38bc080b70c5aacab5a20ff082786ab6042ca6f1285cb1"
+    },
+    {
+      "path": "fixtures/testnet/record-date/holders-2026-12-02.json",
+      "sha256": "sha256:918570c14823a5e10fc79e7a2c7633a3849d6d99f8ee3b85e4021faa77dc7925"
+    },
+    {
+      "path": "fixtures/testnet/token-invariants-run.json",
+      "sha256": "sha256:6c93fb1829a5b775167f527820d74ce136d4a4344b8c81f2529c1f0983f81d2d"
+    },
+    {
+      "path": "fixtures/token-invariants/packs/token-invariants.pack.json",
+      "sha256": "sha256:084187186c483024a826cf511ca71c0272fe147e25887537a3dd11143d1b5a43"
+    }
+  ],
+  "packHash": "sha256:2086f5f1629f71c3353e81c76f580bea42fba998bc5788df74e6070994ea7173"
+}

@@ -111,6 +111,17 @@ bash scripts/holders-at-ledger/check.sh   # this tool's crates and the Python ve
 
 The CLI and the Python script share no code, so the snapshot hash is checked by two implementations. Read-only mainnet: the lake and state index it builds live in `.cache/`, which is never committed.
 
+## One command, one evidence pack
+
+```sh
+pnpm irk readiness                      # the demo token; --token benji|usdy|cetes for the mainnet observations
+pnpm irk verify out/readiness/demo/pack.json
+```
+
+It answers the five questions for one token and writes `pack.json` and a printable `pack.html`. Every line says pass, fail or not checked, names what the requirement behind it rests on, and points at the evidence file; the pack and its files are SHA-256 sealed, and discrepancies are listed first. It reads recorded ledger state, not the live network, and says so. Examples: [`fixtures/packs/`](fixtures/packs/).
+
+The demo token's pack is not a clean sheet: a frozen and an unverified wallet cannot receive, one SEP-41 invariant fails, only 4 of its 44 administrative operations have an approval record (the rest are setup and test runs with the operator key), and the token does not itself stop a forced transfer to an unverified address.
+
 ## Shared demo token (testnet)
 
 All five checks are meant to run against one token. It is a SEP-57 token (OpenZeppelin `stellar-tokens` 0.7.1) with 0 decimals and a deliberately minimal identity and compliance registry, recorded in [`fixtures/testnet/demo-token.json`](fixtures/testnet/demo-token.json): holders, one frozen address, one never-verified account.

@@ -1,0 +1,443 @@
+{
+  "schema": "sik.evidence-pack/1",
+  "banner": "DTC-shaped, not DTC-certified. This pack is not issued, reviewed or endorsed by DTCC, is not an audit and is not legal advice. A requirement marked inferred or unknown has not been published by DTCC.",
+  "token": {
+    "id": "benji",
+    "label": "BENJI (third-party asset, read-only observation; no affiliation)",
+    "network": "mainnet",
+    "asset": "BENJI:GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+    "contractId": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A"
+  },
+  "mode": "recorded",
+  "generatedAt": "2026-12-03T03:00:00Z",
+  "profile": {
+    "id": "dtc-stellar",
+    "version": "2026-10-31"
+  },
+  "sections": [
+    {
+      "id": "receive",
+      "question": "Can the wallets that will hold the token receive it?",
+      "lines": [
+        {
+          "id": "RCV-01",
+          "title": "Receive libraries agree with the ledger: issuer destination",
+          "result": "pass",
+          "detail": "At ledger 65795785 a simulated transfer succeeds. stellar-preflight: not run; stellagate-core: can_receive; stellar-check: no answer.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/receive.json"
+          ]
+        },
+        {
+          "id": "RCV-02",
+          "title": "Receive libraries agree with the ledger: never-created destination",
+          "result": "pass",
+          "detail": "At ledger 65795785 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/receive.json"
+          ]
+        },
+        {
+          "id": "RCV-03",
+          "title": "Receive libraries agree with the ledger: no-trustline destination",
+          "result": "pass",
+          "detail": "At ledger 65795785 a simulated transfer is refused (#13). stellar-preflight: not run; stellagate-core: cannot_receive; stellar-check: cannot_receive.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/receive.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invariants",
+      "question": "Does the token behave as its token standard requires?",
+      "lines": [
+        {
+          "id": "IV-S41-01",
+          "title": "Transfer conserves balances",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-02",
+          "title": "Self-transfer neither mints nor burns",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-03",
+          "title": "Balances never negative",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-04",
+          "title": "Insufficient balance fails atomically",
+          "result": "not-checked",
+          "detail": "the sender was refused as unauthorised (#11) before any balance check",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-05",
+          "title": "Negative amounts rejected",
+          "result": "pass",
+          "detail": "transfer of -1 refused: HostError: Error(Contract, #8)",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-06",
+          "title": "Zero-amount operations change nothing",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-07",
+          "title": "Approve overwrites",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-08",
+          "title": "Allowance is a limit, not a reservation",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-09",
+          "title": "transfer_from consumes allowance exactly",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-10",
+          "title": "transfer_from checks allowance and balance atomically",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-11",
+          "title": "Expired allowance reads as zero",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-12",
+          "title": "Approve rejects past expiry unless amount is 0",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-13",
+          "title": "Burn is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-14",
+          "title": "burn_from consumes allowance exactly",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-15",
+          "title": "Mint is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-16",
+          "title": "Clawback is exact",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-17",
+          "title": "Authorisation requirements",
+          "result": "pass",
+          "detail": "approve needs a signature from: GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-18",
+          "title": "Unknown address has balance 0",
+          "result": "pass",
+          "detail": "balance of a random contract address succeeded, value 0",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-19",
+          "title": "Metadata is stable",
+          "result": "pass",
+          "detail": "name, symbol, decimals read twice: [\"BENJI:GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5\",\"BENJI\",7] then [\"BENJI:GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5\",\"BENJI\",7]",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-20",
+          "title": "Supply equals sum of balances",
+          "result": "not-checked",
+          "detail": "a Stellar Asset Contract has no total supply; see the record-date result",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-21",
+          "title": "Muxed destination credits the base address",
+          "result": "not-checked",
+          "detail": "needs a transaction; mainnet is read-only",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        },
+        {
+          "id": "IV-S41-22",
+          "title": "Read-only functions are pure",
+          "result": "pass",
+          "detail": "7 reads: no writes, events or signatures",
+          "basis": {
+            "kind": "token-standard",
+            "name": "SEP-41"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/probes.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "question": "Did every freeze, forced transfer and other administrative action go through approval, with an audit trail?",
+      "lines": [
+        {
+          "id": "CTL-01",
+          "title": "Administrative actions went through approval",
+          "result": "not-checked",
+          "detail": "The kit has no approval records for this asset; they are held by its issuer, if anywhere.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "record-date",
+      "question": "Who held the token at the record date, reconciled to supply?",
+      "lines": [
+        {
+          "id": "RD-01",
+          "title": "A complete holder list, reconciled to supply",
+          "result": "not-checked",
+          "detail": "The run at ledger 65795697 is unreconciled: asset existed before the index window (starts at 65795578) and no baseline was given.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": [
+            "fixtures/mainnet/benji/record-date.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dtc",
+      "question": "How does the setup stand against DTC-shaped requirements, row by row?",
+      "lines": [
+        {
+          "id": "DTC-01",
+          "title": "DTC-shaped requirement rows",
+          "result": "not-checked",
+          "detail": "Not applied: the kit does not rate third-party assets against DTC-shaped requirements.",
+          "basis": {
+            "kind": "kit-check"
+          },
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "discrepancies": [],
+  "tables": [
+    {
+      "title": "Identity of the issuer account",
+      "columns": [
+        "Home domain",
+        "Domain file lists the issuer",
+        "Note",
+        "Checked"
+      ],
+      "rows": [
+        [
+          "www.franklintempleton.com",
+          "no",
+          "The issuer account declares this home domain, but its stellar.toml could not be read (the site answered with a bot challenge), so the link is one-sided.",
+          "2026-12-03"
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 8,
+    "fail": 0,
+    "notChecked": 20
+  },
+  "evidence": [
+    {
+      "path": "fixtures/mainnet/benji/probes.json",
+      "sha256": "sha256:ceb1d64e0e7be48b3fa65d16a389446f4b24eae8aef5d36fb4d5e63772913256"
+    },
+    {
+      "path": "fixtures/mainnet/benji/receive.json",
+      "sha256": "sha256:5ca19dda767b6aeb9f14690fb247ad125948736449f7210986978a2102eb8d98"
+    },
+    {
+      "path": "fixtures/mainnet/benji/record-date.json",
+      "sha256": "sha256:89792d94ff1e5a29273074ff8d10a01cc451c44799428991976fd1f05cfce5eb"
+    }
+  ],
+  "packHash": "sha256:a7e4e23c0ccf65e65e1cefe1d5315bfbb7a4406a2176c52c50059bef3c2e8bd8"
+}

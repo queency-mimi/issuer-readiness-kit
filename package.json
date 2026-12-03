@@ -20,6 +20,7 @@
     "dtc:export-pack": "node packages/dtc-kit-conformance/scripts/export-pack.ts",
     "dtc:sandbox": "node packages/dtc-kit-sandbox/src/server.ts",
     "dtc:testnet-spike": "node packages/dtc-kit-adapter-stellar-sac/scripts/testnet-spike.ts",
+    "irk": "node packages/irk/src/cli.ts",
     "pfh": "node packages/preflight-harness/src/cli.ts",
     "pfh:export-pack": "pnpm --filter @sik/preflight-harness export-pack",
     "pfh:seed-testnet": "pnpm --filter @sik/preflight-harness seed:testnet",
