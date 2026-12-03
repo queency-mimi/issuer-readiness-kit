@@ -34,3 +34,4 @@ codegen-units = 1
 lto = true
 
 [workspace]
+members = ["registry"]

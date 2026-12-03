@@ -29,7 +29,7 @@ fi
 for ws in fork-test contracts/rwa-demo; do
   if [ -f "$ws/Cargo.toml" ]; then
     echo "== Rust ($ws, separate workspace)"
-    (cd "$ws" && cargo test)
+    (cd "$ws" && cargo test --workspace)
   fi
 done
 

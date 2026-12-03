@@ -1,0 +1,151 @@
+{
+  "schema": "sik.demo-token/1",
+  "disclaimer": "DEMO-ONLY testnet token. Not audited, not for value, not DTC-certified. Testnet resets remove it; redeploy with pnpm demo-token:deploy --force.",
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "capturedAt": "2026-12-03T00:32:02Z",
+  "script": "packages/demo-token/scripts/deploy.ts",
+  "containsSecrets": false,
+  "token": {
+    "contractId": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+    "wasm": "fixtures/maker-checker/wasm/rwa-demo.wasm",
+    "wasmSha256": "48b6e9c59a736062499712b026c6c1c75f355637f59b7d2c2220ce5201e58e1a",
+    "deployLedger": 6046841,
+    "name": "SIK Demo Security",
+    "symbol": "SIKD",
+    "decimals": 0,
+    "standard": "SEP-57 (OpenZeppelin stellar-tokens 0.7.1 RWAToken + Pausable)"
+  },
+  "registry": {
+    "contractId": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+    "wasm": "fixtures/testnet/wasm/demo-registry.wasm",
+    "wasmSha256": "d3b1c4d3600b4fc5416daf00e55d3a308498d79cd8280b346b1aa655b4be3f44",
+    "deployLedger": 6046843,
+    "role": "identity verifier and compliance contract of the token (demo stand-in)"
+  },
+  "accounts": {
+    "operator": {
+      "address": "GATDHW7NOTUTGO7TKAMA2ELTY7LIKB3RM572SAYUESHS34E3NOL3FDZC",
+      "purpose": "Token and registry operator; pays fees"
+    },
+    "alice": {
+      "address": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+      "purpose": "Verified holder"
+    },
+    "bob": {
+      "address": "GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y",
+      "purpose": "Verified holder"
+    },
+    "carol": {
+      "address": "GBYUAWFGEKO5OQXXRTHDXXVEBD7HYOBHGXITSCLSGVXDGM4E5OFRBLXS",
+      "purpose": "Verified holder whose address is frozen"
+    },
+    "mallory": {
+      "address": "GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6",
+      "purpose": "Funded account that was never verified"
+    }
+  },
+  "state": {
+    "ledger": 6046854,
+    "totalSupply": "1750",
+    "holders": [
+      {
+        "role": "alice",
+        "balance": "900",
+        "verified": true,
+        "frozen": false
+      },
+      {
+        "role": "bob",
+        "balance": "600",
+        "verified": true,
+        "frozen": false
+      },
+      {
+        "role": "carol",
+        "balance": "250",
+        "verified": true,
+        "frozen": true
+      },
+      {
+        "role": "mallory",
+        "balance": "0",
+        "verified": false,
+        "frozen": false
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "purpose": "upload token wasm",
+      "hash": "bca948688019c077333e92b8c70540558d1e3cab5ca6b78acc5fb0c9b94cff34",
+      "ledger": 6046840
+    },
+    {
+      "purpose": "deploy token",
+      "hash": "9843e51056a4cbe7097f879d6701a0813d1c935fd6e1581b0298e18f83f40b1e",
+      "ledger": 6046841
+    },
+    {
+      "purpose": "upload registry wasm",
+      "hash": "9299d160a9b6d4ab6d20d7a7fb5a527cf0480465cd5a799a239ff125afbef79f",
+      "ledger": 6046842
+    },
+    {
+      "purpose": "deploy registry",
+      "hash": "697378dcec35b932ad52a9187128fa4162e181139f677deee7b64325fe0f139d",
+      "ledger": 6046843
+    },
+    {
+      "purpose": "set identity verifier to the registry",
+      "hash": "39dacab1ca863eca584a78af6b488d442699cef914bbf1636c9c643249c3cfc3",
+      "ledger": 6046844
+    },
+    {
+      "purpose": "set compliance to the registry",
+      "hash": "4ee2ddb4f3908ccb0393c47267b98cac488ea4236faab6e6b8afa001e6ee1a4d",
+      "ledger": 6046845
+    },
+    {
+      "purpose": "verify alice",
+      "hash": "de5f623757f64bd56eda6209bf99a7ca7a8e33052d9729e0bac181a697dcaa8e",
+      "ledger": 6046846
+    },
+    {
+      "purpose": "verify bob",
+      "hash": "d0a3f0bbc2230c1dfc122a69656ab8535707b925a37765e7dfc92756fabf99c1",
+      "ledger": 6046847
+    },
+    {
+      "purpose": "verify carol",
+      "hash": "70a416b9139de444f8cae5a05815f89a0f36cd5d0560f6530ba56c5c945fab1e",
+      "ledger": 6046848
+    },
+    {
+      "purpose": "mint 1000 to alice",
+      "hash": "59ee21ccc5f4a620d6f7e8af451f63bdcc15fdd64144503fe2b4121e4b5fe94f",
+      "ledger": 6046849
+    },
+    {
+      "purpose": "mint 500 to bob",
+      "hash": "e58512a7cac0dd4a8c2aa7741063104c3f77f93ec02489ec4372eabfca05c2ee",
+      "ledger": 6046850
+    },
+    {
+      "purpose": "mint 250 to carol",
+      "hash": "30d0dff405bfbb366e8c8081bc1778db949a4dbfbb9103b505b6e05aa70ea611",
+      "ledger": 6046851
+    },
+    {
+      "purpose": "alice transfers 100 to bob",
+      "hash": "713544047f3652bbbdee4065fc452ea9060e93c7f60c14739bbd1352ddfe9005",
+      "ledger": 6046852
+    },
+    {
+      "purpose": "freeze carol",
+      "hash": "99e9f8302fe78aaec3950289f85bc53dc50d754745b5ff089badd71886e973ad",
+      "ledger": 6046853
+    }
+  ]
+}

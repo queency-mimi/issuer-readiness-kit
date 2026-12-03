@@ -1,0 +1,20 @@
+[package]
+name = "sik-demo-registry"
+description = "DEMO-ONLY identity verifier and compliance contract for the kit's testnet demo token. Operator-managed list; no claims, no cryptography. Not audited, not for value."
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.91"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "25"
+stellar-tokens = "=0.7.1"
+
+[dev-dependencies]
+soroban-sdk = { version = "25", features = ["testutils"] }
+sik-maker-checker-rwa-demo = { path = ".." }

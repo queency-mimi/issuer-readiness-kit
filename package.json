@@ -26,7 +26,8 @@
     "mkr": "node packages/maker-checker/src/cli.ts",
     "mkr:e2e-testnet": "pnpm --filter @sik/maker-checker e2e:testnet",
     "mkr:contract:test": "pnpm --filter @sik/maker-checker contract:test",
-    "mkr:contract:build": "pnpm --filter @sik/maker-checker contract:build"
+    "mkr:contract:build": "pnpm --filter @sik/maker-checker contract:build",
+    "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

@@ -50,7 +50,7 @@ The tools stop running on separate demo setups and share one token. The two rema
 
 | # | Milestone | Size | Done when | Status |
 |---|---|---|---|---|
-| M11 | Shared demo token on testnet | S | **OZ version decided first** (0.7.1 as tested today, 0.8.x released 2026-10-20, or both side by side); `contracts/rwa-demo` (SEP-57) deployed by script; contract id, ledger and provenance in `fixtures/testnet/demo-token.json` | planned |
+| M11 | Shared demo token on testnet | S | **OZ version decided first** (0.7.1 as tested today, 0.8.x released 2026-10-20, or both side by side); `contracts/rwa-demo` (SEP-57) deployed by script; contract id, ledger and provenance in `fixtures/testnet/demo-token.json` | done: `contracts/rwa-demo` (OZ 0.7.1, token wasm byte-identical to a fresh build) deployed by `pnpm demo-token:deploy`, with a small demo identity/compliance registry (`contracts/rwa-demo/registry`) so it can mint, transfer and force a transfer; record in `fixtures/testnet/demo-token.json` |
 | M12 | Invariant packs become scenario packs | M | token-invariants exports its 61 invariants as a ScenarioPack (unblocks INV-015); the dtc-kit runner loads it | planned |
 | M13 | Receive and behave on the demo token | M | preflight captures the regulated-token cases (SEP-57 / OZ permission reads, SEP-8 discovery, DTC registered-wallet reasons, incl. WR-011, formerly SC-011), with existing receive-check libraries run side by side rather than re-implemented; token-invariants runs its packs against the deployed token (INV-022) | planned |
 | M14 | One control-action path | M | maker-checker's SEP-57 builders used by the dtc-kit SEP-57 adapter; dtc-kit sandbox conversion approvals go through maker-checker's policy engine | planned |

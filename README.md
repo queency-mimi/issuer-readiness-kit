@@ -110,6 +110,16 @@ bash scripts/holders-at-ledger/check.sh   # this tool's crates and the Python ve
 
 The CLI and the Python script share no code, so the snapshot hash is checked by two implementations. Read-only mainnet: the lake and state index it builds live in `.cache/`, which is never committed.
 
+## Shared demo token (testnet)
+
+All five checks are meant to run against one token. It is a SEP-57 token (OpenZeppelin `stellar-tokens` 0.7.1) with 0 decimals and a deliberately minimal identity and compliance registry, recorded in [`fixtures/testnet/demo-token.json`](fixtures/testnet/demo-token.json): holders, one frozen address, one never-verified account.
+
+```sh
+pnpm demo-token:deploy --force   # new keys and contracts, e.g. after a testnet reset
+```
+
+Keys are generated at run time and kept only in the git-ignored `.cache/`. Demo only: not audited, not for value.
+
 ## Repository layout
 
 ```

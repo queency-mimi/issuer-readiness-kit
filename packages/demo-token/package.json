@@ -1,0 +1,19 @@
+{
+  "name": "@sik/demo-token",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "The kit's one shared testnet token: deploy script, public record and testnet-only helpers.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./chain": "./src/chain.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "deploy": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/deploy.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}
