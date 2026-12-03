@@ -2,6 +2,7 @@
 
 ## Kit-wide
 
+- [Product](PRODUCT.md): who it is for and what gets built next
 - [Gates](GATES.md): what the kit must never claim or do
 - [Milestones](../MILESTONES.md): roadmap and current status
 - [Migration map](MIGRATION.md): where each source file landed
