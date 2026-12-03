@@ -27,7 +27,7 @@ export const SAC_MATRIX: CapabilityMatrix = {
     support: "native",
     mechanism: "A payment or SAC transfer to an unauthorised trustline fails; simulation shows the SAC error 'balance is deauthorized' (Error(Contract, #11)).",
     caveats: [
-      "Testnet fixtures/sac-force-transfer/testnet-run.json: a classic holder payment to a deauthorised trustline failed op_not_authorized (ledger 5621484) and to an address without a trustline op_no_trust (ledger 5621487). SAC contract-call error codes were not exercised.","An address with no trustline fails with a different error (TrustlineMissing, #13); both must map to DEST_NOT_REGISTERED in the precheck."],
+      "Testnet fixtures/sac-force-transfer/testnet-run.json: a classic holder payment to a deauthorised trustline failed op_not_authorized (ledger 5621484) and to an address without a trustline op_no_trust (ledger 5621487). SAC contract-call error codes were not exercised.","An address with no trustline fails with a different error (TrustlineMissing, #13); both must map to DTC_DEST_NOT_REGISTERED in the precheck."],
     evidence: "P",
     profileRows: ["token.transfer-only-to-registered-wallets"],
     verifyTicket: "DTC-023",

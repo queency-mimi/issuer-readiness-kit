@@ -102,6 +102,7 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 |---|---|---|
 | `packages/canonical`, `crates/canonical` (canonical JSON + SHA-256, vectors in `fixtures/canonical/`) | the writers in `maker-checker/src/canonical.ts`, `holders-at-ledger-core/src/canonical.rs` and `token-invariants-spec/src/pack.rs` | done (M8) |
 | `packages/scenario-pack` (schema, types, id namespaces) | dtc-kit's schema and types, and preflight-harness's mirrored copies. Pack format `2`: each pack declares `idPrefix`; preflight-harness ids move from `SC-NNN` to `WR-NNN` (dtc-kit keeps `SC`, which its recorded testnet run names) | done (M9) |
+| `dtc-kit-profile-spec/src/reasons.ts` (one `DTC_*` reason list) | `PRECHECK_REASONS` rows in `dtc-kit-core` and `DTC_REASON_ROWS` in preflight-harness. All codes take the `DTC_` prefix; `FRACTIONAL_QUANTITY` became `DTC_AMOUNT_NOT_WHOLE_TOKENS` and `DTC_WALLET_CONTROL_STATE_ACTIVE` became `DTC_DEST_RESTRICTED` | done (M10) |
 
 dtc-kit keeps its own `canonicalJson` for reconciliation checksums: it writes bigints as strings and drops `undefined`, which the shared subset refuses. The Python verifier stays independent on purpose.
 

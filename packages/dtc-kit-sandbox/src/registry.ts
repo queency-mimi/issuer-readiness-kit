@@ -507,7 +507,7 @@ export class MockDtcRegistry {
     const check = this.precheck(participant, req);
     if (!check.allowed) throw new ApiFailure(409, check.reasons[0] ?? "REFUSED", `transfer refused: ${check.reasons.join(", ")}`, { reasons: check.reasons, trust: check.trust });
     const { from, to, toLedger, q } = this.intentFor(participant, req);
-    if (!to) throw new ApiFailure(409, "DEST_NOT_REGISTERED", "destination not registered");
+    if (!to) throw new ApiFailure(409, "DTC_DEST_NOT_REGISTERED", "destination not registered");
     if (isFractional(q.raw) || q.tokens <= 0n) throw new ApiFailure(422, "VALIDATION", "tokens must be a positive whole number");
     if (this.balance(from.ledger, from.address) < q.tokens) throw new ApiFailure(409, "INSUFFICIENT_TOKENS", `wallet ${from.id} holds fewer than ${q.tokens} tokens`);
     const ref = this.nextId("TX");
@@ -526,12 +526,12 @@ export class MockDtcRegistry {
     if (!from) throw new ApiFailure(404, "NOT_FOUND", `wallet ${String(req?.fromWallet)}`);
     if (typeof req.toAddress !== "string") throw new ApiFailure(422, "VALIDATION", "toAddress is required");
     const q = parseQuantity(req.tokens);
-    if (isFractional(q.raw)) throw new ApiFailure(422, "FRACTIONAL_QUANTITY", "tokens must be whole");
+    if (isFractional(q.raw)) throw new ApiFailure(422, "DTC_AMOUNT_NOT_WHOLE_TOKENS", "tokens must be whole");
     const asked = requestForceTransfer(
       { id: this.nextId("FT"), from, to: this.walletAt(from.ledger, req.toAddress), toAddress: req.toAddress, cusip: FAKE_CUSIP, tokens: q.tokens, reason: req.reason, requestedAt: this.nowIso() },
       this.profile,
     );
-    if (!asked.ok) throw new ApiFailure(asked.code.startsWith("DEST_") ? 409 : 422, asked.code, `force transfer refused: ${asked.code}`, { trust: asked.trust });
+    if (!asked.ok) throw new ApiFailure(asked.code.startsWith("DTC_DEST_") ? 409 : 422, asked.code, `force transfer refused: ${asked.code}`, { trust: asked.trust });
     if (this.balance(from.ledger, from.address) < q.tokens) throw new ApiFailure(409, "INSUFFICIENT_TOKENS", `wallet ${from.id} holds fewer than ${q.tokens} tokens`);
     let t = reduceForceTransfer(asked.transfer, { type: "plan", adapter: this.adapter }, this.profile).next;
     if (t.plan) this.record(t.plan, t.id);

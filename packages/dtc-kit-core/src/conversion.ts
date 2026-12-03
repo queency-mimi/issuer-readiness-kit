@@ -72,7 +72,7 @@ function enterProcessingEffects(o: ConversionOrder): CoreEffect[] {
 
 /**
  * Submit-time checks and the first state (SPEC 2.3): Declined with WALLET_FAILED_COMPLIANCE,
- * WALLET_NOT_COMPLETED, INVALID_QUANTITY, FRACTIONAL_QUANTITY or INSUFFICIENT_TOKENS; otherwise Pending
+ * WALLET_NOT_COMPLETED, INVALID_QUANTITY, DTC_AMOUNT_NOT_WHOLE_TOKENS or INSUFFICIENT_TOKENS; otherwise Pending
  * Approval (maker/checker) or Processing. DTC initiates the mint/burn; a participant has no issue operation.
  */
 export function submitConversionOrder(input: SubmitConversionInput, profile: ResolvedProfile): Reduction<ConversionOrder> {
@@ -98,7 +98,7 @@ export function submitConversionOrder(input: SubmitConversionInput, profile: Res
   });
   if (input.wallet.status === "Failed Compliance") return decline("WALLET_FAILED_COMPLIANCE", [ROWS.walletTaxonomy]);
   if (input.wallet.status !== "Completed") return decline("WALLET_NOT_COMPLETED", [ROWS.walletTaxonomy]);
-  if (isFractional(raw)) return decline("FRACTIONAL_QUANTITY", [ROWS.whole]);
+  if (isFractional(raw)) return decline("DTC_AMOUNT_NOT_WHOLE_TOKENS", [ROWS.whole]);
   if (whole === undefined || whole <= 0n) return decline("INVALID_QUANTITY", [ROWS.whole]);
   if (input.direction === "to-book-entry" && (input.availableTokens ?? 0n) < whole) return decline("INSUFFICIENT_TOKENS", [ROWS.mintBurn]);
   if (input.makerChecker) {

@@ -32,7 +32,7 @@ describe("submitConversionOrder (DTC-007)", () => {
   for (const [label, over, code] of [
     ["Failed Compliance wallet", { wallet: wallet("Failed Compliance") }, "WALLET_FAILED_COMPLIANCE"],
     ["Processing wallet", { wallet: wallet("Processing") }, "WALLET_NOT_COMPLETED"],
-    ["fractional quantity", { rawQuantity: "1.5" }, "FRACTIONAL_QUANTITY"],
+    ["fractional quantity", { rawQuantity: "1.5" }, "DTC_AMOUNT_NOT_WHOLE_TOKENS"],
     ["zero quantity", { rawQuantity: "0" }, "INVALID_QUANTITY"],
     ["non-numeric quantity", { rawQuantity: "ten" }, "INVALID_QUANTITY"],
     ["to-book-entry above the token balance", { direction: "to-book-entry", rawQuantity: "50", availableTokens: 40n }, "INSUFFICIENT_TOKENS"],

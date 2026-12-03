@@ -70,7 +70,7 @@ export function requestForceTransfer(req: ForceTransferRequest, profile: Resolve
   if (!reasons?.reasons?.includes(req.reason)) return { ok: false, code: "INVALID_REASON", trust: trustLabel(profile, [ROWS.reasons]) };
   if (req.tokens <= 0n) return { ok: false, code: "INVALID_QUANTITY", trust: trustLabel(profile, [ROWS.override]) };
   const check = precheckTransfer({ from: { ...req.from, status: "Completed" }, to: req.to, tokens: req.tokens, at: req.requestedAt }, profile);
-  const destReason = check.reasons.find((r) => r.startsWith("DEST_"));
+  const destReason = check.reasons.find((r) => r.startsWith("DTC_DEST_"));
   if (destReason) return { ok: false, code: destReason, trust: check.trust };
   const transfer: ForceTransfer = {
     id: req.id,

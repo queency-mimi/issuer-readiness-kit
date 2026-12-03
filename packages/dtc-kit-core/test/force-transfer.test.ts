@@ -23,11 +23,11 @@ describe("force transfer (DTC-008)", () => {
   it("is refused to an unregistered destination", () => {
     const r = requestForceTransfer(req({ to: undefined }), profile);
     assert.equal(r.ok, false);
-    assert.equal(!r.ok && r.code, "DEST_NOT_REGISTERED");
+    assert.equal(!r.ok && r.code, "DTC_DEST_NOT_REGISTERED");
   });
   it("is refused to a destination in Failed Compliance", () => {
     const r = requestForceTransfer(req({ to: wallet("Failed Compliance") }), profile);
-    assert.equal(!r.ok && r.code, "DEST_FAILED_COMPLIANCE");
+    assert.equal(!r.ok && r.code, "DTC_DEST_FAILED_COMPLIANCE");
   });
   it("ignores a chill on the source (DTC override) and needs no holder signature", () => {
     const r = requestForceTransfer(req({ from: wallet("Delivery Order Chill") }), profile);

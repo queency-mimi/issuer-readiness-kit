@@ -35,7 +35,7 @@ export const forceTransfer: ScriptedScenario = {
       name: "DTC cannot force-transfer to an unregistered address",
       actor: { as: "dtc-ops" },
       request: { method: "POST", path: "/v1/admin/force-transfers", body: { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.unregistered, tokens: "10", reason: "erroneous" } },
-      expect: { status: 409, body: { code: "DEST_NOT_REGISTERED" } },
+      expect: { status: 409, body: { code: "DTC_DEST_NOT_REGISTERED" } },
     },
     {
       name: "the use is counted for the quarterly report",

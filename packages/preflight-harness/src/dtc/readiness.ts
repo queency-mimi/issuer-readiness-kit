@@ -3,6 +3,8 @@
 // the libraries' receive verdicts. Every DTC reason names the dtc-kit profile rows it rests on (DTC_REASON_ROWS);
 // a scenario passes its rows and only reasons resting on those rows count (G-DTCC: nothing here asserts a DTCC
 // requirement; rows keep their published/inferred/unknown status in every output).
+import { DTC_REASONS } from "@sik/dtc-kit-profile-spec/reasons";
+import type { DtcReason } from "@sik/dtc-kit-profile-spec/reasons";
 import { MuxedAccount } from "@stellar/stellar-sdk";
 import type { CaseInput, ReceiveVerdict, StateSnapshot } from "../types.ts";
 import { DTC_STELLAR_DISCLAIMER } from "./scenarios.ts";
@@ -19,19 +21,12 @@ export interface ReadinessResult {
   disclaimer: string;
 }
 
-/** dtc-kit profile rows (dtc-generic / dtc-stellar, version 2026-10-31) each reason rests on. */
-export const DTC_REASON_ROWS: Record<DtcReasonCode, string[]> = {
-  DTC_WALLET_UNFUNDED: ["wallet.address-not-validated-by-dtc"],
-  DTC_TRUSTLINE_NOT_CREATED: ["distribution_control.registration-two-step"],
-  DTC_TRUSTLINE_NOT_AUTHORIZED: ["distribution_control.registration-two-step"],
-  DTC_WALLET_CONTROL_STATE_ACTIVE: ["wallet.control-state-semantics", "authorities.chill-freeze-mechanism"],
-  DTC_ASSET_NOT_DISTRIBUTION_CONTROLLED: ["token.transfer-only-to-registered-wallets", "distribution_control.mechanism"],
-  DTC_ASSET_NO_CLAWBACK: ["authorities.dtc-override-root-wallet", "authorities.force-transfer-mechanism"],
-  DTC_AMOUNT_NOT_WHOLE_TOKENS: ["token.whole-tokens-only", "token.whole-token-enforcement-stellar"],
-  DTC_WALLET_KIND_NOT_ESTABLISHED: ["wallet.contract-address-registrable", "wallet.stellar-address-binding"],
-  DTC_RESERVE_SHORT: ["network.fee-payer"],
-  DTC_IDENTITY_NOT_VERIFIED: ["token.form"],
-};
+/** The profile rows each reason rests on, from the kit's shared list. */
+export const DTC_REASON_ROWS = Object.fromEntries(
+  (Object.entries(DTC_REASONS) as [string, DtcReason][])
+    .filter(([, r]) => r.checkedBy.includes("wallet-readiness"))
+    .map(([code, r]) => [code, [...r.rows, ...r.stellarRows]]),
+) as Record<DtcReasonCode, string[]>;
 
 /** All reasons a snapshot supports for an input, before any row filter. */
 export function dtcReasonsFor(input: CaseInput, state: StateSnapshot): DtcReasonCode[] {
@@ -70,7 +65,7 @@ export function dtcReasonsFor(input: CaseInput, state: StateSnapshot): DtcReason
         // A new trustline adds one subentry: minimum balance = (2 + subentries + 1 + sponsoring - sponsored) * base reserve.
         const needed = BigInt(2 + acct.subentryCount + 1 + acct.numSponsoring - acct.numSponsored) * reserve;
         if (BigInt(acct.balance) < needed) reasons.push("DTC_RESERVE_SHORT");
-      } else if (!line.authorized) reasons.push(line.authorizedToMaintainLiabilities ? "DTC_WALLET_CONTROL_STATE_ACTIVE" : "DTC_TRUSTLINE_NOT_AUTHORIZED");
+      } else if (!line.authorized) reasons.push(line.authorizedToMaintainLiabilities ? "DTC_DEST_RESTRICTED" : "DTC_TRUSTLINE_NOT_AUTHORIZED");
     }
   }
   return reasons;

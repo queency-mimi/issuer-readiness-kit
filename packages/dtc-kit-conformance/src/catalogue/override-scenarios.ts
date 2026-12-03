@@ -13,7 +13,7 @@ export const OVERRIDE_AND_CA_SCENARIOS: Scenario[] = [
     onUnknown: "skip",
     given: ["two Completed wallets, the first holding 10 tokens, whose holder key is unavailable to the test"],
     when: "DTC ops force-transfer 10 tokens from the first to the second, reason erroneous",
-    then: ["balances are 0 and 10", "no signature of the first wallet's holder was used", "the second wallet must be a Registered Wallet or the force transfer is refused DEST_NOT_REGISTERED"],
+    then: ["balances are 0 and 10", "no signature of the first wallet's holder was used", "the second wallet must be a Registered Wallet or the force transfer is refused DTC_DEST_NOT_REGISTERED"],
     status: "implemented",
     ticket: "DTC-030",
     testFile: "packages/dtc-kit-conformance/test/scenarios.test.ts",

@@ -41,7 +41,7 @@ test("readiness: each not-ready scenario produces its reason", () => {
     ["dtc.trustline-pending-authorisation", input(), world({ wallet: acct({ subentryCount: 1, trustlines: [line({ authorized: false })] }) }), "DTC_TRUSTLINE_NOT_AUTHORIZED"],
     ["dtc.no-trustline", input(), world({ wallet: acct() }), "DTC_TRUSTLINE_NOT_CREATED"],
     ["dtc.typed-address-does-not-exist", input(), world({ wallet: null }), "DTC_WALLET_UNFUNDED"],
-    ["dtc.wallet-control-state-active", input(), world({ wallet: acct({ subentryCount: 1, trustlines: [line({ authorized: false, authorizedToMaintainLiabilities: true })] }) }), "DTC_WALLET_CONTROL_STATE_ACTIVE"],
+    ["dtc.wallet-control-state-active", input(), world({ wallet: acct({ subentryCount: 1, trustlines: [line({ authorized: false, authorizedToMaintainLiabilities: true })] }) }), "DTC_DEST_RESTRICTED"],
     ["dtc.asset-without-auth-required", input(), world({ issuer: { clawbackEnabled: true, authRevocable: true } }), "DTC_ASSET_NOT_DISTRIBUTION_CONTROLLED"],
     ["dtc.asset-without-clawback", input(), world({ issuer: { authRequired: true, authRevocable: true } }), "DTC_ASSET_NO_CLAWBACK"],
     ["dtc.fractional-amount", input({ amount: "10.5" }), world(), "DTC_AMOUNT_NOT_WHOLE_TOKENS"],

@@ -42,7 +42,7 @@ The three things the evidence pack is made of: hashes, scenario ids, reason code
 |---|---|---|---|---|
 | M8 | One canonical JSON + hash | M | `packages/canonical` (TS) and `crates/canonical` (Rust) produce byte-equal output on one shared vector file; holders-at-ledger, token-invariants and maker-checker use them | done: `packages/canonical` and `crates/canonical` match on the 32 vectors in `fixtures/canonical/vectors.json` (expected bytes from a third, independent generator); holders-at-ledger, token-invariants and maker-checker use them; invariant-pack and snapshot hashes unchanged. Integers beyond 2^53-1 are now refused in Rust too |
 | M9 | One scenario-pack format | M | `packages/scenario-pack` owns the schema and types; dtc-kit and preflight import it; scenario ids namespaced per pack (no `SC-001` clash) | done: `packages/scenario-pack` owns the schema, types and id registry; dtc-kit and preflight-harness import it; pack format 2 gives each pack an `idPrefix` (`SC` dtc-kit, `WR` preflight); both packs validate with no exceptions and a test fails on any clash |
-| M10 | One DTC reason-code list | S | dtc-kit `transfer-precheck` and preflight `DTC_*` codes merged into one taxonomy, each mapped to a requirements-profile row | planned |
+| M10 | One DTC reason-code list | S | dtc-kit `transfer-precheck` and preflight `DTC_*` codes merged into one taxonomy, each mapped to a requirements-profile row | done: one list of 16 `DTC_*` codes in `packages/dtc-kit-profile-spec/src/reasons.ts`, each mapped to requirement rows (a test checks they exist); two duplicate pairs merged (fractional amount, restricted destination); conformance results unchanged |
 
 ### Phase C: One token, five answers, on testnet (M11-M16)
 

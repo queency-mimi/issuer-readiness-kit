@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ResolvedProfile } from "@sik/dtc-kit-profile-spec/pure";
+import { DTC_REASONS } from "@sik/dtc-kit-profile-spec/reasons";
+import type { DtcReason } from "@sik/dtc-kit-profile-spec/reasons";
+import type { DtcReasonCodeFor } from "@sik/dtc-kit-profile-spec/reasons";
 import { CONTROL_ROW, REGISTERED_ONLY_ROW, TAXONOMY_ROW, isControlState, restrictionFor } from "./control-state.ts";
 import { parseHhMm, zonedParts } from "./time.ts";
 import { rowValue, trustLabel } from "./trust.ts";
@@ -9,21 +12,18 @@ import type { WalletRecord } from "./wallet-registration.ts";
 const HOURS_ROW = "operations.transfer-and-processing-hours";
 const WHOLE_ROW = "token.whole-tokens-only";
 
+export type PrecheckReason = DtcReasonCodeFor<"transfer-precheck">;
+
 /**
- * Reason codes with the profile rows they depend on, in SPEC 2.2 order. Rows are data: if DTCC publishes a
- * different rule the row changes, the code does not. `rows` decides the trust label of any result using the code.
+ * The pre-check's codes from the kit's shared list, with their chain-neutral rows. Rows are data: if DTCC
+ * publishes a different rule the row changes, the code does not. `rows` decides the trust label of any
+ * result using the code.
  */
-export const PRECHECK_REASONS = {
-  DEST_NOT_REGISTERED: { rows: [REGISTERED_ONLY_ROW] },
-  DEST_FAILED_COMPLIANCE: { rows: [TAXONOMY_ROW] },
-  DEST_STATUS_NOT_COMPLETED: { rows: [TAXONOMY_ROW] },
-  SOURCE_RESTRICTED: { rows: [CONTROL_ROW] },
-  DEST_RESTRICTED: { rows: [CONTROL_ROW] },
-  FRACTIONAL_QUANTITY: { rows: [WHOLE_ROW] },
-  CROSS_NETWORK_OUTSIDE_HOURS: { rows: [HOURS_ROW] },
-  CROSS_NETWORK_NO_BRIDGE: { rows: [HOURS_ROW] },
-} as const satisfies Record<string, { rows: readonly string[] }>;
-export type PrecheckReason = keyof typeof PRECHECK_REASONS;
+export const PRECHECK_REASONS = Object.fromEntries(
+  (Object.entries(DTC_REASONS) as [string, DtcReason][])
+    .filter(([, r]) => r.checkedBy.includes("transfer-precheck"))
+    .map(([code, r]) => [code, { rows: r.rows }]),
+) as Record<PrecheckReason, { rows: readonly string[] }>;
 
 export interface TransferIntent {
   from: WalletRecord;
@@ -39,7 +39,7 @@ export interface TransferIntent {
 }
 
 export interface PrecheckOptions {
-  /** Ledgers DTC operates a burn/mint pair between. Without it CROSS_NETWORK_NO_BRIDGE is not evaluated. */
+  /** Ledgers DTC operates a burn/mint pair between. Without it DTC_CROSS_NETWORK_NO_BRIDGE is not evaluated. */
   dtcLedgers?: readonly LedgerId[];
 }
 
@@ -84,22 +84,22 @@ export function precheckTransfer(intent: TransferIntent, profile: ResolvedProfil
   const consulted = new Set<string>([REGISTERED_ONLY_ROW, TAXONOMY_ROW, CONTROL_ROW]);
   const { from, to } = intent;
   if (!to) {
-    reasons.push("DEST_NOT_REGISTERED");
+    reasons.push("DTC_DEST_NOT_REGISTERED");
   } else if (to.status === "Failed Compliance") {
-    reasons.push("DEST_FAILED_COMPLIANCE");
+    reasons.push("DTC_DEST_FAILED_COMPLIANCE");
   } else if (to.status === "Processing" || to.status === "Failed") {
-    reasons.push("DEST_STATUS_NOT_COMPLETED");
+    reasons.push("DTC_DEST_STATUS_NOT_COMPLETED");
   }
-  if (restrictionFor(from.status, profile).blocksOutbound) reasons.push("SOURCE_RESTRICTED");
-  if (to && isControlState(to.status) && restrictionFor(to.status, profile).blocksInbound) reasons.push("DEST_RESTRICTED");
+  if (restrictionFor(from.status, profile).blocksOutbound) reasons.push("DTC_SOURCE_RESTRICTED");
+  if (to && isControlState(to.status) && restrictionFor(to.status, profile).blocksInbound) reasons.push("DTC_DEST_RESTRICTED");
   if (intent.rawQuantity !== undefined) {
     consulted.add(WHOLE_ROW);
-    if (isFractional(intent.rawQuantity)) reasons.push("FRACTIONAL_QUANTITY");
+    if (isFractional(intent.rawQuantity)) reasons.push("DTC_AMOUNT_NOT_WHOLE_TOKENS");
   }
   if (intent.toLedger !== undefined && intent.toLedger !== from.ledger) {
     consulted.add(HOURS_ROW);
-    if (!insideProcessingWindow(intent.at, profile)) reasons.push("CROSS_NETWORK_OUTSIDE_HOURS");
-    if (opts.dtcLedgers && !opts.dtcLedgers.includes(intent.toLedger)) reasons.push("CROSS_NETWORK_NO_BRIDGE");
+    if (!insideProcessingWindow(intent.at, profile)) reasons.push("DTC_CROSS_NETWORK_OUTSIDE_HOURS");
+    if (opts.dtcLedgers && !opts.dtcLedgers.includes(intent.toLedger)) reasons.push("DTC_CROSS_NETWORK_NO_BRIDGE");
   }
   const rows = reasons.length > 0 ? reasons.flatMap((r) => [...PRECHECK_REASONS[r].rows]) : [...consulted];
   return { allowed: reasons.length === 0, reasons, trust: trustLabel(profile, rows) };

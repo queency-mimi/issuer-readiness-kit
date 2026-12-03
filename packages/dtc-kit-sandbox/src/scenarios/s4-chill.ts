@@ -33,7 +33,7 @@ export const chill: ScriptedScenario = {
       name: "outbound transfer is refused with a labelled reason",
       actor: { as: "participant", participant: "SBX-9002" },
       request: { method: "POST", path: "/v1/transfers", body: { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.birchClient2, tokens: "5" } },
-      expect: { status: 409, body: { code: "SOURCE_RESTRICTED" } },
+      expect: { status: 409, body: { code: "DTC_SOURCE_RESTRICTED" } },
     },
     {
       name: "DTC releases the chill",

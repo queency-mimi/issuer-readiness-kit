@@ -132,6 +132,9 @@ importers:
 
   packages/preflight-harness:
     dependencies:
+      '@sik/dtc-kit-profile-spec':
+        specifier: workspace:*
+        version: link:../dtc-kit-profile-spec
       '@sik/scenario-pack':
         specifier: workspace:*
         version: link:../scenario-pack

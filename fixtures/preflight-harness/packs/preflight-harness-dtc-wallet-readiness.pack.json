@@ -2,7 +2,7 @@
   "packFormat": "2",
   "packId": "preflight-harness-dtc-wallet-readiness",
   "idPrefix": "WR",
-  "version": "2026-11-08.2",
+  "version": "2026-11-08.3",
   "title": "DTC registered-wallet readiness scenarios (preflight-harness)",
   "profile": "dtc-stellar",
   "disclaimer": "DTC-shaped, not DTC-certified. Every Stellar row in this profile is inferred or unknown: DTCC has published no Stellar wallet, token or API requirements. Do not describe any output built on these rows as DTC-compatible.",
@@ -128,7 +128,7 @@
       "then": [
         "readiness is not-ready",
         "receive reasons include TRUSTLINE_MAINTAIN_LIABILITIES_ONLY",
-        "DTC readiness reasons include DTC_WALLET_CONTROL_STATE_ACTIVE"
+        "DTC readiness reasons include DTC_DEST_RESTRICTED"
       ],
       "status": "catalogue",
       "ticket": "PFH-026"

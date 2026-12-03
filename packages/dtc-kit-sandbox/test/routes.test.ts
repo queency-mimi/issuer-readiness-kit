@@ -52,12 +52,12 @@ describe("sandbox routes (DTC-011..013)", () => {
     await call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
     const p = await call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.unregistered, tokens: "1.5" });
     const body = p.body as { allowed: boolean; reasons: string[]; trust: { status: string; disclaimer: string } };
-    assert.deepEqual(body.reasons, ["DEST_NOT_REGISTERED", "FRACTIONAL_QUANTITY"]);
+    assert.deepEqual(body.reasons, ["DTC_DEST_NOT_REGISTERED", "DTC_AMOUNT_NOT_WHOLE_TOKENS"]);
     assert.equal(body.trust.status, "inferred");
     assert.match(body.trust.disclaimer, /not DTC-certified/);
     const t = await call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.unregistered, tokens: "1" });
     assert.equal(t.status, 409);
-    assert.equal((t.body as J)["code"], "DEST_NOT_REGISTERED");
+    assert.equal((t.body as J)["code"], "DTC_DEST_NOT_REGISTERED");
   });
 
   it("SC-007: a transfer moves balances and writes Payment / Payment Received activity", async () => {
@@ -76,7 +76,7 @@ describe("sandbox routes (DTC-011..013)", () => {
     await call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
     await call("sim-1", "POST", "/v1/sim/wallets/W-2/control", { control: "global-lock" });
     const inbound = await call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.birchClient2, tokens: "1" });
-    assert.equal((inbound.body as J)["code"], "DEST_RESTRICTED");
+    assert.equal((inbound.body as J)["code"], "DTC_DEST_RESTRICTED");
   });
 
   it("maker/checker: Pending Approval until a different checker approves; the same person is refused", async () => {

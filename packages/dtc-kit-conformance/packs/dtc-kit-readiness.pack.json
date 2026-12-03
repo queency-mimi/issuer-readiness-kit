@@ -3,7 +3,7 @@
   "packFormat": "2",
   "packId": "dtc-kit-readiness",
   "idPrefix": "SC",
-  "version": "2026-11-08",
+  "version": "2026-11-08.1",
   "title": "DTC participant readiness scenarios",
   "profile": "dtc-stellar",
   "disclaimer": "DTC-shaped, not DTC-certified. Scenarios tagged @inferred or @unknown rest on profile rows that DTCC has not published; results must be labelled accordingly.",
@@ -169,7 +169,7 @@
       ],
       "when": "the holder transfers 1 token to the unregistered address",
       "then": [
-        "precheck returns DEST_NOT_REGISTERED",
+        "precheck returns DTC_DEST_NOT_REGISTERED",
         "the transfer fails and the balance is unchanged",
         "on a chain adapter the failure is a ledger-level rejection, not only a registry check"
       ],
@@ -223,7 +223,7 @@
       ],
       "when": "a transfer to the Failed Compliance wallet is attempted",
       "then": [
-        "precheck returns DEST_FAILED_COMPLIANCE",
+        "precheck returns DTC_DEST_FAILED_COMPLIANCE",
         "no tokens move"
       ],
       "status": "implemented",
@@ -247,7 +247,7 @@
       ],
       "when": "a funded wallet transfers to that address",
       "then": [
-        "precheck returns DEST_STATUS_NOT_COMPLETED",
+        "precheck returns DTC_DEST_STATUS_NOT_COMPLETED",
         "ledger-level failure is 'balance is deauthorized'"
       ],
       "status": "implemented",
@@ -296,7 +296,7 @@
       ],
       "when": "the participant creates a to-token order with quantity \"1.5\"",
       "then": [
-        "status 422 with reasonCode FRACTIONAL_QUANTITY",
+        "status 422 with reasonCode DTC_AMOUNT_NOT_WHOLE_TOKENS",
         "no order is created in Processing"
       ],
       "status": "implemented",
@@ -371,7 +371,7 @@
       ],
       "when": "a cross-network move is requested at each time",
       "then": [
-        "Saturday: refused CROSS_NETWORK_OUTSIDE_HOURS",
+        "Saturday: refused DTC_CROSS_NETWORK_OUTSIDE_HOURS",
         "Monday: burn on source, mint on destination, supply conserved across both",
         "a same-network transfer works on Saturday"
       ],
@@ -398,7 +398,7 @@
       ],
       "when": "DTC applies delivery-order-chill, a transfer is attempted, DTC releases, the transfer is retried",
       "then": [
-        "during the chill the transfer is refused SOURCE_RESTRICTED",
+        "during the chill the transfer is refused DTC_SOURCE_RESTRICTED",
         "after release it succeeds",
         "the label on the refusal is @inferred (control effects are our reading)"
       ],
@@ -422,8 +422,8 @@
       ],
       "when": "DTC applies global-lock and both an inbound and an outbound transfer are attempted",
       "then": [
-        "outbound refused SOURCE_RESTRICTED",
-        "inbound refused DEST_RESTRICTED"
+        "outbound refused DTC_SOURCE_RESTRICTED",
+        "inbound refused DTC_DEST_RESTRICTED"
       ],
       "status": "implemented",
       "ticket": "DTC-030",
@@ -473,7 +473,7 @@
       "then": [
         "balances are 0 and 10",
         "no signature of the first wallet's holder was used",
-        "the second wallet must be a Registered Wallet or the force transfer is refused DEST_NOT_REGISTERED"
+        "the second wallet must be a Registered Wallet or the force transfer is refused DTC_DEST_NOT_REGISTERED"
       ],
       "status": "implemented",
       "ticket": "DTC-030",
@@ -752,7 +752,7 @@
       "when": "the adapter's allowlist-add plan is submitted",
       "then": [
         "the transaction fails (no trustline)",
-        "precheck reports DEST_NOT_REGISTERED until the participant creates the trustline and DTC authorises it"
+        "precheck reports DTC_DEST_NOT_REGISTERED until the participant creates the trustline and DTC authorises it"
       ],
       "status": "implemented",
       "ticket": "DTC-023",
@@ -802,7 +802,7 @@
       "when": "the holder pays 0.5 tokens to another authorised holder",
       "then": [
         "the payment succeeds on-chain (documenting the limitation)",
-        "the sandbox precheck still reports FRACTIONAL_QUANTITY, so enforcement is registry-side only"
+        "the sandbox precheck still reports DTC_AMOUNT_NOT_WHOLE_TOKENS, so enforcement is registry-side only"
       ],
       "status": "implemented",
       "ticket": "DTC-022",

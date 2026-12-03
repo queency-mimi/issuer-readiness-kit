@@ -11,7 +11,7 @@ export const DTC_KIT_PACK: ScenarioPack = {
   packFormat: "2",
   packId: "dtc-kit-readiness",
   idPrefix: "SC",
-  version: "2026-11-08",
+  version: "2026-11-08.1",
   title: "DTC participant readiness scenarios",
   profile: "dtc-stellar",
   disclaimer:

@@ -92,22 +92,22 @@ States are the DTCC status list (row `wallet.registration-status-taxonomy`): `Pr
 
 `validateRegistration(request, profile, directory)`: the host passes a `RegistrationDirectory {isParticipant, clientExists, isRegistered}`. Only a participant may register (error `NOT_A_PARTICIPANT`); `kind: "client"` requires a `clientId` (`VALIDATION` when missing) that exists in the participant's books (`CLIENT_ID_UNKNOWN`); the address text is NOT validated (row `wallet.address-not-validated-by-dtc`); a duplicate (ledger, address) is `ALREADY_REGISTERED`.
 
-Restriction semantics (row `wallet.control-state-semantics`, **inferred**): Delivery Order Chill blocks outbound only; Global Lock and Compliance Lock block both ways; Failed Compliance blocks inbound (cannot receive, barred from orders). Any result derived from these carries `@inferred`. `restrictionFor` reads the effects from the row; a control state missing from the row blocks both ways and is labelled `unknown`. Processing and Failed wallets also block inbound (not allowlisted; published rows). `DEST_RESTRICTED` fires only for control states, so Failed Compliance yields `DEST_FAILED_COMPLIANCE` alone.
+Restriction semantics (row `wallet.control-state-semantics`, **inferred**): Delivery Order Chill blocks outbound only; Global Lock and Compliance Lock block both ways; Failed Compliance blocks inbound (cannot receive, barred from orders). Any result derived from these carries `@inferred`. `restrictionFor` reads the effects from the row; a control state missing from the row blocks both ways and is labelled `unknown`. Processing and Failed wallets also block inbound (not allowlisted; published rows). `DTC_DEST_RESTRICTED` fires only for control states, so Failed Compliance yields `DTC_DEST_FAILED_COMPLIANCE` alone.
 
 ### 2.2 Transfer pre-check (DTC-005)
 
-`precheckTransfer(intent, profile, opts?) -> {allowed, reasons[], trust}`; `opts.dtcLedgers` lists the ledgers DTC bridges (without it `CROSS_NETWORK_NO_BRIDGE` is not evaluated). "1.0" is not fractional. It returns EVERY reason that applies, in this order, and `allowed` is `reasons.length === 0`.
+`precheckTransfer(intent, profile, opts?) -> {allowed, reasons[], trust}`; `opts.dtcLedgers` lists the ledgers DTC bridges (without it `DTC_CROSS_NETWORK_NO_BRIDGE` is not evaluated). "1.0" is not fractional. It returns EVERY reason that applies, in this order, and `allowed` is `reasons.length === 0`.
 
 | Reason | Fires when | Rows |
 |---|---|---|
-| `DEST_NOT_REGISTERED` | `to` is undefined (address not in registry) | `token.transfer-only-to-registered-wallets` |
-| `DEST_FAILED_COMPLIANCE` | destination status Failed Compliance | `wallet.registration-status-taxonomy` |
-| `DEST_STATUS_NOT_COMPLETED` | destination Processing or Failed | same |
-| `SOURCE_RESTRICTED` | source status blocks outbound | `wallet.control-state-semantics` |
-| `DEST_RESTRICTED` | destination status blocks inbound | same |
-| `FRACTIONAL_QUANTITY` | `rawQuantity` has a fractional part | `token.whole-tokens-only` |
-| `CROSS_NETWORK_OUTSIDE_HOURS` | `toLedger` differs and `at` is outside 02:00-18:00 America/New_York Mon-Fri | `operations.transfer-and-processing-hours` |
-| `CROSS_NETWORK_NO_BRIDGE` | `toLedger` differs and the pair is not a DTC-supported burn/mint pair | same |
+| `DTC_DEST_NOT_REGISTERED` | `to` is undefined (address not in registry) | `token.transfer-only-to-registered-wallets` |
+| `DTC_DEST_FAILED_COMPLIANCE` | destination status Failed Compliance | `wallet.registration-status-taxonomy` |
+| `DTC_DEST_STATUS_NOT_COMPLETED` | destination Processing or Failed | same |
+| `DTC_SOURCE_RESTRICTED` | source status blocks outbound | `wallet.control-state-semantics` |
+| `DTC_DEST_RESTRICTED` | destination status blocks inbound | same |
+| `DTC_AMOUNT_NOT_WHOLE_TOKENS` | `rawQuantity` has a fractional part | `token.whole-tokens-only` |
+| `DTC_CROSS_NETWORK_OUTSIDE_HOURS` | `toLedger` differs and `at` is outside 02:00-18:00 America/New_York Mon-Fri | `operations.transfer-and-processing-hours` |
+| `DTC_CROSS_NETWORK_NO_BRIDGE` | `toLedger` differs and the pair is not a DTC-supported burn/mint pair | same |
 
 `trust.status` = weakest status over the rows of the reasons that FIRED; if allowed, over all rows consulted.
 
@@ -125,11 +125,11 @@ States (row `operations.conversion-order-status-taxonomy`): `Pending Approval`, 
 | Processing | `onchain-reverted` | Failed, `reasonCode: ONCHAIN_REVERTED` | classic movement reversed (`classic-position`, +n for to-token) (row `authorities.dtc-initiated-mint-burn`) |
 | Pending Approval, Processing | `outside-processing-hours` | unchanged | `audit` "held"; **[U]** DTCC behaviour outside the window is not recorded in the notes; the sandbox holds the order and re-checks every 15 min; the result is labelled `unknown` (it rests on the absent row `operations.out-of-hours-hold`) |
 
-Submit-time declines, in this order: `WALLET_FAILED_COMPLIANCE`, `WALLET_NOT_COMPLETED`, fractional quantity (`FRACTIONAL_QUANTITY`), not a positive whole number (`INVALID_QUANTITY`), `to-book-entry` with fewer tokens than requested (`INSUFFICIENT_TOKENS`). DTC initiates mint/burn; a participant has no issue operation.
+Submit-time declines, in this order: `WALLET_FAILED_COMPLIANCE`, `WALLET_NOT_COMPLETED`, fractional quantity (`DTC_AMOUNT_NOT_WHOLE_TOKENS`), not a positive whole number (`INVALID_QUANTITY`), `to-book-entry` with fewer tokens than requested (`INSUFFICIENT_TOKENS`). DTC initiates mint/burn; a participant has no issue operation.
 
 ### 2.4 Force transfer (DTC-008)
 
-States: `Requested -> Planned -> Submitted -> Confirmed | Failed`. Reasons (row `authorities.force-transfer-reasons`): `lost stolen erroneous`. `requestForceTransfer(req, profile)` returns `{ok, transfer}` or `{ok:false, code}`. Rules: destination must be a Registered Wallet able to receive (the same pre-check, destination reasons only: `DEST_NOT_REGISTERED`, `DEST_FAILED_COMPLIANCE`, ...; restrictions on the SOURCE do not apply to the override); the reason must be in the row's list (`INVALID_REASON`); no holder signature is part of the request (row `authorities.dtc-override-root-wallet`); `plan` calls `adapter.planForceTransfer`; `confirmed` emits `[force-transfer, root-wallet-use]`; each use is recorded as a `RootWalletUse` and counted per quarter and reason by `summariseRootWalletUses(uses, quarterStart)` (quarters on the America/New_York calendar, an assumption [I]) (row `compliance.quarterly-sec-report-counts`).
+States: `Requested -> Planned -> Submitted -> Confirmed | Failed`. Reasons (row `authorities.force-transfer-reasons`): `lost stolen erroneous`. `requestForceTransfer(req, profile)` returns `{ok, transfer}` or `{ok:false, code}`. Rules: destination must be a Registered Wallet able to receive (the same pre-check, destination reasons only: `DTC_DEST_NOT_REGISTERED`, `DTC_DEST_FAILED_COMPLIANCE`, ...; restrictions on the SOURCE do not apply to the override); the reason must be in the row's list (`INVALID_REASON`); no holder signature is part of the request (row `authorities.dtc-override-root-wallet`); `plan` calls `adapter.planForceTransfer`; `confirmed` emits `[force-transfer, root-wallet-use]`; each use is recorded as a `RootWalletUse` and counted per quarter and reason by `summariseRootWalletUses(uses, quarterStart)` (quarters on the America/New_York calendar, an assumption [I]) (row `compliance.quarterly-sec-report-counts`).
 
 ### 2.5 Record-date capture (DTC-009)
 
@@ -209,8 +209,8 @@ Data-driven (`ScriptedScenario`: steps of `{actor, request, expect, capture}`), 
 
 1. `SBX-1-register-wallet`: register -> Processing; non-participant refused; advance; Completed.
 2. `SBX-2-ofac-fail`: sanctioned-test client wallet -> Failed Compliance, not allowlisted; conversion order Declined `WALLET_FAILED_COMPLIANCE`.
-3. `SBX-3-convert`: to-token 100 -> Completed with 100 tokens; `"1.5"` refused `FRACTIONAL_QUANTITY`; to-book-entry 40.
-4. `SBX-4-chill`: transfer ok; Delivery Order Chill; transfer refused `SOURCE_RESTRICTED`; release; ok. Labelled `@inferred`.
+3. `SBX-3-convert`: to-token 100 -> Completed with 100 tokens; `"1.5"` refused `DTC_AMOUNT_NOT_WHOLE_TOKENS`; to-book-entry 40.
+4. `SBX-4-chill`: transfer ok; Delivery Order Chill; transfer refused `DTC_SOURCE_RESTRICTED`; release; ok. Labelled `@inferred`.
 5. `SBX-5-force-transfer`: participant refused (403); DTC force-transfers 10 without holder signature; unregistered destination refused; root-wallet uses total 1.
 
 ## 5. Conformance (`packages/conformance`)
@@ -263,7 +263,7 @@ Documents, not code: requirement-to-Stellar matrix, wallet-vendor matrix (trust-
 
 ## 8. Error code registry
 
-Validation/lookup: `NOT_A_PARTICIPANT`, `FORBIDDEN_ROLE`, `UNAUTHENTICATED`, `NOT_FOUND`, `VALIDATION`, `ALREADY_REGISTERED`, `CLIENT_ID_UNKNOWN`, `NOT_IMPLEMENTED`, `INVALID_TRANSITION` (409). Sandbox: `INSUFFICIENT_TOKENS` (transfers, overrides), `CAPTURE_NOT_YET`, `ALREADY_PAID`, `INVALID_REASON`. Precheck: the eight in section 2.2. Orders: `WALLET_NOT_COMPLETED`, `WALLET_FAILED_COMPLIANCE`, `FRACTIONAL_QUANTITY`, `INVALID_QUANTITY`, `INSUFFICIENT_TOKENS`, `ONCHAIN_REVERTED`. Reconciliation: `UNMAPPED_WALLET`, `CREDIT_WITHOUT_POSITIONS`, plus the break codes of section 6.2. Core: `InvalidTransition`, `NotImplemented(<ticket>)`.
+Validation/lookup: `NOT_A_PARTICIPANT`, `FORBIDDEN_ROLE`, `UNAUTHENTICATED`, `NOT_FOUND`, `VALIDATION`, `ALREADY_REGISTERED`, `CLIENT_ID_UNKNOWN`, `NOT_IMPLEMENTED`, `INVALID_TRANSITION` (409). Sandbox: `INSUFFICIENT_TOKENS` (transfers, overrides), `CAPTURE_NOT_YET`, `ALREADY_PAID`, `INVALID_REASON`. Precheck: the eight in section 2.2. Orders: `WALLET_NOT_COMPLETED`, `WALLET_FAILED_COMPLIANCE`, `DTC_AMOUNT_NOT_WHOLE_TOKENS`, `INVALID_QUANTITY`, `INSUFFICIENT_TOKENS`, `ONCHAIN_REVERTED`. Reconciliation: `UNMAPPED_WALLET`, `CREDIT_WITHOUT_POSITIONS`, plus the break codes of section 6.2. Core: `InvalidTransition`, `NotImplemented(<ticket>)`.
 
 ## 9. Open questions that stay rows (do not resolve in code)
 

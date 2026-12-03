@@ -33,7 +33,7 @@ const seedRunsDir = join(root, "../../fixtures/preflight-harness/seed-runs");
 const seedRuns = existsSync(seedRunsDir) ? readdirSync(seedRunsDir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(seedRunsDir, f), "utf8")) as { ranAt: string; setupTransactions: { purpose: string; hash: string }[]; addresses: Record<string, unknown> }) : [];
 
 // Pack: build, and check against the shared format.
-const pack = buildScenarioPack(DTC_SCENARIOS, { version: "2026-11-08.2" });
+const pack = buildScenarioPack(DTC_SCENARIOS, { version: "2026-11-08.3" });
 const packCheck: { validatedAgainst: string; errors: { path: string; message: string }[] } = {
   validatedAgainst: "packages/scenario-pack/schema/scenario-pack.schema.json",
   errors: schemaProblems(pack).map((message) => ({ path: "", message })),

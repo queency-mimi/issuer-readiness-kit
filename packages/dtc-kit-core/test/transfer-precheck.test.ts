@@ -28,40 +28,40 @@ describe("precheckTransfer (DTC-005)", () => {
     assert.ok(r.trust.rows.includes("wallet.control-state-semantics"));
   });
 
-  it("DEST_NOT_REGISTERED", () => {
+  it("DTC_DEST_NOT_REGISTERED", () => {
     const r = precheckTransfer(intent({ to: undefined }), profile, OPTS);
-    assert.deepEqual(r.reasons, ["DEST_NOT_REGISTERED"]);
+    assert.deepEqual(r.reasons, ["DTC_DEST_NOT_REGISTERED"]);
     assert.equal(r.trust.status, "published");
   });
-  it("DEST_FAILED_COMPLIANCE", () => {
-    assert.deepEqual(precheckTransfer(intent({ to: wallet("Failed Compliance") }), profile, OPTS).reasons, ["DEST_FAILED_COMPLIANCE"]);
+  it("DTC_DEST_FAILED_COMPLIANCE", () => {
+    assert.deepEqual(precheckTransfer(intent({ to: wallet("Failed Compliance") }), profile, OPTS).reasons, ["DTC_DEST_FAILED_COMPLIANCE"]);
   });
-  it("DEST_STATUS_NOT_COMPLETED for Processing and Failed", () => {
-    assert.deepEqual(precheckTransfer(intent({ to: wallet("Processing") }), profile, OPTS).reasons, ["DEST_STATUS_NOT_COMPLETED"]);
-    assert.deepEqual(precheckTransfer(intent({ to: wallet("Failed") }), profile, OPTS).reasons, ["DEST_STATUS_NOT_COMPLETED"]);
+  it("DTC_DEST_STATUS_NOT_COMPLETED for Processing and Failed", () => {
+    assert.deepEqual(precheckTransfer(intent({ to: wallet("Processing") }), profile, OPTS).reasons, ["DTC_DEST_STATUS_NOT_COMPLETED"]);
+    assert.deepEqual(precheckTransfer(intent({ to: wallet("Failed") }), profile, OPTS).reasons, ["DTC_DEST_STATUS_NOT_COMPLETED"]);
   });
-  it("SOURCE_RESTRICTED under a chill, labelled inferred", () => {
+  it("DTC_SOURCE_RESTRICTED under a chill, labelled inferred", () => {
     const r = precheckTransfer(intent({ from: wallet("Delivery Order Chill") }), profile, OPTS);
-    assert.deepEqual(r.reasons, ["SOURCE_RESTRICTED"]);
+    assert.deepEqual(r.reasons, ["DTC_SOURCE_RESTRICTED"]);
     assert.equal(r.trust.status, "inferred");
   });
-  it("DEST_RESTRICTED under a global lock (a chill does not block inbound)", () => {
-    assert.deepEqual(precheckTransfer(intent({ to: wallet("Global Lock") }), profile, OPTS).reasons, ["DEST_RESTRICTED"]);
+  it("DTC_DEST_RESTRICTED under a global lock (a chill does not block inbound)", () => {
+    assert.deepEqual(precheckTransfer(intent({ to: wallet("Global Lock") }), profile, OPTS).reasons, ["DTC_DEST_RESTRICTED"]);
     assert.deepEqual(precheckTransfer(intent({ to: wallet("Delivery Order Chill") }), profile, OPTS).reasons, []);
   });
-  it("FRACTIONAL_QUANTITY from the raw text; 1.0 is not fractional", () => {
-    assert.deepEqual(precheckTransfer(intent({ tokens: 1n, rawQuantity: "1.5" }), profile, OPTS).reasons, ["FRACTIONAL_QUANTITY"]);
+  it("DTC_AMOUNT_NOT_WHOLE_TOKENS from the raw text; 1.0 is not fractional", () => {
+    assert.deepEqual(precheckTransfer(intent({ tokens: 1n, rawQuantity: "1.5" }), profile, OPTS).reasons, ["DTC_AMOUNT_NOT_WHOLE_TOKENS"]);
     assert.deepEqual(precheckTransfer(intent({ tokens: 1n, rawQuantity: "1.0" }), profile, OPTS).reasons, []);
   });
-  it("CROSS_NETWORK_OUTSIDE_HOURS on Saturday and after 18:00 ET, not on Wednesday 10:00 ET", () => {
+  it("DTC_CROSS_NETWORK_OUTSIDE_HOURS on Saturday and after 18:00 ET, not on Wednesday 10:00 ET", () => {
     const cross = { toLedger: "sandbox-ledger-b" };
-    assert.deepEqual(precheckTransfer(intent({ ...cross, at: SATURDAY_10_ET }), profile, OPTS).reasons, ["CROSS_NETWORK_OUTSIDE_HOURS"]);
-    assert.deepEqual(precheckTransfer(intent({ ...cross, at: WEDNESDAY_19_ET }), profile, OPTS).reasons, ["CROSS_NETWORK_OUTSIDE_HOURS"]);
+    assert.deepEqual(precheckTransfer(intent({ ...cross, at: SATURDAY_10_ET }), profile, OPTS).reasons, ["DTC_CROSS_NETWORK_OUTSIDE_HOURS"]);
+    assert.deepEqual(precheckTransfer(intent({ ...cross, at: WEDNESDAY_19_ET }), profile, OPTS).reasons, ["DTC_CROSS_NETWORK_OUTSIDE_HOURS"]);
     assert.deepEqual(precheckTransfer(intent({ ...cross }), profile, OPTS).reasons, []);
     assert.deepEqual(precheckTransfer(intent({ at: SATURDAY_10_ET }), profile, OPTS).reasons, [], "same-network runs 24x7");
   });
-  it("CROSS_NETWORK_NO_BRIDGE when the destination ledger is not a DTC ledger", () => {
-    assert.deepEqual(precheckTransfer(intent({ toLedger: "some-bridge" }), profile, OPTS).reasons, ["CROSS_NETWORK_NO_BRIDGE"]);
+  it("DTC_CROSS_NETWORK_NO_BRIDGE when the destination ledger is not a DTC ledger", () => {
+    assert.deepEqual(precheckTransfer(intent({ toLedger: "some-bridge" }), profile, OPTS).reasons, ["DTC_CROSS_NETWORK_NO_BRIDGE"]);
   });
 
   it("returns every applicable reason in specification order, labelled by the fired rows", () => {
@@ -70,7 +70,7 @@ describe("precheckTransfer (DTC-005)", () => {
       profile,
       OPTS,
     );
-    assert.deepEqual(r.reasons, ["DEST_FAILED_COMPLIANCE", "SOURCE_RESTRICTED", "FRACTIONAL_QUANTITY", "CROSS_NETWORK_OUTSIDE_HOURS", "CROSS_NETWORK_NO_BRIDGE"]);
+    assert.deepEqual(r.reasons, ["DTC_DEST_FAILED_COMPLIANCE", "DTC_SOURCE_RESTRICTED", "DTC_AMOUNT_NOT_WHOLE_TOKENS", "DTC_CROSS_NETWORK_OUTSIDE_HOURS", "DTC_CROSS_NETWORK_NO_BRIDGE"]);
     assert.equal(r.allowed, false);
     assert.equal(r.trust.status, "inferred");
   });

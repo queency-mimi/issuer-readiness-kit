@@ -39,7 +39,7 @@ export const convert: ScriptedScenario = {
       name: "a fractional quantity is refused, not rounded",
       actor: { as: "participant", participant: "SBX-9002" },
       request: { method: "POST", path: "/v1/conversion-orders", body: { wallet: "{{walletId}}", cusip: FAKE_CUSIP, direction: "to-token", tokens: "1.5" } },
-      expect: { status: 422, body: { reasonCode: "FRACTIONAL_QUANTITY" } },
+      expect: { status: 422, body: { reasonCode: "DTC_AMOUNT_NOT_WHOLE_TOKENS" } },
     },
     {
       name: "convert 40 tokens back to book entry",

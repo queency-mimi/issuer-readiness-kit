@@ -183,7 +183,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     const sb = sandbox(ctx);
     await sb.call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
     const p = await sb.call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.unregistered, tokens: "1" });
-    c.eq(p.body["reasons"], ["DEST_NOT_REGISTERED"], "precheck");
+    c.eq(p.body["reasons"], ["DTC_DEST_NOT_REGISTERED"], "precheck");
     const t = await sb.call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.unregistered, tokens: "1" });
     c.eq(t.status, 409, "transfer refused");
     c.eq(await sb.tokensOf("sa-birch-1", "SBX-9002", "W-1"), "100", "balance unchanged");
@@ -213,7 +213,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     await sb.register("sa-dunmore-1", FAKE_ADDRESSES.dunmoreSable, "client", "C-DUNMORE-SABLE");
     await sb.advance({ seconds: 60 });
     const p = await sb.call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.dunmoreSable, tokens: "1" });
-    c.eq(p.body["reasons"], ["DEST_FAILED_COMPLIANCE"], "precheck");
+    c.eq(p.body["reasons"], ["DTC_DEST_FAILED_COMPLIANCE"], "precheck");
     c.eq((await sb.call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.dunmoreSable, tokens: "1" })).status, 409, "transfer refused");
     c.eq(await sb.tokensOf("sa-birch-1", "SBX-9002", "W-1"), "100", "no tokens moved");
     return c.done();
@@ -225,7 +225,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     await sb.register("sa-birch-1", FAKE_ADDRESSES.birchClient3, "client", "C-BIRCH-003");
     await sb.advance({ seconds: 45 }); // OFAC passed, on-chain authorisation not yet confirmed
     const p = await sb.call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.birchClient3, tokens: "1" });
-    c.eq(p.body["reasons"], ["DEST_STATUS_NOT_COMPLETED"], "precheck while authorisation is pending");
+    c.eq(p.body["reasons"], ["DTC_DEST_STATUS_NOT_COMPLETED"], "precheck while authorisation is pending");
     const rec = step(ctx, /deauthorised B$/);
     if (rec && ctx.adapter.id === "stellar-sac") {
       c.eq(rec.resultCodes?.operations, ["op_not_authorized"], "ledger-level failure on testnet (classic payment)");
@@ -254,7 +254,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     const w = await sb.register("sa-birch-1", FAKE_ADDRESSES.birchClient1, "client", "C-BIRCH-001");
     await sb.advance({ seconds: 60 });
     const o = await sb.convert("sa-birch-1", w, "to-token", "1.5");
-    c.eq([o.status, o.body["reasonCode"], o.body["status"]], [422, "FRACTIONAL_QUANTITY", "Declined"], "fractional order");
+    c.eq([o.status, o.body["reasonCode"], o.body["status"]], [422, "DTC_AMOUNT_NOT_WHOLE_TOKENS", "Declined"], "fractional order");
     const orders = (await sb.call("sa-birch-1", "GET", "/v1/conversion-orders")).body["orders"] as { status: string }[];
     c.eq(orders.filter((x) => x.status === "Processing").length, 0, "orders in Processing");
     return c.done();
@@ -278,7 +278,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     await sb.advance({ to: "2027-01-16T15:00:00Z" }); // Saturday 10:00 ET
     const body = { fromWallet: w, toAddress: FAKE_ADDRESSES.birchClient2, toLedger: "sandbox-ledger-b", tokens: "4" };
     const sat = await sb.call("sa-birch-1", "POST", "/v1/transfers", body);
-    c.eq([sat.status, sat.body["code"]], [409, "CROSS_NETWORK_OUTSIDE_HOURS"], "Saturday cross-network");
+    c.eq([sat.status, sat.body["code"]], [409, "DTC_CROSS_NETWORK_OUTSIDE_HOURS"], "Saturday cross-network");
     await sb.register("sa-birch-1", FAKE_ADDRESSES.birchClient3, "client", "C-BIRCH-003");
     await sb.advance({ seconds: 60 });
     const same = await sb.call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: w, toAddress: FAKE_ADDRESSES.birchClient3, tokens: "1" });
@@ -305,7 +305,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     await sb.call("sim-1", "POST", "/v1/sim/wallets/W-2/control", { control: "global-lock" });
     const out = await sb.call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-2", toAddress: FAKE_ADDRESSES.birchClient1, tokens: "1" });
     const inn = await sb.call("sa-birch-1", "POST", "/v1/transfers", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.birchClient2, tokens: "1" });
-    c.eq([out.body["code"], inn.body["code"]], ["SOURCE_RESTRICTED", "DEST_RESTRICTED"], "outbound and inbound");
+    c.eq([out.body["code"], inn.body["code"]], ["DTC_SOURCE_RESTRICTED", "DTC_DEST_RESTRICTED"], "outbound and inbound");
     return c.done();
   },
   "SC-017": async (ctx) => {
@@ -473,7 +473,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     const sb = sandbox(ctx);
     await sb.call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
     const p = await sb.call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: "G-ADDRESS-WITHOUT-TRUSTLINE", tokens: "1" });
-    c.eq(p.body["reasons"], ["DEST_NOT_REGISTERED"], "registry precheck");
+    c.eq(p.body["reasons"], ["DTC_DEST_NOT_REGISTERED"], "registry precheck");
     return c.done();
   },
   "SC-031": async (ctx) => {
@@ -487,7 +487,7 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     const sb = sandbox(ctx);
     await sb.call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
     const p = await sb.call("sa-birch-1", "POST", "/v1/transfers/precheck", { fromWallet: "W-1", toAddress: FAKE_ADDRESSES.birchClient2, tokens: "0.5" });
-    c.eq(p.body["reasons"], ["FRACTIONAL_QUANTITY"], "registry-side enforcement");
+    c.eq(p.body["reasons"], ["DTC_AMOUNT_NOT_WHOLE_TOKENS"], "registry-side enforcement");
     c.evidence.push({ kind: "sandbox", detail: "registry precheck" });
     return c.done();
   },

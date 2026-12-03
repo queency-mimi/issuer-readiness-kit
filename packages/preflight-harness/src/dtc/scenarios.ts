@@ -4,21 +4,12 @@
 // (projects/dtc-kit/packages/profile-spec/profiles/dtc-generic.json and dtc-stellar.json, version 2026-10-31, read
 // 2026-10-31). `status` is copied for tagging; PFH-029 validates ids and status against the profile files.
 // G-DTCC: a scenario is tagged with the WEAKEST status among its refs and never described as DTC-compatible.
+import type { DtcReasonCodeFor } from "@sik/dtc-kit-profile-spec/reasons";
 import type { ScenarioArea } from "@sik/scenario-pack";
 import type { ReasonCode } from "../taxonomy/codes.ts";
 
 export type RowStatus = "published" | "inferred" | "unknown";
-export type DtcReasonCode =
-  | "DTC_WALLET_UNFUNDED"
-  | "DTC_TRUSTLINE_NOT_CREATED"
-  | "DTC_TRUSTLINE_NOT_AUTHORIZED"
-  | "DTC_WALLET_CONTROL_STATE_ACTIVE"
-  | "DTC_ASSET_NOT_DISTRIBUTION_CONTROLLED"
-  | "DTC_ASSET_NO_CLAWBACK"
-  | "DTC_AMOUNT_NOT_WHOLE_TOKENS"
-  | "DTC_WALLET_KIND_NOT_ESTABLISHED"
-  | "DTC_RESERVE_SHORT"
-  | "DTC_IDENTITY_NOT_VERIFIED";
+export type DtcReasonCode = DtcReasonCodeFor<"wallet-readiness">;
 
 export interface RequirementRef {
   profileId: "dtc-generic" | "dtc-stellar";
@@ -54,7 +45,7 @@ export const DTC_SCENARIOS: DtcScenarioDef[] = [
   { id: "dtc.trustline-pending-authorisation", sc: 2, area: "wallet", title: "Step 1 done (trustline), step 2 pending (DTC authorisation): not ready", requirementRefs: [s("distribution_control.registration-two-step", "inferred")], extraTags: ["@testnet"], given: "Trustline exists but the issuer has not authorised it.", baseCase: "classic.trustline-unauthorized", expect: { readiness: "not-ready", receiveReasons: ["TRUSTLINE_NOT_AUTHORIZED"], dtcReasons: ["DTC_TRUSTLINE_NOT_AUTHORIZED"] } },
   { id: "dtc.no-trustline", sc: 3, area: "wallet", title: "Wallet has not created the trustline: not ready", requirementRefs: [s("distribution_control.registration-two-step", "inferred")], extraTags: ["@testnet"], given: "Funded wallet, no trustline.", baseCase: "classic.trustline-missing", expect: { readiness: "not-ready", receiveReasons: ["TRUSTLINE_MISSING"], dtcReasons: ["DTC_TRUSTLINE_NOT_CREATED"] } },
   { id: "dtc.typed-address-does-not-exist", sc: 4, area: "wallet", title: "DTC does not validate wallet addresses; a mistyped or unfunded address is caught here", requirementRefs: [g("wallet.address-not-validated-by-dtc", "published")], extraTags: ["@testnet"], given: "Well-formed address that does not exist on the ledger.", baseCase: "classic.unfunded-credit-asset", expect: { readiness: "not-ready", receiveReasons: ["ACCOUNT_UNFUNDED"], dtcReasons: ["DTC_WALLET_UNFUNDED"] } },
-  { id: "dtc.wallet-control-state-active", sc: 5, area: "control", title: "Trustline deauthorised or maintain-liabilities-only (possible chill/lock mapping)", requirementRefs: [g("wallet.control-state-semantics", "inferred"), s("authorities.chill-freeze-mechanism", "unknown")], extraTags: ["@testnet"], given: "Wallet was authorised, then authorisation revoked or reduced to maintain-liabilities.", baseCase: "classic.trustline-maintain-liabilities-only", expect: { readiness: "not-ready", receiveReasons: ["TRUSTLINE_MAINTAIN_LIABILITIES_ONLY"], dtcReasons: ["DTC_WALLET_CONTROL_STATE_ACTIVE"] } },
+  { id: "dtc.wallet-control-state-active", sc: 5, area: "control", title: "Trustline deauthorised or maintain-liabilities-only (possible chill/lock mapping)", requirementRefs: [g("wallet.control-state-semantics", "inferred"), s("authorities.chill-freeze-mechanism", "unknown")], extraTags: ["@testnet"], given: "Wallet was authorised, then authorisation revoked or reduced to maintain-liabilities.", baseCase: "classic.trustline-maintain-liabilities-only", expect: { readiness: "not-ready", receiveReasons: ["TRUSTLINE_MAINTAIN_LIABILITIES_ONLY"], dtcReasons: ["DTC_DEST_RESTRICTED"] } },
   { id: "dtc.asset-without-auth-required", sc: 6, area: "transfer", title: "Asset has no AUTH_REQUIRED: nothing enforces 'transferable only to Registered Wallets'", requirementRefs: [g("token.transfer-only-to-registered-wallets", "published"), s("distribution_control.mechanism", "unknown")], extraTags: ["@stellar-sac", "@testnet"], given: "Issuer flags lack AUTH_REQUIRED.", baseCase: "classic.ready", expect: { readiness: "not-ready", receiveReasons: [], dtcReasons: ["DTC_ASSET_NOT_DISTRIBUTION_CONTROLLED"] } },
   { id: "dtc.asset-without-clawback", sc: 7, area: "override", title: "Asset has no clawback flag: cannot support the root override on the classic form", requirementRefs: [g("authorities.dtc-override-root-wallet", "published"), s("authorities.force-transfer-mechanism", "unknown")], extraTags: ["@testnet"], given: "Issuer without AUTH_CLAWBACK_ENABLED (must be set before trustlines exist).", baseCase: "classic.ready", expect: { readiness: "not-ready", receiveReasons: [], dtcReasons: ["DTC_ASSET_NO_CLAWBACK"] } },
   { id: "dtc.fractional-amount", sc: 8, area: "conversion", title: "Amount is not a whole number of tokens", requirementRefs: [g("token.whole-tokens-only", "inferred"), s("token.whole-token-enforcement-stellar", "inferred")], extraTags: ["@testnet"], given: "Classic asset (7 decimals) and an amount with a fractional part.", baseCase: "classic.ready", inputOverride: { amount: "10.5" }, expect: { readiness: "not-ready", receiveReasons: [], dtcReasons: ["DTC_AMOUNT_NOT_WHOLE_TOKENS"] } },
