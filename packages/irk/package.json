@@ -20,7 +20,8 @@
     "@sik/dtc-kit-reconciliation": "workspace:*",
     "@sik/maker-checker": "workspace:*",
     "@sik/preflight-harness": "workspace:*",
-    "@stellar/stellar-sdk": "^17.3.0"
+    "@stellar/stellar-sdk": "^17.3.0",
+    "smol-toml": "^1.9.1"
   },
   "bin": {
     "irk": "src/cli.ts"

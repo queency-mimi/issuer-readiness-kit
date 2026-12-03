@@ -23,7 +23,9 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 ![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
 
-**[Open the console](https://queency-mimi.github.io/issuer-readiness-kit/)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
+**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, and how many keys that takes. No account or wallet.
+
+**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
 
 ## Try it
 
@@ -35,7 +37,7 @@ pnpm irk readiness   # writes out/readiness/demo/pack.{json,html}; exit 1 means 
 pnpm web             # the console
 ```
 
-The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. **Pointing it at your own token is not supported yet.**
+The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, the web page answers the first questions only (identity and issuer powers); **a full evidence pack for your own token is not supported yet** ([plan](docs/PRODUCT.md)).
 
 ## Status
 
@@ -145,8 +147,9 @@ pnpm web          # development server
 pnpm web:build    # static build in web/dist
 ```
 
-The five questions, the evidence pack and a live testnet tab in one page. Everything but the live tab is
-built from the committed packs and works offline. The live tab only simulates against testnet: no key, no
+The asset check, the five questions, the evidence pack and a live testnet tab in one page. Everything but
+the asset check and the live tab is built from the committed packs and works offline. The asset check reads
+Horizon, Soroban RPC and the issuer's `stellar.toml` from the browser. The live tab only simulates against testnet: no key, no
 wallet, nothing sent. See [web/README.md](web/README.md).
 
 ## Shared demo token (testnet)

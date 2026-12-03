@@ -11,5 +11,6 @@ are not copied code and are recorded in the lockfiles.
 
 The console in `web/` uses design tokens and components copied from the parent
 Stellar Institutional Kit (Apache-2.0). Its built output bundles the Geist and
-Geist Mono fonts (SIL Open Font License 1.1), Phosphor icons and React (MIT) and
-the Stellar SDK (Apache-2.0); their licence texts ship in `web/public/licenses/`.
+Geist Mono fonts (SIL Open Font License 1.1), Phosphor icons and React (MIT), the
+Stellar SDK (Apache-2.0) and smol-toml (BSD-3-Clause); their licence texts ship in
+`web/public/licenses/`.

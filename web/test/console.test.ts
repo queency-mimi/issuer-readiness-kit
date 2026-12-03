@@ -47,6 +47,16 @@ describe("routes", () => {
     const tokens = ["demo", "usdy"];
     assert.deepEqual(parseRoute("#/usdy/pack", tokens), { token: "usdy", view: "pack" });
     assert.deepEqual(parseRoute("#/nope/nowhere", tokens), { token: "demo", view: "overview" });
-    assert.equal(href(parseRoute("", tokens)), "#/demo/overview");
+    assert.equal(href(parseRoute("#/demo/check", tokens)), "#/demo/overview");
+  });
+
+  it("starts on the asset check, and a link to a checked asset survives a round trip", () => {
+    const tokens = ["demo"];
+    assert.deepEqual(parseRoute("", tokens), { token: "demo", view: "check", network: "mainnet" });
+    assert.equal(href(parseRoute("", tokens)), "#/check");
+    const link = "#/check/testnet/ACME:GABC";
+    assert.deepEqual(parseRoute(link, tokens), { token: "demo", view: "check", network: "testnet", asset: "ACME:GABC" });
+    assert.equal(href(parseRoute(link, tokens)), link);
+    assert.equal(parseRoute("#/check/mainnet/%E0%A4%A", tokens).asset, "%E0%A4%A");
   });
 });

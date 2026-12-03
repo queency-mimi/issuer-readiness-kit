@@ -76,6 +76,17 @@ M3,M5 ─► M8 ─► M9 ─► M10 ─► M11 ─► M12 ─► M13 ─► M14
 
 M6-M7 (CI, docs) can run alongside Phase B. M11 only needs maker-checker's contract (M3), so the demo token can be deployed early if Phase B stalls.
 
+## Your own asset (M21-M24)
+
+The MVP ran on tokens the project chose. These make it usable on an issuer's own classic asset; scope and reasons are in [`docs/PRODUCT.md`](docs/PRODUCT.md).
+
+| # | Milestone | Size | Status |
+|---|---|---|---|
+| M21 | Web page: identity and issuer powers for any `CODE:ISSUER` | M | done: [live](https://queency-mimi.github.io/issuer-readiness-kit/); logic in `packages/irk/src/asset/`, 15 tests; tried on BENJI, USDY, CETES |
+| M22 | Wallet checks for a list of addresses | M | planned |
+| M23 | Read-only behaviour probes and holder totals | M | planned |
+| M24 | Sealed downloadable report, release 0.2.0, first users | M | planned |
+
 ## Part 2: After the MVP
 
 Targets come from the market analysis (2026-11-22). Dates are targets, not commitments. All outreach is drafted for the user and sent by the user (gate G-OUTREACH). Upstream contributions run continuously across every phase.

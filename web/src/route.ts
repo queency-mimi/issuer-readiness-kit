@@ -1,20 +1,37 @@
 // SPDX-License-Identifier: Apache-2.0
-// Hash routes (#/<token>/<view>) so the built console works from any static host or a folder.
+// Hash routes so the built console works from any static host or a folder:
+// #/check/<network>/<CODE:ISSUER> for any asset, #/<token>/<view> for the sample tokens.
 
-export const VIEWS = ["overview", "receive", "invariants", "controls", "record-date", "dtc", "pack", "live"] as const;
+export const VIEWS = ["check", "overview", "receive", "invariants", "controls", "record-date", "dtc", "pack", "live"] as const;
 export type View = (typeof VIEWS)[number];
 
 export interface Route {
   token: string;
   view: View;
+  /** Only on the check view. */
+  network?: "mainnet" | "testnet";
+  asset?: string;
 }
 
 export function parseRoute(hash: string, tokens: readonly string[]): Route {
-  const [token, view] = hash.replace(/^#\/?/, "").split("/");
+  const [token, view, ...rest] = hash.replace(/^#\/?/, "").split("/");
+  if (!token || token === "check") {
+    const asset = rest.join("/");
+    return { token: tokens[0]!, view: "check", network: view === "testnet" ? "testnet" : "mainnet", ...(asset ? { asset: safeDecode(asset) } : {}) };
+  }
   return {
-    token: token && tokens.includes(token) ? token : tokens[0]!,
-    view: (VIEWS as readonly string[]).includes(view ?? "") ? (view as View) : "overview",
+    token: tokens.includes(token) ? token : tokens[0]!,
+    view: view !== "check" && (VIEWS as readonly string[]).includes(view ?? "") ? (view as View) : "overview",
   };
 }
 
-export const href = (r: Route): string => `#/${r.token}/${r.view}`;
+const safeDecode = (s: string): string => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
+export const href = (r: Route): string =>
+  r.view !== "check" ? `#/${r.token}/${r.view}` : r.asset ? `#/check/${r.network ?? "mainnet"}/${encodeURIComponent(r.asset).replace("%3A", ":")}` : "#/check";

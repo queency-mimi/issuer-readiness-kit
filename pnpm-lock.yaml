@@ -165,6 +165,9 @@ importers:
       '@stellar/stellar-sdk':
         specifier: ^17.3.0
         version: 17.4.0
+      smol-toml:
+        specifier: ^1.9.1
+        version: 1.9.1
 
   packages/maker-checker:
     dependencies:

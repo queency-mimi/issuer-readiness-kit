@@ -1,6 +1,6 @@
 # Product: readiness report for your own token
 
-Status: **defined 2026-12-03, not built.** Demand is untested: no issuer, customer or partner uses the kit.
+Status: **defined 2026-12-03; first step (M21) built.** Demand is untested: no issuer, customer or partner uses the kit.
 
 ## Decisions
 
@@ -43,16 +43,20 @@ Each line says **pass**, **fail** or **not checked**. Not checked is never shown
 
 The page is static. It reads public Stellar endpoints from the user's browser; the project runs no server, stores no report and collects no analytics. The owner chose this surface on 2026-12-03 as outside the "hosted evidence service" that G-LEGAL blocks. That is a project judgement, not legal advice. Any server, saved report or account reopens the question.
 
-Checked on 2026-12-03: Horizon and Soroban RPC, mainnet and testnet, allow requests from a browser on another origin. Not yet checked: reading `stellar.toml` from issuer sites, and bundling the receive libraries for the browser.
+Checked on 2026-12-03: Horizon and Soroban RPC, mainnet and testnet, allow requests from a browser on another origin. Reading `stellar.toml` works where the issuer's site allows it. Not yet checked: bundling the receive libraries for the browser.
 
 ## Build plan
 
-| # | Step | Size | Done when |
-|---|---|---|---|
-| M21 | Report for any classic asset: identity, issuer powers, behaviour probes | M | one command takes `CODE:ISSUER` and a network and writes a sealed pack that carries the ledger responses it rests on; `irk verify` checks it |
-| M22 | Receive and holder checks | M | a list of addresses gets an answer each; holder totals reconcile to supply or say why not |
-| M23 | The web page | M | paste an asset, read the report, download it; works at 375 px; errors for a wrong or missing asset are plain |
-| M24 | Release and first users | S | released as 0.2.0; tried on assets the project did not set up; a way to send feedback; outreach drafts ready for the owner |
+The page comes first, so a stranger can use it early and say what is missing. Reordered 2026-12-03.
+
+| # | Step | Size | Done when | Status |
+|---|---|---|---|---|
+| M21 | The page: identity and issuer powers | M | paste an asset and read both, on the deployed site; works at 375 px; plain errors for a wrong or missing asset | built |
+| M22 | Wallet checks | M | a list of addresses gets an answer each | planned |
+| M23 | Behaviour probes and holders now | M | the read-only probes run; holder totals reconcile to supply or say why not | planned |
+| M24 | Saved report, release, first users | M | download a sealed report that `irk verify` checks; released as 0.2.0; tried on assets the project did not set up; a way to send feedback; outreach drafts ready for the owner | planned |
+
+Bundling the TOML reader and the Stellar SDK for the browser works. Issuer sites that block other origins or bots read as not checked.
 
 ## How we know it worked
 

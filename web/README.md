@@ -1,6 +1,6 @@
 # Console
 
-One page for the five checks, plus the evidence pack and a live testnet tab.
+A check for any classic asset, then the five sample checks, the evidence pack and a live testnet tab.
 
 ```sh
 pnpm web          # development server
@@ -9,12 +9,17 @@ pnpm web:build    # typecheck and build to web/dist (static files, any host)
 
 | View | Shows |
 |---|---|
-| Overview | Passed, failed and not checked, per question |
+| Check an asset | For any `CODE:ISSUER`: whether its website lists it, what the issuer can do, how many keys that takes. `#/check/<network>/<CODE:ISSUER>` links to a result |
+| Overview (sample report) | Passed, failed and not checked, per question |
 | Wallets, Token behaviour, Controls, Record date, DTC requirements | Every line of that section with its evidence file |
 | Evidence pack | Discrepancies, evidence file hashes, downloads, and a seal check run in the browser |
 | Live testnet | Asks the demo token whether an address can receive it, now |
 
-Everything except the live tab is bundled at build time from `fixtures/packs/*/pack.json`, so it works
+The asset check sends `GET` requests to Horizon, one `getLedgerEntries` request to Soroban RPC, and fetches
+`stellar.toml` from the home domain the issuer account names (only a plain public host name). Its logic is in
+`packages/irk/src/asset/inspect.ts`. Nothing is signed, sent or stored.
+
+Everything except the asset check and the live tab is bundled at build time from `fixtures/packs/*/pack.json`, so it works
 without a network and shows what `pnpm irk readiness` wrote. Rebuild after regenerating a pack.
 
 The live tab sends only `simulateTransaction` requests to `https://soroban-testnet.stellar.org`. It has
