@@ -1,0 +1,157 @@
+{
+  "token": {
+    "id": "cetes",
+    "code": "CETES",
+    "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+    "identity": {
+      "homeDomain": "etherfuse.com",
+      "tomlListsIssuer": true,
+      "note": "Home domain and stellar.toml agree.",
+      "checkedAt": "2026-12-03"
+    },
+    "contractId": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+  },
+  "network": "mainnet",
+  "rpcUrl": "https://mainnet.sorobanrpc.com",
+  "capturedAt": "2026-12-03T02:31:44.785Z",
+  "probes": [
+    {
+      "id": "IV-S41-01",
+      "title": "Transfer conserves balances",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-02",
+      "title": "Self-transfer neither mints nor burns",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-03",
+      "title": "Balances never negative",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-04",
+      "title": "Insufficient balance fails atomically",
+      "status": "pass",
+      "detail": "transfer of 1 from an address holding nothing refused: HostError: Error(Contract, #10)",
+      "ledger": 65795796
+    },
+    {
+      "id": "IV-S41-05",
+      "title": "Negative amounts rejected",
+      "status": "pass",
+      "detail": "transfer of -1 refused: HostError: Error(Contract, #8)",
+      "ledger": 65795796
+    },
+    {
+      "id": "IV-S41-06",
+      "title": "Zero-amount operations change nothing",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-07",
+      "title": "Approve overwrites",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-08",
+      "title": "Allowance is a limit, not a reservation",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-09",
+      "title": "transfer_from consumes allowance exactly",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-10",
+      "title": "transfer_from checks allowance and balance atomically",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-11",
+      "title": "Expired allowance reads as zero",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-12",
+      "title": "Approve rejects past expiry unless amount is 0",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-13",
+      "title": "Burn is exact",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-14",
+      "title": "burn_from consumes allowance exactly",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-15",
+      "title": "Mint is exact",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-16",
+      "title": "Clawback is exact",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-17",
+      "title": "Authorisation requirements",
+      "status": "pass",
+      "detail": "approve needs a signature from: GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "ledger": 65795797
+    },
+    {
+      "id": "IV-S41-18",
+      "title": "Unknown address has balance 0",
+      "status": "pass",
+      "detail": "balance of a random contract address succeeded, value 0",
+      "ledger": 65795795
+    },
+    {
+      "id": "IV-S41-19",
+      "title": "Metadata is stable",
+      "status": "pass",
+      "detail": "name, symbol, decimals read twice: [\"CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC\",\"CETES\",7] then [\"CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC\",\"CETES\",7]",
+      "ledger": 65795796
+    },
+    {
+      "id": "IV-S41-20",
+      "title": "Supply equals sum of balances",
+      "status": "not-checked",
+      "detail": "a Stellar Asset Contract has no total supply; see the record-date result"
+    },
+    {
+      "id": "IV-S41-21",
+      "title": "Muxed destination credits the base address",
+      "status": "not-checked",
+      "detail": "needs a transaction; mainnet is read-only"
+    },
+    {
+      "id": "IV-S41-22",
+      "title": "Read-only functions are pure",
+      "status": "pass",
+      "detail": "7 reads: no writes, events or signatures",
+      "ledger": 65795796
+    }
+  ]
+}

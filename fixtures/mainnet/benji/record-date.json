@@ -1,0 +1,43 @@
+{
+  "asset": "BENJI:GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+  "network": "public",
+  "ledgerSequence": 65795697,
+  "closedAt": "2026-12-03T02:23:23Z",
+  "indexWindow": [
+    65795578,
+    65795697
+  ],
+  "status": "unreconciled",
+  "reasons": [
+    "asset existed before the index window (starts at 65795578) and no baseline was given"
+  ],
+  "checks": [
+    {
+      "id": "RC-01",
+      "status": "pass"
+    },
+    {
+      "id": "RC-02",
+      "status": "pass"
+    },
+    {
+      "id": "RC-03",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-04",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-05",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-06",
+      "status": "skipped"
+    }
+  ],
+  "entriesSeen": 0,
+  "holdersHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "snapshotHash": "sha256:6e8f8b6954f103bc98109bca92bee5988c902c6edf849ecc5b33215a5b1c3b75"
+}

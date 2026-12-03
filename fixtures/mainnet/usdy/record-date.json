@@ -1,0 +1,43 @@
+{
+  "asset": "USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+  "network": "public",
+  "ledgerSequence": 65795697,
+  "closedAt": "2026-12-03T02:23:23Z",
+  "indexWindow": [
+    65795578,
+    65795697
+  ],
+  "status": "unreconciled",
+  "reasons": [
+    "asset existed before the index window (starts at 65795578) and no baseline was given"
+  ],
+  "checks": [
+    {
+      "id": "RC-01",
+      "status": "pass"
+    },
+    {
+      "id": "RC-02",
+      "status": "pass"
+    },
+    {
+      "id": "RC-03",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-04",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-05",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-06",
+      "status": "skipped"
+    }
+  ],
+  "entriesSeen": 4,
+  "holdersHash": "sha256:59e7d3bce080f7ec1b21eed9d4a5e70fd164e3acc4f6e45f932c16321281b6a7",
+  "snapshotHash": "sha256:75c5fd4b17aa5b8bb95b3f89f0daa7fb95f4847aa582f06a01c108f9bef1e2c8"
+}

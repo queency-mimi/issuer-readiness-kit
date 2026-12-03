@@ -139,6 +139,15 @@ importers:
         specifier: workspace:*
         version: link:../maker-checker
 
+  packages/irk:
+    dependencies:
+      '@sik/preflight-harness':
+        specifier: workspace:*
+        version: link:../preflight-harness
+      '@stellar/stellar-sdk':
+        specifier: ^17.3.0
+        version: 17.4.0
+
   packages/maker-checker:
     dependencies:
       '@noble/hashes':

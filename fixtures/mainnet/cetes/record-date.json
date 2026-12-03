@@ -1,0 +1,43 @@
+{
+  "asset": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+  "network": "public",
+  "ledgerSequence": 65795697,
+  "closedAt": "2026-12-03T02:23:23Z",
+  "indexWindow": [
+    65795578,
+    65795697
+  ],
+  "status": "unreconciled",
+  "reasons": [
+    "asset existed before the index window (starts at 65795578) and no baseline was given"
+  ],
+  "checks": [
+    {
+      "id": "RC-01",
+      "status": "pass"
+    },
+    {
+      "id": "RC-02",
+      "status": "pass"
+    },
+    {
+      "id": "RC-03",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-04",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-05",
+      "status": "skipped"
+    },
+    {
+      "id": "RC-06",
+      "status": "skipped"
+    }
+  ],
+  "entriesSeen": 5,
+  "holdersHash": "sha256:c149a0d56964a260edf23b5575274918b9c118ea9977597d728f3690f07f3df0",
+  "snapshotHash": "sha256:219b3454148014ca77dd0bb1f5c9add193039039f38b988f5778a96e810e585f"
+}

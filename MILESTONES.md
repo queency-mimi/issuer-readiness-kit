@@ -61,7 +61,7 @@ The tools stop running on separate demo setups and share one token. The two rema
 
 | # | Milestone | Size | Done when | Status |
 |---|---|---|---|---|
-| M17 | Real tokens, read-only | M | receive checks, invariant probes and record-date snapshots run read-only against 2-3 public Stellar RWA tokens; results with provenance in `fixtures/mainnet/`; nothing signed or sent | planned |
+| M17 | Real tokens, read-only | M | receive checks, invariant probes and record-date snapshots run read-only against 2-3 public Stellar RWA tokens; results with provenance in `fixtures/mainnet/`; nothing signed or sent | done, one gap: BENJI, USDY and CETES read only (receive checks agree with simulated transfers; 5-6 invariant probes pass each, the rest not checked; record-date runs are `unreconciled` because these assets predate the window and no baseline is available). In [`fixtures/mainnet/`](fixtures/mainnet/) |
 | M18 | Evidence pack | L | one command (`irk readiness`) runs the five checks for a token and writes one pack (JSON + HTML, SHA-256 hashed): each line says pass, fail or not checked, with the trust level of the requirement behind it; fixed "DTC-shaped, not DTC-certified" banner; shaped so a transfer agent or auditor can file it (readable format, audit trail, discrepancy handling) | planned |
 | M19 | One web console | L | `web/` with five sections and the evidence-pack view; recorded runs offline plus a live testnet tab; works at 375 px; built from the shared kit design tokens | planned |
 | M20 | MVP release | M | README, DEMO, PITCH rewritten for the kit; demo video; console deployed; tag `v0.1.0`; release notes list what works and what does not | planned |

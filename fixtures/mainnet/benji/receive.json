@@ -1,0 +1,273 @@
+{
+  "token": {
+    "id": "benji",
+    "code": "BENJI",
+    "issuer": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+    "identity": {
+      "homeDomain": "www.franklintempleton.com",
+      "tomlListsIssuer": false,
+      "note": "The issuer account declares this home domain, but its stellar.toml could not be read (the site answered with a bot challenge), so the link is one-sided.",
+      "checkedAt": "2026-12-03"
+    },
+    "contractId": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A"
+  },
+  "sender": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+  "state": {
+    "schema": "sik.state-snapshot/1",
+    "network": "mainnet",
+    "ledger": 65795785,
+    "capturedAt": "2026-12-03T02:30:50.032Z",
+    "accounts": {
+      "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6": {
+        "balance": "10040003689",
+        "subentryCount": 0,
+        "numSponsoring": 0,
+        "numSponsored": 0,
+        "flags": {
+          "authRequired": false,
+          "authRevocable": true,
+          "authImmutable": false,
+          "clawbackEnabled": true
+        },
+        "data": {},
+        "trustlines": [],
+        "homeDomain": "ondo.finance"
+      },
+      "GBFMD74WVP25OGAH743HXY7QOKVS7P6EIR33EY2PE72U5ZPDDYHRNDRA": null,
+      "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5": {
+        "balance": "218523107",
+        "subentryCount": 15,
+        "numSponsoring": 0,
+        "numSponsored": 17,
+        "flags": {
+          "authRequired": true,
+          "authRevocable": true,
+          "authImmutable": false,
+          "clawbackEnabled": true
+        },
+        "data": {
+          "test1": "dGVzdDI="
+        },
+        "trustlines": [],
+        "homeDomain": "www.franklintempleton.com"
+      },
+      "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC": {
+        "balance": "300717593",
+        "subentryCount": 5,
+        "numSponsoring": 0,
+        "numSponsored": 0,
+        "flags": {
+          "authRequired": false,
+          "authRevocable": true,
+          "authImmutable": false,
+          "clawbackEnabled": true
+        },
+        "data": {},
+        "trustlines": [],
+        "homeDomain": "etherfuse.com"
+      }
+    },
+    "contracts": {
+      "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A": {
+        "exists": true,
+        "kind": "sac",
+        "reads": {
+          "name()": "BENJI:GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+          "decimals()": 7
+        },
+        "wraps": {
+          "kind": "classic",
+          "code": "BENJI",
+          "issuer": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5"
+        }
+      }
+    },
+    "sacBalances": {},
+    "simulations": [
+      {
+        "call": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A.transfer(GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5, GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5, 1)",
+        "source": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+        "result": {
+          "ok": true
+        }
+      },
+      {
+        "call": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A.transfer(GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5, GBFMD74WVP25OGAH743HXY7QOKVS7P6EIR33EY2PE72U5ZPDDYHRNDRA, 1)",
+        "source": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+        "result": {
+          "ok": false,
+          "error": "HostError: Error(Contract, #13)",
+          "contractErrorCode": 13
+        }
+      },
+      {
+        "call": "CCDSDPD7FXB74PFB2SYCHGQRWLXQRYRTQSPCVSRJ7FAOLOUGWEYAXQ7A.transfer(GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5, GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6, 1)",
+        "source": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+        "result": {
+          "ok": false,
+          "error": "HostError: Error(Contract, #13)",
+          "contractErrorCode": 13
+        }
+      }
+    ],
+    "networkParams": {
+      "baseReserveStroops": "5000000",
+      "baseFeeStroops": "100"
+    }
+  },
+  "provenance": {
+    "fixture": "state.json",
+    "capturedAt": "2026-12-03T02:30:50.032Z",
+    "script": "packages/irk/scripts/mainnet.ts",
+    "network": "mainnet",
+    "source": {
+      "kind": "captured",
+      "urls": [
+        "https://horizon.stellar.org/",
+        "https://horizon.stellar.org/accounts/{id}",
+        "https://horizon.stellar.org/ledgers?order=desc&limit=1",
+        "https://mainnet.sorobanrpc.com getLatestLedger",
+        "https://mainnet.sorobanrpc.com getLedgerEntries",
+        "https://mainnet.sorobanrpc.com getVersionInfo",
+        "https://mainnet.sorobanrpc.com simulateTransaction"
+      ],
+      "rpcVersion": "30.0.1-6b6ec60c8bde5a93984b6290065d3882d384b25d",
+      "protocolVersion": 30,
+      "horizonVersion": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd"
+    },
+    "ledger": 65795785,
+    "readsAreAtomic": false,
+    "containsSecrets": false,
+    "notes": "Read-only capture: Horizon GET and RPC read methods; simulations use unsigned envelopes. Horizon and RPC reads are not atomic with each other; ledger is the RPC latest ledger after the reads."
+  },
+  "cases": [
+    {
+      "destination": {
+        "kind": "issuer",
+        "address": "GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5"
+      },
+      "ledgerSays": {
+        "ok": true
+      },
+      "libraries": [
+        {
+          "adapterId": "stellar-preflight",
+          "version": "",
+          "verdict": "unknown",
+          "libraryStatus": "adapter_unavailable",
+          "reasons": [],
+          "unmapped": [],
+          "error": "adapter_unavailable"
+        },
+        {
+          "adapterId": "stellagate-core",
+          "version": "0.1.1",
+          "verdict": "can_receive",
+          "libraryStatus": "ok",
+          "reasons": [],
+          "unmapped": []
+        },
+        {
+          "adapterId": "stellar-check",
+          "version": "0.1.1",
+          "verdict": "unknown",
+          "libraryStatus": "incomplete",
+          "reasons": [
+            "UNSUPPORTED_SCENARIO",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED",
+            "CHECK_SKIPPED"
+          ],
+          "unmapped": []
+        }
+      ]
+    },
+    {
+      "destination": {
+        "kind": "never-created",
+        "address": "GBFMD74WVP25OGAH743HXY7QOKVS7P6EIR33EY2PE72U5ZPDDYHRNDRA"
+      },
+      "ledgerSays": {
+        "ok": false,
+        "contractErrorCode": 13
+      },
+      "libraries": [
+        {
+          "adapterId": "stellar-preflight",
+          "version": "",
+          "verdict": "unknown",
+          "libraryStatus": "adapter_unavailable",
+          "reasons": [],
+          "unmapped": [],
+          "error": "adapter_unavailable"
+        },
+        {
+          "adapterId": "stellagate-core",
+          "version": "0.1.1",
+          "verdict": "cannot_receive",
+          "libraryStatus": "block",
+          "reasons": [
+            "ACCOUNT_UNFUNDED"
+          ],
+          "unmapped": []
+        },
+        {
+          "adapterId": "stellar-check",
+          "version": "0.1.1",
+          "verdict": "cannot_receive",
+          "libraryStatus": "issues_found",
+          "reasons": [
+            "ACCOUNT_UNFUNDED"
+          ],
+          "unmapped": []
+        }
+      ]
+    },
+    {
+      "destination": {
+        "kind": "no-trustline",
+        "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6"
+      },
+      "ledgerSays": {
+        "ok": false,
+        "contractErrorCode": 13
+      },
+      "libraries": [
+        {
+          "adapterId": "stellar-preflight",
+          "version": "",
+          "verdict": "unknown",
+          "libraryStatus": "adapter_unavailable",
+          "reasons": [],
+          "unmapped": [],
+          "error": "adapter_unavailable"
+        },
+        {
+          "adapterId": "stellagate-core",
+          "version": "0.1.1",
+          "verdict": "cannot_receive",
+          "libraryStatus": "block",
+          "reasons": [
+            "TRUSTLINE_MISSING"
+          ],
+          "unmapped": []
+        },
+        {
+          "adapterId": "stellar-check",
+          "version": "0.1.1",
+          "verdict": "cannot_receive",
+          "libraryStatus": "issues_found",
+          "reasons": [
+            "TRUSTLINE_MISSING"
+          ],
+          "unmapped": []
+        }
+      ]
+    }
+  ]
+}

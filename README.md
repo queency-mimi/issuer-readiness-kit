@@ -135,6 +135,14 @@ Recorded 2026-12-03 in [`fixtures/testnet/controls/`](fixtures/testnet/controls/
 
 Last recorded invariant run ([report](fixtures/testnet/token-invariants-run.json)): 36 pass, 1 fail, 9 not checked, each with its reason. The failure is real: OpenZeppelin 0.7.1 drops the muxed id from the transfer event (IV-S41-21).
 
+## Real tokens, read-only (mainnet)
+
+```sh
+pnpm --filter @sik/irk run mainnet
+```
+
+Recorded 2026-12-03 against BENJI, USDY and CETES with no key and nothing sent: the receive libraries agree with what a simulated transfer says, and the invariants that can be observed without writing pass. The record-date run does **not** produce a holder list for them: they are older than the indexed window and no baseline is available, and the result says so. Details and limits in [`fixtures/mainnet/`](fixtures/mainnet/). These are observations of public ledger state, not assessments of any issuer, and imply no affiliation.
+
 ## Repository layout
 
 ```
