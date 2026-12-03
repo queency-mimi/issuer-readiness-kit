@@ -1,0 +1,1137 @@
+{
+  "disclaimer": "Property tests, not an audit or certification. These scenarios state SEP and OpenZeppelin behaviour; they assert no DTC requirement.",
+  "idPrefix": "TI",
+  "packFormat": "2",
+  "packId": "token-invariants",
+  "profile": "dtc-stellar",
+  "scenarios": [
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-001",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful transfer(from,to,x) with from != to lowers balance(from) by x, raises balance(to) by x and leaves every other balance and the total supply unchanged."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-01: Transfer conserves balances",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: project-policy, level: must)"
+      ],
+      "id": "TI-002",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer(a,a,x) with 0 <= x <= balance(a) succeeds, emits the transfer event and leaves balance(a) and the total supply unchanged; with x > balance(a) it fails atomically."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-02: Self-transfer neither mints nor burns",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-003",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "After every call (successful or not) balance(a) >= 0 for every address a."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-03: Balances never negative",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-004",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A transfer, transfer_from, burn or burn_from for more than the holder's balance fails and changes no balance, allowance or supply and emits no event."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-04: Insufficient balance fails atomically",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: oz-observed, level: should)"
+      ],
+      "id": "TI-005",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer, transfer_from, burn, burn_from and approve with amount < 0 fail with no state change."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-05: Negative amounts rejected",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: project-policy, level: must)"
+      ],
+      "id": "TI-006",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A zero-amount transfer, transfer_from, burn or burn_from succeeds (given the authorisation and, for the list and SEP-57 packs, the participant rules) and leaves all balances, the supply and all allowances unchanged."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-06: Zero-amount operations change nothing",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-007",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "After approve(from,spender,A,L) with L >= current ledger, allowance(from,spender) == A irrespective of the previous allowance."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-07: Approve overwrites",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-008",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "approve with amount greater than balance(from) succeeds and does not change balance(from)."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-08: Allowance is a limit, not a reservation",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-009",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful transfer_from(spender,from,to,x) lowers allowance(from,spender) by exactly x, leaves its expiry unchanged, and moves x as in IV-S41-01."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-09: transfer_from consumes allowance exactly",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-010",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer_from fails when allowance < x or balance(from) < x, with no state change and no event."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-10: transfer_from checks allowance and balance atomically",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-011",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "When the current ledger is greater than live_until_ledger, allowance() returns 0 and transfer_from/burn_from fail."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-11: Expired allowance reads as zero",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-012",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "approve(amount > 0, live_until_ledger < current ledger) fails; approve(0, any) succeeds."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-12: Approve rejects past expiry unless amount is 0",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-013",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful burn(from,x) lowers balance(from) and the total supply by exactly x."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-13: Burn is exact",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-014",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful burn_from(spender,from,x) lowers allowance(from,spender), balance(from) and total supply by exactly x."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-14: burn_from consumes allowance exactly",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-015",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful mint(to,x) raises balance(to) and the total supply by exactly x."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-15: Mint is exact",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-016",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A clawback of x lowers the holder's balance and the total supply by exactly x."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-16: Clawback is exact",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-017",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer, burn and approve require auth of `from`; transfer_from and burn_from require auth of `spender` and not of `from`."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-17: Authorisation requirements",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-018",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "balance(a) == 0 for an address that never held tokens."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-18: Unknown address has balance 0",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: should)"
+      ],
+      "id": "TI-019",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "decimals(), name() and symbol() return the same values before and after any call sequence."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-19: Metadata is stable",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: project-policy, level: must)"
+      ],
+      "id": "TI-020",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "For tokens exposing total_supply(): total_supply() == sum of balance(a) over all addresses that ever held tokens."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-20: Supply equals sum of balances",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-021",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer to a MuxedAddress credits the underlying Address; the event carries the muxed id in the map data format."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-21: Muxed destination credits the base address",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: project-policy, level: should)"
+      ],
+      "id": "TI-022",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "balance, allowance, decimals, name and symbol change no state and emit no events."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-S41-22: Read-only functions are pure",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-023",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful transfer emits exactly one event with topics [transfer, from, to] and data amount (single-value) or a map with key amount (and optional to_muxed_id); amount equals the balance delta."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-01: Transfer event shape and amount",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-024",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful approve emits exactly one event with topics [approve, from, spender] and data [amount, live_until_ledger] (vec) or the equivalent map."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-02: Approve event shape",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-025",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful mint emits exactly one event with topics [mint, to] and data amount or a map with key amount."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-03: Mint event shape",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-026",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A successful burn or burn_from emits exactly one event with topics [burn, from] and data amount or a map with key amount."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-04: Burn event shape",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-027",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A clawback emits one clawback event and no burn or transfer event."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-05: Clawback emits only clawback",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-028",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "A call that fails leaves no events."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-06: Failed calls emit nothing",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-029",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "Folding transfer, mint, burn and clawback events from genesis yields balance(a) for every address after every call."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-07: Events replay to state",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-030",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "The event checker accepts single-value and map data formats and ignores unknown map keys."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-08: Both data formats accepted by the checker",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-031",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "transfer_from emits topics [transfer, from, to] (the spender is not a topic) with data amount."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-09: transfer_from emits a transfer event",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "transfer",
+      "given": [
+        "a token under test for the sep41-core pack (basis: sep-text, level: should)"
+      ],
+      "id": "TI-032",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-min/tests/invariants.rs",
+      "then": [
+        "The checker accepts additional topics after the defined topics and rejects different leading topics."
+      ],
+      "ticket": "INV-005",
+      "title": "IV-EVT-10: Extra topics allowed after the defined ones",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-033",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "total_supply() equals the sum of balances over all addresses that ever held tokens."
+      ],
+      "ticket": "INV-019",
+      "title": "IV-T57-01: total_supply equals sum of balances",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-034",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "mint(to,x,operator) raises balance(to) and supply by x only if `to` passes identity verification, and emits [mint,to] with data amount."
+      ],
+      "ticket": "INV-019",
+      "title": "IV-T57-02: Mint: exact, verified recipient only, event",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-035",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "burn(user,x,operator) lowers balance(user) and supply by x and emits [burn,user] with data amount."
+      ],
+      "ticket": "INV-019",
+      "title": "IV-T57-03: Burn: exact and event",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-036",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "forced_transfer(from,to,x,operator) moves exactly x, leaves total supply unchanged, emits [transfer,from,to] with data amount, succeeds when `from` is frozen or unverified, requires `to` verified (OZ 0.7.1 does not verify `to`: recorded deviation, test oz_0_7_1_rwa_forced_transfer_accepts_unverified_recipient)."
+      ],
+      "ticket": "INV-019",
+      "title": "IV-T57-04: forced_transfer conserves supply and emits transfer",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-037",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "When x exceeds the free balance, the needed part of the partially frozen tokens is unfrozen before the move and tokens_unfrozen [user] with data amount is emitted before the transfer or burn event."
+      ],
+      "ticket": "INV-020",
+      "title": "IV-T57-05: forced_transfer/burn unfreeze the shortfall first",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-038",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "While is_frozen(a), transfer and transfer_from from or to `a` fail atomically; set_address_frozen emits [address_frozen, a, is_frozen] with empty data."
+      ],
+      "ticket": "INV-020",
+      "title": "IV-T57-06: Frozen address cannot send or receive",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-039",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "get_frozen_tokens(a) <= balance(a); a transfer larger than balance(a) - frozen fails; freeze/unfreeze emit tokens_frozen / tokens_unfrozen [a] with data amount."
+      ],
+      "ticket": "INV-020",
+      "title": "IV-T57-07: Partial freeze bounds free balance",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-040",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "recover_balance(old,new,operator) returns true, moves the whole balance, leaves supply unchanged, emits [transfer,old,new] then [recovery_success,old,new]."
+      ],
+      "ticket": "INV-020",
+      "title": "IV-T57-08: recover_balance moves everything and signals",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-implied, level: must)"
+      ],
+      "id": "TI-041",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "While paused, transfer and transfer_from fail atomically; after unpause they work again."
+      ],
+      "ticket": "INV-020",
+      "title": "IV-T57-09: Pause blocks transfers",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-042",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "If the compliance hook panics, no balance, supply or event from the operation persists."
+      ],
+      "ticket": "INV-021",
+      "title": "IV-T57-10: Compliance rejection reverts atomically",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-043",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "transfer to an address failing identity verification fails atomically."
+      ],
+      "ticket": "INV-021",
+      "title": "IV-T57-11: Unverified recipient rejected",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-044",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "mint, burn, forced_transfer, recover_balance, freeze functions, set_compliance and set_identity_verifier fail without the operator's authorisation and change no state."
+      ],
+      "ticket": "INV-021",
+      "title": "IV-T57-12: Control functions require operator authority",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: should)"
+      ],
+      "id": "TI-045",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "set_compliance emits [compliance_set, address]; set_identity_verifier emits [identity_verifier_set, address]."
+      ],
+      "ticket": "INV-021",
+      "title": "IV-T57-13: Connection setters emit events",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the sep57-trex pack (basis: sep-text, level: must)"
+      ],
+      "id": "TI-046",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [
+        "@stellar-sep57"
+      ],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "Every IV-S41 and IV-EVT invariant holds for transfer, transfer_from, approve, burn paths of a SEP-57 token for verified, unfrozen participants."
+      ],
+      "ticket": "INV-021",
+      "title": "IV-T57-14: SEP-41 invariants hold on non-privileged paths",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-047",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "transfer and transfer_from succeed only if from and to are both allowed; the spender need not be; otherwise they fail atomically."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-01: Transfer needs both ends allowed",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-048",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "approve requires the owner allowed; burn and burn_from require `from` allowed."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-02: Approve and burn need an allowed owner",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-049",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "allow_user and disallow_user change no balance, allowance or supply and take effect on the next call."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-03: List changes do not move value",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-050",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "allow_user emits [user_allowed,user] and disallow_user [user_disallowed,user] with empty data only when the state actually changes; repeating the call emits nothing."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-04: List events are emitted once per state change",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-051",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "allowed(a) is false for an address never allowed."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-05: Default deny",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-052",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "allow_user and disallow_user fail without the operator's authorisation."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-06: List management needs operator authority",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: project-policy, level: should)"
+      ],
+      "id": "TI-053",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "Record whether mint to a non-allowed address succeeds; a deployment claiming allowlist-only holders must reject it."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-07: Mint to a non-allowed address",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-allowlist pack (basis: oz-observed, level: should)"
+      ],
+      "id": "TI-054",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "A transfer blocked by the allowlist fails with error code 113."
+      ],
+      "ticket": "INV-016",
+      "title": "IV-OZA-08: Allowlist failure code",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-055",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "transfer and transfer_from fail atomically if from or to is blocked."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-01: Transfer fails if either end blocked",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-056",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "approve requires the owner unblocked; burn and burn_from require `from` unblocked."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-02: Approve and burn need an unblocked owner",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-057",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "block_user and unblock_user change no balance, allowance or supply."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-03: List changes do not move value",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-058",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "block_user emits [user_blocked,user] and unblock_user [user_unblocked,user] with empty data only on an actual change."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-04: List events are emitted once per state change",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-059",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "blocked(a) is false for an address never blocked."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-05: Default allow",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: must)"
+      ],
+      "id": "TI-060",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "block_user and unblock_user fail without the operator's authorisation."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-06: List management needs operator authority",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    },
+    {
+      "area": "control",
+      "given": [
+        "a token under test for the oz-blocklist pack (basis: oz-observed, level: should)"
+      ],
+      "id": "TI-061",
+      "onUnknown": "skip",
+      "requiresRows": [],
+      "status": "implemented",
+      "tags": [],
+      "testFile": "crates/token-invariants-subject-oz/tests/oz.rs",
+      "then": [
+        "A transfer blocked by the blocklist fails with error code 114."
+      ],
+      "ticket": "INV-017",
+      "title": "IV-OZB-07: Blocklist failure code",
+      "when": "the token-invariants harness runs the pack's actions against the token"
+    }
+  ],
+  "title": "Token invariants for SEP-41, SEP-57 and OpenZeppelin allowlist/blocklist tokens",
+  "version": "2026-12-03"
+}

@@ -7,5 +7,6 @@
 
 pub mod catalogue;
 pub mod pack;
+pub mod scenario_pack;
 
 pub use catalogue::{Basis, Invariant, Level, Status, CATALOGUE};

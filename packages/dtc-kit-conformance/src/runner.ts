@@ -93,7 +93,8 @@ export async function runPack(options: RunOptions): Promise<RunReport> {
     }
     const impl = IMPLEMENTATIONS[s.id];
     if (s.status !== "implemented" || !impl) {
-      results.push(skip(`not-implemented:${s.ticket}`));
+      // A scenario implemented by another harness (testFile) is not "missing": say where it runs.
+      results.push(skip(s.status === "implemented" && s.testFile ? `runs-in:${s.testFile}` : `not-implemented:${s.ticket}`));
       continue;
     }
     const adapterReason = adapterProblem(s, myTag);

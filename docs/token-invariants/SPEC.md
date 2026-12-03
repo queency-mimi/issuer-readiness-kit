@@ -169,14 +169,14 @@ JSON Schema 2020-12, `$id` `urn:sik:token-invariants:schema:invariant-pack:0.1.0
 * `pack {id, title, version}`; `specRefs[]` = the standards and the exact commits the invariants were derived from; `actors[]` = alias names a runner binds to funded accounts; `tags[]`.
 * `invariants[]` = `{id, title, statement, basis, level, status, source, kind: "property", scenarios[]}`.
 * `scenarios[]` = deterministic cases `{id, invariant, title, tags, steps[], assert}`; a step is `{op, args, expect: {ok, events?}}` with `op` in `mint|transfer|approve|transfer_from|burn|burn_from`; `args` values are **strings** (actor aliases or decimal amounts: i128 does not survive JSON numbers); `expect.events[]` is `{topics: [symbol, alias...], data: "<amount>"}`; `assert` has `balances`, `allowances`, `totalSupply`.
-* `mapping.scenarioPack = "unmapped"`.
+* `mapping.scenarioPack = "packages/scenario-pack/schema/scenario-pack.schema.json"`.
 * `contentHash` = `sha256:` + hex of the SHA-256 of the compact JSON of the document without `contentHash` (keys sorted; keys are ASCII and values contain no floats, so this equals RFC 8785).
 
 Scenarios shipped at scaffold: seven for `sep41-core` (SC-S41-01..07); they are executed against the minimal subject by `harness::scenario` in the smoke test, which is what makes the export a tested artefact rather than a document.
 
-### 6.1 Relationship to `ScenarioPack` (dtc-kit/conformance)
+### 6.1 Relationship to `ScenarioPack` (the kit's shared format)
 
-`docs/ARCHITECTURE.md` lists `ScenarioPack` (tagged scenarios) as owned by `dtc-kit/conformance` with consumers `token-invariants` and `preflight-harness`. At scaffold time that schema does not exist (the `dtc-kit` directory is empty), so we **do not define it**. Our export is deliberately neutral: scenarios are alias-based op sequences with expectations, tags follow `docs/CONVENTIONS.md` where applicable (`@stellar-sep57`), and an adapter in dtc-kit maps `steps` to its adapter calls. Tag note: `@published`, `@inferred` and `@unknown` are DTCC requirement statuses (G-DTCC); our invariants derive from SEP text and OZ code, not from DTCC requirements, so the export uses `basis` instead and **does not** emit those tags. When dtc-kit publishes `ScenarioPack`, INV-015 replaces `mapping.scenarioPack` with a schema reference and adds a converter test. Questions for the dtc-kit owner are under "Cross-project requests" in `TASKS.md`.
+`token-invariants export-scenarios` writes all 61 invariants as one `ScenarioPack` (format owned by `packages/scenario-pack`): `packId "token-invariants"`, `idPrefix "TI"`, one scenario per invariant with ids `TI-001..TI-061` in catalogue order. The committed copy is `fixtures/token-invariants/packs/token-invariants.pack.json`; a test fails if it is stale. Scenarios carry no profile rows and no trust tag: they state SEP and OpenZeppelin behaviour, not DTC requirements. The dtc-kit runner loads the pack (`pnpm dtc:conformance run --pack <file>`) and reports each scenario as running in the Rust harness, because it cannot execute them itself.
 
 ## 7. CLI
 

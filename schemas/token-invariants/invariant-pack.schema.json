@@ -135,7 +135,7 @@
       "additionalProperties": false,
       "required": ["scenarioPack", "note"],
       "properties": {
-        "scenarioPack": { "enum": ["unmapped"], "description": "Becomes a ScenarioPack schema reference once dtc-kit/conformance publishes it." },
+        "scenarioPack": { "const": "packages/scenario-pack/schema/scenario-pack.schema.json", "description": "The shared ScenarioPack format the catalogue is also exported in." },
         "note": { "type": "string" }
       }
     },

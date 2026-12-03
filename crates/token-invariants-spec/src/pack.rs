@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Export of an invariant pack as JSON (`schemas/invariant-pack.schema.json`).
 //!
-//! This is OUR export format. dtc-kit/conformance owns the `ScenarioPack`
-//! contract (docs/ARCHITECTURE.md "Cross-project contracts"); until that
-//! schema exists the export carries `mapping.scenarioPack = "unmapped"` and a
-//! dtc-kit adapter translates (SPEC section 6). We do not define a runner.
+//! This is the richer, per-pack export. The same catalogue in the kit's shared `ScenarioPack`
+//! format is `scenario_pack` (SPEC section 6). We do not define a runner.
 
 use crate::catalogue::{self, Invariant};
 use serde_json::{json, Map, Value};
@@ -13,8 +11,9 @@ use sik_canonical::canonical_hash;
 pub const FORMAT: &str = "sik.invariant-pack";
 pub const FORMAT_VERSION: &str = "0.1.0";
 /// Version of every pack's content. 0.2.0 (2026-11-08): SEP-57, allowlist and blocklist
-/// invariants implemented; IV-S41-02/06 fixed to the observed behaviour (INV-009).
-pub const PACK_VERSION: &str = "0.2.0";
+/// invariants implemented; IV-S41-02/06 fixed to the observed behaviour (INV-009). 0.3.0
+/// (2026-12-03): `mapping.scenarioPack` names the shared schema (INV-015).
+pub const PACK_VERSION: &str = "0.3.0";
 
 const SEP41_SCENARIOS: &str = include_str!("../scenarios/sep41-core.json");
 
@@ -93,7 +92,7 @@ pub fn export(pack: &str) -> Result<Value, PackError> {
     doc.insert("scenarios".into(), Value::Array(scs));
     doc.insert(
         "mapping".into(),
-        json!({"scenarioPack": "unmapped", "note": "dtc-kit/conformance has not published the ScenarioPack schema; see SPEC section 6"}),
+        json!({"scenarioPack": crate::scenario_pack::SCHEMA_REF, "note": "`token-invariants export-scenarios` writes the catalogue in the shared ScenarioPack format"}),
     );
     let mut v = Value::Object(doc);
     let hash = canonical_hash(&v)?;

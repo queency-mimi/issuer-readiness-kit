@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ID_PREFIXES, PACK_FORMAT, qualifiedId, scenarioId } from "../src/index.ts";
 import type { ScenarioPack } from "../src/index.ts";
@@ -14,6 +14,7 @@ const read = (path: string): ScenarioPack => {
 const shipped = [
   read("../../dtc-kit-conformance/packs/dtc-kit-readiness.pack.json"),
   read("../../../fixtures/preflight-harness/packs/preflight-harness-dtc-wallet-readiness.pack.json"),
+  read("../../../fixtures/token-invariants/packs/token-invariants.pack.json"),
 ];
 
 test("every shipped pack validates and no two share a namespace or a scenario id", () => {
@@ -22,7 +23,7 @@ test("every shipped pack validates and no two share a namespace or a scenario id
   assert.deepEqual(shipped.map((p) => p.packId).sort(), Object.keys(ID_PREFIXES).sort());
 });
 
-const [first, second] = shipped as [ScenarioPack, ScenarioPack];
+const [first, second] = shipped as [ScenarioPack, ScenarioPack, ScenarioPack];
 const one = first.scenarios[0]!;
 
 test("ids outside the pack's namespace, repeated ids and borrowed prefixes are refused", () => {
@@ -40,4 +41,12 @@ test("a clash between packs is reported", () => {
   assert.equal(PACK_FORMAT, "2");
   assert.equal(scenarioId("WR", 7), "WR-007");
   assert.equal(qualifiedId("p", "WR-007"), "p/WR-007");
+});
+
+test("an implemented scenario points at a test file that exists", () => {
+  for (const p of shipped.filter((x) => x.packId === "token-invariants")) {
+    for (const s of p.scenarios.filter((x) => x.status === "implemented")) {
+      assert.ok(s.testFile && existsSync(new URL(`../../../${s.testFile}`, import.meta.url)), `${s.id}: ${s.testFile}`);
+    }
+  }
 });

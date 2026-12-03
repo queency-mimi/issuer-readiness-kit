@@ -2,6 +2,7 @@
 // Conformance CLI (DTC-018):
 //   node packages/dtc-kit-conformance/src/bin.ts run [--profile dtc-stellar] [--adapter sandbox-ledger|stellar-sac|stellar-sep57]
 //        [--target sandbox|testnet-recorded] [--include TAG]... [--exclude TAG]... [--json FILE] [--junit FILE]
+//        [--pack FILE]   run another pack in the shared ScenarioPack format (default: the dtc-kit catalogue)
 // Exit 0: no fail. 1: a scenario failed. 2: usage error.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,10 +12,11 @@ import type { ChainAdapter } from "@sik/dtc-kit-core";
 import { loadBundledProfile, resolveProfile } from "@sik/dtc-kit-profile-spec";
 import { SandboxLedgerAdapter } from "@sik/dtc-kit-sandbox";
 import { DTC_KIT_PACK } from "./catalogue/index.ts";
+import { loadPack } from "./load.ts";
 import type { RecordedTestnetRun } from "./implementations.ts";
 import { exitCodeFor, runPack, toJunitXml } from "./runner.ts";
 import type { Target } from "./runner.ts";
-import type { ScenarioTag } from "./pack.ts";
+import type { ScenarioPack, ScenarioTag } from "./pack.ts";
 
 export const RECORDED_TESTNET_RUN = join(import.meta.dirname, "..", "..", "..", "fixtures", "dtc-kit", "sac-force-transfer", "testnet-run.json");
 
@@ -31,7 +33,7 @@ export function makeAdapter(id: string, profile: ReturnType<typeof resolveProfil
 async function main(argv: string[]): Promise<number> {
   const [cmd, ...args] = argv;
   if (cmd !== "run") {
-    console.error("usage: conformance run [--profile P] [--adapter A] [--target sandbox|testnet-recorded] [--include TAG] [--exclude TAG] [--json F] [--junit F]");
+    console.error("usage: conformance run [--profile P] [--adapter A] [--target sandbox|testnet-recorded] [--include TAG] [--exclude TAG] [--json F] [--junit F] [--pack F]");
     return 2;
   }
   const opt = (name: string) => {
@@ -44,7 +46,17 @@ async function main(argv: string[]): Promise<number> {
     console.error(`target ${target}: use sandbox or testnet-recorded (live testnet runs are the spike script: node packages/dtc-kit-adapter-stellar-sac/scripts/testnet-spike.ts)`);
     return 2;
   }
-  const profile = resolveProfile(loadBundledProfile(opt("--profile") ?? DTC_KIT_PACK.profile));
+  let pack: ScenarioPack = DTC_KIT_PACK;
+  const packFile = opt("--pack");
+  if (packFile !== undefined) {
+    try {
+      pack = loadPack(packFile);
+    } catch (e) {
+      console.error((e as Error).message);
+      return 2;
+    }
+  }
+  const profile = resolveProfile(loadBundledProfile(opt("--profile") ?? pack.profile));
   let adapter: ChainAdapter;
   try {
     adapter = makeAdapter(opt("--adapter") ?? "sandbox-ledger", profile);
@@ -55,7 +67,7 @@ async function main(argv: string[]): Promise<number> {
   const include = many("--include");
   const exclude = many("--exclude");
   const testnetRun = target === "testnet-recorded" ? (JSON.parse(readFileSync(RECORDED_TESTNET_RUN, "utf8")) as RecordedTestnetRun) : undefined;
-  const report = await runPack({ pack: DTC_KIT_PACK, profile, adapter, target, ...(include.length ? { include } : {}), ...(exclude.length ? { exclude } : {}), ...(testnetRun ? { testnetRun } : {}) });
+  const report = await runPack({ pack, profile, adapter, target, ...(include.length ? { include } : {}), ...(exclude.length ? { exclude } : {}), ...(testnetRun ? { testnetRun } : {}) });
   console.log(report.disclaimer);
   console.log(`pack ${report.packId}@${report.packVersion}  profile ${report.profile}@${report.profileVersion}  adapter ${report.adapter}  target ${report.target}`);
   for (const r of report.results) {

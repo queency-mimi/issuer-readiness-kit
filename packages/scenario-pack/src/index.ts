@@ -65,6 +65,7 @@ export interface ScenarioPack {
 export const ID_PREFIXES = {
   "dtc-kit-readiness": "SC",
   "preflight-harness-dtc-wallet-readiness": "WR",
+  "token-invariants": "TI",
 } as const satisfies Record<string, string>;
 
 export function scenarioId(idPrefix: string, n: number): string {

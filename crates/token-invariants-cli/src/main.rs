@@ -2,7 +2,7 @@
 //! `token-invariants` command line (SPEC section 7).
 
 use clap::{Parser, Subcommand};
-use sik_token_invariants_spec::{catalogue, pack};
+use sik_token_invariants_spec::{catalogue, pack, scenario_pack};
 use std::process::ExitCode;
 
 const SCHEMA: &str = include_str!("../../../schemas/token-invariants/invariant-pack.schema.json");
@@ -34,6 +34,8 @@ enum Cmd {
         #[arg(long)]
         pack: String,
     },
+    /// Export the whole catalogue as one ScenarioPack (the kit's shared format) to stdout.
+    ExportScenarios,
     /// Check an exported pack file: parses, `contentHash` matches, ids exist in the catalogue.
     Validate { file: std::path::PathBuf },
     /// Print the invariant-pack JSON Schema.
@@ -83,6 +85,10 @@ fn run(cli: Cli) -> Result<(), String> {
         Cmd::Export { pack: p } => {
             let doc = pack::export(&p).map_err(|e| e.to_string())?;
             println!("{}", serde_json::to_string_pretty(&doc).map_err(|e| e.to_string())?);
+            Ok(())
+        }
+        Cmd::ExportScenarios => {
+            println!("{}", serde_json::to_string_pretty(&scenario_pack::scenario_pack()).map_err(|e| e.to_string())?);
             Ok(())
         }
         Cmd::Validate { file } => {

@@ -94,6 +94,7 @@ Demo only: testnet, unaudited, never holds keys.
 
 ```sh
 cargo run -p sik-token-invariants-cli -- list --pack sep41-core
+pnpm dtc:conformance run --pack fixtures/token-invariants/packs/token-invariants.pack.json
 bash scripts/token-invariants/mutants.sh   # 56 planted bugs, each must trip its named invariant
 bash scripts/token-invariants/census.sh --offline   # re-derive the mainnet census from fixtures
 ```
