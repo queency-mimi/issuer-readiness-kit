@@ -4,6 +4,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { AssetReport } from "../../../packages/irk/src/asset/inspect.ts";
 import type { ReceiveAnswer } from "../../../packages/irk/src/asset/receive.ts";
+import type { Source } from "../../../packages/irk/src/asset/report.ts";
 import { Button, Skeleton, StatusLabel } from "../ui/kit";
 
 const WORD = {
@@ -19,7 +20,12 @@ const summary = (answers: ReceiveAnswer[]): string => {
   return `${n("yes")} can receive, ${n("no")} cannot, ${n("unknown")} not checked`;
 };
 
-export function Wallets({ report }: { report: AssetReport }) {
+export interface Asked {
+  wallets: ReceiveAnswer[];
+  sources: Source[];
+}
+
+export function Wallets({ report, onAsked }: { report: AssetReport; onAsked: (asked: Asked | null) => void }) {
   const [text, setText] = useState("");
   const [state, setState] = useState<State>({ phase: "idle" });
   const latest = useRef(0);
@@ -28,10 +34,16 @@ export function Wallets({ report }: { report: AssetReport }) {
     e.preventDefault();
     const turn = ++latest.current;
     setState({ phase: "asking" });
+    onAsked(null);
     try {
-      const { checkReceivers, parseAddresses } = await import("../../../packages/irk/src/asset/receive.ts");
-      const answers = await checkReceivers({ ...report.asset, network: report.network, contractStatus: report.contract.status, addresses: parseAddresses(text) });
-      if (turn === latest.current) setState({ phase: "answered", answers });
+      const [{ checkReceivers, parseAddresses }, { recorder }] = await Promise.all([import("../../../packages/irk/src/asset/receive.ts"), import("../../../packages/irk/src/asset/report.ts")]);
+      // Answers about other people's accounts are not kept in a saved report, only their hashes.
+      const asked = recorder(globalThis.fetch.bind(globalThis), false);
+      const answers = await checkReceivers({ ...report.asset, network: report.network, contractStatus: report.contract.status, addresses: parseAddresses(text) }, asked.fetch);
+      if (turn === latest.current) {
+        setState({ phase: "answered", answers });
+        onAsked({ wallets: answers, sources: asked.sources });
+      }
     } catch (e) {
       if (turn === latest.current) setState({ phase: "failed", message: e instanceof Error ? e.message : String(e) });
     }

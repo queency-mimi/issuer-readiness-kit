@@ -2,9 +2,8 @@
 // The token invariants that can be observed on a live asset without writing anything: each is a simulation
 // of the asset's Stellar Asset Contract. The rest of sep41-core needs real transactions and is not checked.
 import { Asset, Networks, StrKey } from "@stellar/stellar-sdk";
-import { randomBytes } from "node:crypto";
 import type { MainnetTarget } from "./targets.ts";
-import type { Simulate, Simulated } from "./rpc.ts";
+import type { Simulate, Simulated } from "../asset/simulate.ts";
 
 export type ProbeStatus = "pass" | "fail" | "not-checked";
 
@@ -43,14 +42,21 @@ const NEEDS_A_WRITE: [string, string][] = [
   ["IV-S41-21", "Muxed destination credits the base address"],
 ];
 
-export const sacId = (t: Pick<MainnetTarget, "code" | "issuer">): string => new Asset(t.code, t.issuer).contractId(Networks.PUBLIC);
+type Probed = Pick<MainnetTarget, "code" | "issuer">;
+
+export const sacId = (t: Probed, passphrase: string = Networks.PUBLIC): string => new Asset(t.code, t.issuer).contractId(passphrase);
+
+/** The probes that can be answered by simulation alone; every other line needs a transaction or a supply. */
+export const READ_ONLY_PROBES: readonly string[] = Object.keys(TITLES);
+
+const randomContract = (): string => StrKey.encodeContract(crypto.getRandomValues(new Uint8Array(32)) as Parameters<typeof StrKey.encodeContract>[0]);
 
 const say = (s: Simulated) => (s.error ? `refused: ${s.error}` : `succeeded, value ${String(s.value)}`);
 
 /** `otherAccount` is any existing account that is not the issuer; it is only used as a simulation source. */
-export async function probeSac(target: MainnetTarget, otherAccount: string, simulate: Simulate): Promise<Probe[]> {
-  const token = sacId(target);
-  const [nobody, nobodyElse] = [StrKey.encodeContract(randomBytes(32)), StrKey.encodeContract(randomBytes(32))];
+export async function probeSac(target: Probed, otherAccount: string, simulate: Simulate, passphrase: string = Networks.PUBLIC): Promise<Probe[]> {
+  const token = sacId(target, passphrase);
+  const [nobody, nobodyElse] = [randomContract(), randomContract()];
   const call = (fn: string, args: unknown[] = []) => simulate(token, fn, args, otherAccount);
   const probe = (id: string, ok: boolean, detail: string, ledger: number): Probe => ({ id, title: TITLES[id]!, status: ok ? "pass" : "fail", detail, ledger });
 

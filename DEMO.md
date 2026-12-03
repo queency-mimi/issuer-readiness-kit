@@ -4,6 +4,16 @@ About five minutes. Everything below runs from a clean checkout with Node.js 22.
 
 The console is also hosted at <https://queency-mimi.github.io/issuer-readiness-kit/>. A one-minute recording of it: [`docs/media/demo.mp4`](docs/media/demo.mp4).
 
+## 0. Your own asset
+
+Open the [page](https://queency-mimi.github.io/issuer-readiness-kit/), paste `CODE:ISSUER`, press **Check**. Add a few wallet addresses, then **Save page**. The same from a terminal, on a testnet asset:
+
+```sh
+pnpm irk asset USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 --network testnet
+```
+
+The recording below predates this step.
+
 ## 1. One command
 
 ```sh

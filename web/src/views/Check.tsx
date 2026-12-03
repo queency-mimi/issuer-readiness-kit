@@ -2,16 +2,29 @@
 // Paste any classic asset: who its issuer says they are and what they can do to holders. Reads public data
 // from the browser. Nothing is signed, sent or stored.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import type { Answer, AssetReport, Level, Network, Power } from "../../../packages/irk/src/asset/inspect.ts";
+import type { Details } from "../../../packages/irk/src/asset/details.ts";
+import type { Answer, AssetReport, Network, Power } from "../../../packages/irk/src/asset/inspect.ts";
+import { keysDetail, keysWord } from "../../../packages/irk/src/asset/report.ts";
+import type { Source } from "../../../packages/irk/src/asset/report.ts";
 import { href } from "../route.ts";
 import { Button, EmptyState, PageHeader, ProvenanceChip, Skeleton, StatusLabel } from "../ui/kit";
+import { DetailPanels } from "./Details.tsx";
 import { Feedback } from "./Feedback.tsx";
-import { Wallets } from "./Wallets.tsx";
+import { Panel, Row } from "./panel.tsx";
+import { Save } from "./Save.tsx";
+import { Wallets, type Asked } from "./Wallets.tsx";
 
 // A third party's asset, offered only so the page can be tried. No affiliation.
 const EXAMPLE = "USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6";
 
-type State = { phase: "idle" } | { phase: "asking" } | { phase: "failed"; message: string } | { phase: "answered"; report: AssetReport };
+/** One reading, with the fetch that keeps adding to what was read. */
+interface Reading {
+  report: AssetReport;
+  fetch: typeof fetch;
+  sources: Source[];
+}
+
+type State = { phase: "idle" } | { phase: "asking" } | { phase: "failed"; message: string } | ({ phase: "answered" } & Reading);
 
 const WORD: Record<Answer, string> = { yes: "Yes", no: "No", unknown: "Unknown" };
 
@@ -21,26 +34,24 @@ const IDENTITY = {
   "not-checked": { status: "skipped", label: "Not checked" },
 } as const;
 
-const keysWord = (l: Level): string => (l.reach === "no" ? "No key can" : l.reach === "unknown" ? "Unknown" : l.oneKeyAlone ? "One key is enough" : "Needs several keys");
-
-const Row = ({ word, title, detail }: { word: string; title: string; detail: string }) => (
-  <li className="grid grid-cols-1 gap-x-4 gap-y-1 border-b border-line px-4 py-3 last:border-b-0 md:grid-cols-[10rem_minmax(0,1fr)]">
-    <p className="text-base font-semibold text-ink">{word}</p>
-    <div className="min-w-0">
-      <p className="text-sm font-medium text-ink">{title}</p>
-      <p className="mt-0.5 break-words text-sm text-ink-2">{detail}</p>
-    </div>
-  </li>
-);
-
-const Panel = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mt-6">
-    <h2 className="mb-2 text-base font-semibold text-ink">{title}</h2>
-    <div className="overflow-hidden rounded-md border border-line bg-surface">{children}</div>
-  </section>
-);
-
-function Report({ report }: { report: AssetReport }) {
+function Report({ reading }: { reading: Reading }) {
+  const { report } = reading;
+  const [details, setDetails] = useState<Details | null>(null);
+  const [asked, setAsked] = useState<Asked | null>(null);
+  useEffect(() => {
+    let current = true;
+    void import("../../../packages/irk/src/asset/details.ts")
+      .then(({ readDetails }) => readDetails(report, reading.fetch))
+      .then((d) => {
+        if (current) setDetails(d);
+      })
+      .catch(() => {
+        if (current) setDetails({ holders: null, behaviour: { status: "not-checked", reason: "This part of the reading did not complete. Check the asset again.", probes: [], notRead: 16 } });
+      });
+    return () => {
+      current = false;
+    };
+  }, [report, reading]);
   const identity = IDENTITY[report.identity.result];
   return (
     <>
@@ -72,7 +83,7 @@ function Report({ report }: { report: AssetReport }) {
       <Panel title="How many keys it takes">
         <ul role="list">
           {report.levels.map((l) => (
-            <Row key={l.level} word={keysWord(l)} title={l.allows} detail={`Needs signing weight ${l.needed}. The account has ${report.keys} ${report.keys === 1 ? "key" : "keys"}.`} />
+            <Row key={l.level} word={keysWord(l)} title={l.allows} detail={keysDetail(l, report.keys)} />
           ))}
         </ul>
       </Panel>
@@ -86,11 +97,12 @@ function Report({ report }: { report: AssetReport }) {
       )}
       {report.contract.status === "unknown" && <p className="mt-4 text-sm text-ink-2">The contract form of this asset could not be read, so another administrator cannot be ruled out.</p>}
 
-      {/* A new read starts the wallet list afresh: its answers belong to one asset. */}
-      <Wallets key={`${report.network}:${report.asset.code}:${report.asset.issuer}:${report.readAt}`} report={report} />
+      <DetailPanels details={details} />
+      <Wallets report={report} onAsked={setAsked} />
+      <Save body={details ? { asset: report, ...details, wallets: asked?.wallets ?? null, sources: [...reading.sources, ...(asked?.sources ?? [])] } : null} />
 
       <p className="mt-6 text-sm text-ink-3">
-        An observation from public data, with no affiliation, endorsement or certification. Not checked here yet: how particular wallet apps behave, how the token behaves, who holds it, whether past actions were approved, and any DTC-shaped requirement.
+        An observation from public data, with no affiliation, endorsement or certification. Not checked here: how particular wallet apps behave, behaviour that needs a transaction, holders at a past date, whether past actions were approved, and any DTC-shaped requirement.
       </p>
     </>
   );
@@ -107,9 +119,10 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
     setState({ phase: "asking" });
     try {
       // The Stellar SDK is large; it is only loaded when someone asks.
-      const { inspectAsset, parseAsset } = await import("../../../packages/irk/src/asset/inspect.ts");
-      const report = await inspectAsset({ ...parseAsset(input), network: on });
-      if (turn === latest.current) setState({ phase: "answered", report });
+      const [{ inspectAsset, parseAsset }, { recorder }] = await Promise.all([import("../../../packages/irk/src/asset/inspect.ts"), import("../../../packages/irk/src/asset/report.ts")]);
+      const kept = recorder(globalThis.fetch.bind(globalThis));
+      const report = await inspectAsset({ ...parseAsset(input), network: on }, kept.fetch);
+      if (turn === latest.current) setState({ phase: "answered", report, fetch: kept.fetch, sources: kept.sources });
     } catch (e) {
       // A browser reports a failed connection as a TypeError with an unhelpful message.
       const message = e instanceof TypeError ? "The network could not be reached. Check your connection and try again." : e instanceof Error ? e.message : String(e);
@@ -174,7 +187,8 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
             The asset could not be checked.
           </EmptyState>
         )}
-        {state.phase === "answered" && <Report report={state.report} />}
+        {/* A new reading starts every part afresh: answers belong to one asset at one time. */}
+        {state.phase === "answered" && <Report key={`${state.report.network}:${state.report.asset.code}:${state.report.asset.issuer}:${state.report.readAt}`} reading={state} />}
       </div>
       <Feedback />
     </>

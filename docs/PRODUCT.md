@@ -1,6 +1,6 @@
 # Product: readiness report for your own token
 
-Status: **defined 2026-12-03; M21 and M22 built.** Demand is untested: no issuer, customer or partner uses the kit.
+Status: **defined 2026-12-03; M21 to M24 built, released as 0.2.0.** Demand is untested: no issuer, customer or partner uses the kit.
 
 ## Decisions
 
@@ -25,7 +25,7 @@ No account, no keys, no wallet connection. Nothing is signed or sent to the netw
 | What can the issuer do? | Authorisation, revocation, clawback and immutability flags; signers and thresholds, including whether one key can act alone | Whether each past action was approved |
 | Can these wallets receive it? | For addresses the user enters: accounts from their ledger entry, contracts by simulation, with the reason for a refusal | Behaviour of any particular wallet app |
 | Does the token behave? | The read-only SEP-41 probes the kit already runs | Every property that needs a transaction |
-| Who holds it? | Holder totals and concentration **now**, compared with the reported supply, with anything outside the count named | Holders at a past record date |
+| Who holds it? | Holder totals and concentration **now**; the listed balances compared with Horizon's total, with supply outside accounts named | Holders at a past record date |
 | DTC-shaped readiness | Nothing | All rows |
 
 Each line says **pass**, **fail** or **not checked**. Not checked is never shown as a pass.
@@ -53,8 +53,8 @@ The page comes first, so a stranger can use it early and say what is missing. Re
 |---|---|---|---|---|
 | M21 | The page: identity and issuer powers | M | paste an asset and read both, on the deployed site; works at 375 px; plain errors for a wrong or missing asset | built |
 | M22 | Wallet checks | M | a list of addresses gets an answer each | built |
-| M23 | Behaviour probes and holders now | M | the read-only probes run; holder totals reconcile to supply or say why not | planned |
-| M24 | Saved report, release, first users | M | download a sealed report that `irk verify` checks; released as 0.2.0; tried on assets the project did not set up; a way to send feedback; outreach drafts ready for the owner | planned |
+| M23 | Behaviour probes and holders now | M | the read-only probes run; holder totals reconcile to supply or say why not | built |
+| M24 | Saved report, release, first users | M | download a sealed report that `irk verify` checks; released as 0.2.0; tried on assets the project did not set up; a way to send feedback; outreach drafts ready for the owner | built |
 
 Bundling the TOML reader and the Stellar SDK for the browser works. Issuer sites that block other origins or bots read as not checked.
 

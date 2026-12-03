@@ -9,7 +9,7 @@ pnpm web:build    # typecheck and build to web/dist (static files, any host)
 
 | View | Shows |
 |---|---|
-| Check an asset | For any `CODE:ISSUER`: whether its website lists it, what the issuer can do, how many keys that takes, and whether addresses you enter can receive it. `#/check/<network>/<CODE:ISSUER>` links to a result |
+| Check an asset | For any `CODE:ISSUER`: whether its website lists it, what the issuer can do, how many keys that takes, whether addresses you enter can receive it, six behaviour probes, holders now, and a saved report. `#/check/<network>/<CODE:ISSUER>` links to a result |
 | Overview (sample report) | Passed, failed and not checked, per question |
 | Wallets, Token behaviour, Controls, Record date, DTC requirements | Every line of that section with its evidence file |
 | Evidence pack | Discrepancies, evidence file hashes, downloads, and a seal check run in the browser |
@@ -19,7 +19,9 @@ The asset check sends `GET` requests to Horizon, one `getLedgerEntries` request 
 `stellar.toml` from the home domain the issuer account names (only a plain public host name). Its logic is in
 `packages/irk/src/asset/inspect.ts`. The wallet check (`receive.ts` beside it) reads each account from
 Horizon, and for a contract address reads its ledger entry and simulates a transfer. The address list is kept
-out of the link and not stored. Nothing is signed, sent or stored.
+out of the link and not stored. Behaviour (`behaviour.ts`) simulates the read-only probes; holders
+(`holders.ts`) pages through Horizon and keeps totals only; the saved report (`report.ts`) is built and
+sealed in the browser. Nothing is signed, sent or stored.
 
 Everything except the asset check and the live tab is bundled at build time from `fixtures/packs/*/pack.json`, so it works
 without a network and shows what `pnpm irk readiness` wrote. Rebuild after regenerating a pack.

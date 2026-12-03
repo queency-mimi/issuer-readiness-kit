@@ -1,6 +1,6 @@
 {
   "name": "@sik/issuer-readiness-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Issuer readiness kit for tokenized assets on Stellar: wallet receive checks, token invariants, maker-checker controls, record-date holder snapshots, DTC-shaped readiness reports.",

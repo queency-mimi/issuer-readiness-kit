@@ -6,7 +6,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node >= 22.18](https://img.shields.io/badge/node-%3E%3D22.18-339933.svg)
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
-![Status: 0.1.0, unaudited](https://img.shields.io/badge/status-0.1.0%2C%20unaudited-lightgrey.svg)
+![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
 The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and auditors of tokenized assets on Stellar. It walks one token through five questions and records the answer to each as evidence that can be re-checked:
 
@@ -19,13 +19,13 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 | 5 | How ready is the setup against DTC-shaped requirements, row by row? | dtc-kit |
 
 > [!IMPORTANT]
-> **0.1.0, unaudited.** Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
+> **0.2.0, unaudited.** Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
 
 ![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
 
-**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, and which wallets can receive it. No account or wallet.
+**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, which wallets can receive it, how it behaves and who holds it now; then save the report. No account or wallet.
 
-**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
+**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.2.0.md)
 
 ## Try it
 
@@ -35,9 +35,10 @@ Node.js 22.18 or later and pnpm. No keys, no accounts, no Rust needed for this p
 pnpm install
 pnpm irk readiness   # writes out/readiness/demo/pack.{json,html}; exit 1 means it found failures
 pnpm web             # the console
+pnpm irk asset USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 --network testnet
 ```
 
-The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, the web page answers the first questions only (identity, issuer powers and which wallets can receive it); **a full evidence pack for your own token is not supported yet** ([plan](docs/PRODUCT.md)).
+The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, use the web page or `pnpm irk asset CODE:ISSUER`; it answers what public data can ([scope](docs/PRODUCT.md)). **The five-question evidence pack does not cover your own token.**
 
 ## Status
 
@@ -203,7 +204,7 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 ## Documentation
 
 - [`DEMO.md`](DEMO.md) and [`PITCH.md`](PITCH.md)
-- [`docs/releases/0.1.0.md`](docs/releases/0.1.0.md): release notes
+- [`docs/releases/`](docs/releases/): release notes
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/README.md`](docs/README.md): documentation index
 - [`docs/GATES.md`](docs/GATES.md): what the kit never claims or does, including testnet-only writes

@@ -3,15 +3,9 @@ import { useState } from "react";
 import { canonicalBytes, sha256Prefixed } from "@sik/canonical";
 import { renderHtml } from "../../../packages/irk/src/pack/html.ts";
 import { SECTION_NAMES, type EvidencePack } from "../data.ts";
+import { download } from "../download.ts";
 import { Button, DataTable, Hash, PageHeader, ProvenanceChip, StatusLabel, StatusTable } from "../ui/kit";
 import { Banner, provenanceOf } from "./shared.tsx";
-
-function download(name: string, type: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: name });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 export function PackView({ pack }: { pack: EvidencePack }) {
   const [sealed, setSealed] = useState<{ pack: string; ok: boolean }>();

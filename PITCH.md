@@ -28,7 +28,7 @@ Issuers preparing a token, transfer agents who must keep records about it, and a
 
 ## Where it stands
 
-Working on a testnet demo token, plus read-only observations of three public mainnet assets. It cannot yet be pointed at an arbitrary token, nothing is audited, and there is no hosted evidence service. Details: [release notes](docs/releases/0.1.0.md). Next steps: [`MILESTONES.md`](MILESTONES.md), part 2.
+Any classic asset can be checked from public data in a web page, with a saved report. The full five-question evidence pack still covers only a testnet demo token and three read-only mainnet observations. No issuer has tried it, nothing is audited, and there is no hosted evidence service. Details: [release notes](docs/releases/0.2.0.md). Next steps: [`MILESTONES.md`](MILESTONES.md), part 2.
 
 ## The ask
 

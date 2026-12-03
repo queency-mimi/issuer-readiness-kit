@@ -84,8 +84,8 @@ The MVP ran on tokens the project chose. These make it usable on an issuer's own
 |---|---|---|---|
 | M21 | Web page: identity and issuer powers for any `CODE:ISSUER` | M | done: [live](https://queency-mimi.github.io/issuer-readiness-kit/); logic in `packages/irk/src/asset/`, 15 tests; tried on BENJI, USDY, CETES |
 | M22 | Wallet checks for a list of addresses | M | done: accounts answered from their ledger entry, contract addresses by simulation; 14 tests; matches the 9 recorded mainnet answers. Wallet apps themselves are not checked |
-| M23 | Read-only behaviour probes and holder totals | M | planned |
-| M24 | Sealed downloadable report, release 0.2.0, first users | M | planned |
+| M23 | Read-only behaviour probes and holder totals | M | done: six probes by simulation; supply by place and concentration without naming holders; the list is not read above 5000 holder accounts |
+| M24 | Sealed downloadable report, release 0.2.0, first users | M | done: page and JSON under one hash, `irk asset` and `irk verify`; [release notes](docs/releases/0.2.0.md); feedback link; outreach drafts given to the owner, none sent. **No user yet** |
 
 ## Part 2: After the MVP
 
