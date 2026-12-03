@@ -2,7 +2,7 @@
 
 About five minutes. Everything below runs from a clean checkout with Node.js 22.18 or later and pnpm 10.22.0. No keys, no accounts. Steps 1 to 3 need no network after install; step 4 reads Stellar testnet. **DTC-shaped, not DTC-certified.** Not an audit, not legal advice.
 
-A one-minute recording of the console part: [`docs/media/demo.mp4`](docs/media/demo.mp4).
+The console is also hosted at <https://queency-mimi.github.io/issuer-readiness-kit/>. A one-minute recording of it: [`docs/media/demo.mp4`](docs/media/demo.mp4).
 
 ## 1. One command
 

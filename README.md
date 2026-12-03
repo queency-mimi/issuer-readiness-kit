@@ -23,7 +23,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 ![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
 
-[Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
+**[Open the console](https://queency-mimi.github.io/issuer-readiness-kit/)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
 
 ## Try it
 
