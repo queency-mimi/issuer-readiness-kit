@@ -64,6 +64,7 @@ pub fn ingest(
             ));
         }
     }
+    index.set_network(lake.network)?;
     let t0 = Instant::now();
     let workers = workers.max(1);
     let next = Arc::new(AtomicU32::new(from));

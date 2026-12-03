@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
+    "@sik/canonical": "workspace:*",
     "@sik/dtc-kit-core": "workspace:*",
     "@sik/dtc-kit-profile-spec": "workspace:*",
     "ajv": "^8.20.0",

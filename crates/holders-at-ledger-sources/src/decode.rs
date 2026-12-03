@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Native decoding of lake objects (HAL-009): zstd -> `LedgerCloseMetaBatch`
-//! -> ordered ledger-entry changes, with `stellar-xdr` =28.0.0 (the version
-//! soroban-env 29.0.x pins; it reads LedgerCloseMeta V0/V1/V2 and
-//! TransactionMeta V0-V4, i.e. protocols up to 29).
+//! -> ordered ledger-entry changes, with `stellar-xdr` =30.0.0 (it reads
+//! LedgerCloseMeta V0/V1/V2 and TransactionMeta V0-V4; checked on recorded
+//! protocol-23..29 pubnet ledgers and live protocol-30 testnet ledgers).
 //!
 //! Apply order inside one ledger (SPEC 5.8 and 14.1):
 //! 1. fee processing of every transaction (core charges all fees first);

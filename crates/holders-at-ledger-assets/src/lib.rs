@@ -375,22 +375,77 @@ impl HolderResolver for SacContractResolver {
     }
 }
 
-/// SEP-41 / SEP-57 custom tokens need token profiles (HAL-017); still a stub.
-#[derive(Debug, Default)]
-pub struct Sep41ContractResolver;
+/// Balance entry of an OpenZeppelin `stellar-tokens` contract: key `Vec[Symbol("Balance"), Address]`, value
+/// `i128`. Returns the holder and its balance (`None` for a removed entry); other keys give `None`.
+pub fn token_balance(key_b64: &str, val_b64: &str) -> Result<Option<(String, Option<Amount>)>> {
+    let bad = |m: String| HalError::new(ErrorCode::XdrDecode, m);
+    let key = ScVal::from_xdr_base64(key_b64, Limits::none()).map_err(|e| bad(format!("token key: {e}")))?;
+    let ScVal::Vec(Some(v)) = key else { return Ok(None) };
+    let (Some(ScVal::Symbol(s)), Some(ScVal::Address(addr)), 2) = (v.first(), v.get(1), v.len()) else { return Ok(None) };
+    if s.0.as_slice() != b"Balance" {
+        return Ok(None);
+    }
+    if val_b64.is_empty() {
+        return Ok(Some((addr.to_string(), None)));
+    }
+    let val = ScVal::from_xdr_base64(val_b64, Limits::none()).map_err(|e| bad(format!("token balance: {e}")))?;
+    let ScVal::I128(parts) = val else { return Err(bad("token balance is not an i128".into())) };
+    let n = (i128::from(parts.hi) << 64) | i128::from(parts.lo);
+    let a = u128::try_from(n).map_err(|_| HalError::new(ErrorCode::NegativeBalance, format!("token balance {n}")))?;
+    Ok(Some((addr.to_string(), Some(Amount(a)))))
+}
+
+/// HAL-017, first profile: balances held in the storage of an OpenZeppelin `stellar-tokens` contract
+/// (v0.7 layout). `G` and `C` addresses are both holders.
+#[derive(Debug)]
+pub struct Sep41ContractResolver {
+    pub contract_id: String,
+    book: Book,
+}
+
+impl Sep41ContractResolver {
+    pub fn new(contract_id: &str) -> Self {
+        Self { contract_id: contract_id.to_string(), book: Book::new() }
+    }
+}
 
 impl HolderResolver for Sep41ContractResolver {
     fn class(&self) -> ResolverClass {
         ResolverClass::Sep41Contract
     }
     fn seed(&mut self, _row: &BaselineRow) -> Result<()> {
-        todo!("HAL-017")
+        // There is no baseline format for custom tokens; the snapshot needs the token's whole history.
+        Ok(())
     }
-    fn apply(&mut self, _change: &EntryChange) -> Result<()> {
-        todo!("HAL-017")
+    fn apply(&mut self, c: &EntryChange) -> Result<()> {
+        let Entry::ContractData { contract_id, key_xdr, val_xdr, .. } = &c.entry else { return Ok(()) };
+        if *contract_id != self.contract_id || c.kind == ChangeKind::State {
+            return Ok(());
+        }
+        let val = if c.kind == ChangeKind::Removed { "" } else { val_xdr.as_str() };
+        if let Some((address, amount)) = token_balance(key_xdr, val)? {
+            match amount {
+                Some(balance) => {
+                    let holder_type = if address.starts_with('C') { HolderType::Contract } else { HolderType::Account };
+                    let holder = Holder {
+                        address: address.clone(),
+                        holder_type,
+                        balance,
+                        trustline_flags: None,
+                        claimants: None,
+                        pool_total_shares: None,
+                    };
+                    self.book.insert(address, holder);
+                }
+                None => {
+                    self.book.remove(&address);
+                }
+            }
+        }
+        Ok(())
     }
     fn finish(self: Box<Self>) -> Result<Vec<Holder>> {
-        todo!("HAL-017")
+        Ok(finish_book(self.book))
     }
 }
 
@@ -428,7 +483,7 @@ pub fn resolvers_for(asset: &AssetId, sac_id: Option<&str>) -> Vec<Box<dyn Holde
                 ResolverClass::ClaimableBalance => Box::new(ClaimableBalanceResolver::new(&canonical)),
                 ResolverClass::LiquidityPoolReserve => Box::new(LiquidityPoolReserveResolver::new(&canonical)),
                 ResolverClass::SacContract => Box::new(SacContractResolver::new(sac_id.unwrap_or(""))),
-                ResolverClass::Sep41Contract => Box::new(Sep41ContractResolver),
+                ResolverClass::Sep41Contract => Box::new(Sep41ContractResolver::new(&canonical)),
             }
         })
         .collect()
@@ -546,6 +601,32 @@ mod tests {
         r.apply(&mk(ChangeKind::Created, &vb)).unwrap();
         r.apply(&mk(ChangeKind::Removed, "")).unwrap();
         assert!(r.finish().unwrap().is_empty());
+    }
+
+    #[test]
+    fn contract_token_balances_cover_accounts_and_contracts() {
+        use stellar_xdr::{Int128Parts, ScSymbol, ScVec, WriteXdr};
+        let key = |a: &str| {
+            let addr: stellar_xdr::ScAddress = a.parse().unwrap();
+            let sym = ScVal::Symbol(ScSymbol("Balance".try_into().unwrap()));
+            ScVal::Vec(Some(ScVec(vec![sym, ScVal::Address(addr)].try_into().unwrap()))).to_xdr_base64(Limits::none()).unwrap()
+        };
+        let val = |n: u64| ScVal::I128(Int128Parts { hi: 0, lo: n }).to_xdr_base64(Limits::none()).unwrap();
+        let change = |kind, a: &str, v: String| EntryChange {
+            ledger_sequence: 1,
+            ordinal: 0,
+            kind,
+            entry: Entry::ContractData { contract_id: C0.into(), key_xdr: key(a), val_xdr: v, persistent: true },
+        };
+        let mut r = Box::new(Sep41ContractResolver::new(C0));
+        r.apply(&change(ChangeKind::Created, G0, val(5))).unwrap();
+        r.apply(&change(ChangeKind::Created, C0, val(7))).unwrap();
+        r.apply(&change(ChangeKind::Updated, G0, val(0))).unwrap();
+        let got = r.finish().unwrap();
+        assert_eq!(got.len(), 1, "a zero balance is not a holder");
+        assert_eq!((got[0].address.as_str(), got[0].holder_type, got[0].balance), (C0, HolderType::Contract, Amount(7)));
+        // A SAC-shaped (map) value under the same key is not silently read as a token balance.
+        assert!(token_balance(&key(G0), &ScVal::Bool(true).to_xdr_base64(Limits::none()).unwrap()).is_err());
     }
 
     #[test]

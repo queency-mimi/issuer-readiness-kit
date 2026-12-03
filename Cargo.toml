@@ -37,9 +37,9 @@ sha2 = "0.10"
 hex = "0.4"
 thiserror = "2"
 clap = { version = "4", features = ["derive"] }
-# =28.0.0 is what soroban-env 29.0.x pins (protocol 29); both holders-at-ledger and the
-# token-invariants census already use it.
-stellar-xdr = { version = "=28.0.0", default-features = false, features = ["std", "base64", "serde"] }
+# =30.0.0 decodes protocol 30 (testnet since late 2026) and the older ledgers pubnet recordings hold
+# (the golden tests over them are unchanged). soroban-env keeps its own pinned version beside it.
+stellar-xdr = { version = "=30.0.0", default-features = false, features = ["std", "base64", "serde"] }
 jsonschema = { version = "0.30", default-features = false }
 zstd = { version = "=0.13.4", default-features = false }
 ureq = { version = "2", default-features = false, features = ["tls", "json"] }
@@ -47,7 +47,7 @@ redb = "2.6"
 base64 = "0.22"
 # token-invariants: the Stellar CLI 25.2.0 contract template pins soroban-sdk 25
 # (docs/token-invariants/SPEC.md section 1). Its soroban stack uses stellar-xdr 25, which
-# coexists with the 28.0.0 above (different semver-major).
+# coexists with the 30.0.0 above (different semver-major).
 soroban-sdk = "25"
 proptest = "1"
 
@@ -66,7 +66,7 @@ overflow-checks = true
 
 # holders-at-ledger: decoding real ledgers in unoptimised code is ~10x slower; optimise the
 # heavy dependencies in dev/test builds so `cargo test` over the lake slice stays quick.
-[profile.dev.package."stellar-xdr@28.0.0"]
+[profile.dev.package."stellar-xdr@30.0.0"]
 opt-level = 2
 [profile.dev.package.redb]
 opt-level = 2

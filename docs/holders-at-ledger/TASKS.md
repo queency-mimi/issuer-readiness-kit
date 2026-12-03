@@ -91,12 +91,12 @@ Status: DONE(2026-11-03, SAC id derivation matches `stellar contract id asset` f
 ### HAL-017 SEP-41/SEP-57 token profiles (storage and events)
 Deps: HAL-009, HAL-016. Size L. Touches: `crates/assets`, `fixtures/tokens/`, SPEC 5.6.
 Acceptance: profile registry (TOML or JSON, in repo) describing key/value shapes; shipped profiles for OZ `stellar-tokens` v0.7/v0.8 `Balance(Address)` and the soroban-sdk token example; event derivation handling single-value and map data formats and `to_muxed_id`; if both storage and events are available both are computed and any disagreement fails RC-03; token without a profile and without conforming events -> `E_UNSUPPORTED_ASSET_CLASS`. Fixture contracts come from `projects/token-invariants` outputs by value copy only if licence-compatible (own code), recorded in provenance.
-Status: TODO. Test: `cargo test -p sik-holders-at-ledger-assets sep41`.
+Status: IN-PROGRESS(2026-12-03, OZ `stellar-tokens` v0.7 `Balance(Address)` storage profile, hard-coded, tested in `crates/holders-at-ledger-state/tests/token.rs`. Not done: profile registry file, v0.8 and soroban-sdk example profiles, per-holder event derivation). Test: `cargo test -p sik-holders-at-ledger-assets sep41`.
 
 ### HAL-018 Asset classification (SAC vs custom, canonicalisation)
 Deps: HAL-009. Size M. Touches: `crates/assets`, `crates/core`.
 Acceptance: for a `C...` input, read the contract instance entry at N: executable `StellarAsset` -> recover the underlying asset (from instance storage `METADATA`/asset info) and canonicalise to `CODE:ISSUER`/`native`; Wasm executable -> custom token (profile lookup, read `decimals()` from storage or via profile); unknown -> `E_UNSUPPORTED_ASSET_CLASS`. Tests with recorded entries for one SAC, one native SAC, one custom token.
-Status: TODO. Test: `cargo test -p sik-holders-at-ledger-assets classify`.
+Status: IN-PROGRESS(2026-12-03, instance executable inspected at N: SAC refused with a pointer to `CODE:ISSUER`, Wasm read as a token with `decimals` from storage. Not done: canonicalising a SAC id to its asset). Test: `cargo test -p sik-holders-at-ledger-assets classify`.
 
 ### HAL-019 End-to-end `snapshot` (offline fixture)
 Deps: HAL-006, HAL-007, HAL-009, HAL-013. Size L. Touches: `crates/cli`, `crates/reconcile`.
@@ -116,7 +116,7 @@ Status: DONE(2026-11-04, RC-03 from CAP-67 `mint`/`burn`/`clawback` events of th
 ### HAL-022 Contract total supply reference (RC-04)
 Deps: HAL-017. Size M. Touches: `crates/assets`, `crates/reconcile`.
 Acceptance: read the token's supply from profile-defined storage at N (OZ `TotalSupply` extension key; SEP-57 `total_supply`); `referenceMethod = contract_total_supply`; skipped (not failed) when the token has none; test with a token whose supply drifts from the sum of balances -> `mismatch` with the correct signed delta.
-Status: TODO. Test: `cargo test -p sik-holders-at-ledger-reconcile contract_supply`.
+Status: IN-PROGRESS(2026-12-03, OZ `TotalSupply` read at N, `contract_total_supply`, drift gives `mismatch` with the signed delta. Not done: SEP-57 `total_supply` of other layouts). Test: `cargo test -p sik-holders-at-ledger-reconcile contract_supply`.
 
 ### HAL-023 External current-supply cross-check (RC-05)
 Deps: HAL-004 (HTTP trait). Size S. Touches: `crates/reconcile` or `crates/time` client module.
@@ -161,7 +161,7 @@ Status: TODO. Test: `cargo test -p sik-holders-at-ledger-sources parallel`.
 ### HAL-031 Testnet support
 Deps: HAL-008. Size M. Touches: `crates/core`, `crates/sources`, `crates/time`.
 Acceptance: document the testnet lake layout (date-prefixed `ledgers/testnet/<date>/` observed 2026-10-31; no root `.config.json`) from listings, implement `--network testnet` for resolve-time (Stellar Expert `testnet` path works) and lake access, and note that testnet resets change sequence numbers (2026-01-01 -> 246457 on 2026-10-31).
-Status: TODO. Test: `cargo test --workspace testnet`.
+Status: IN-PROGRESS(2026-12-03, `--network testnet` for `index`, `lake-head` and snapshots; the network is stored in the index. Not done: `resolve-time`). Test: `cargo test --workspace testnet`.
 
 ### HAL-032 SEP-57 frozen-token exposure (schema minor)
 Deps: HAL-017. Size M. Touches: schema, SPEC 5.6.

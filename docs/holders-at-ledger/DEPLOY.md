@@ -36,7 +36,7 @@ Today every crate has `publish = false` (workspace `Cargo.toml`) and version `0.
 2. Run `cargo deny check licenses` (HAL-035) and add `NOTICE` / `docs/THIRD_PARTY.md` entries for bundled licences.
 3. Publish in dependency order: `sik-holders-at-ledger-core`, `-time`, `-sources`, `-assets`, `-reconcile`, `-state`, `-cli` (`cargo publish -p <name>`). Crate names are free on crates.io as far as checked [U: re-check right before publishing].
 4. Release binaries: `cargo build --release -p sik-holders-at-ledger-cli` for linux-x86_64, linux-aarch64, macOS (aarch64, x86_64), Windows; attach to a GitHub release with SHA-256 sums. `rust-toolchain.toml` pins 1.97.1.
-5. Pin `stellar-xdr = "=28.0.0"` stays until a protocol-30 decoder is tested on protocol-30 ledgers (soroban-env 29 pins it; SOURCES S-XDR-1).
+5. `stellar-xdr = "=30.0.0"`: re-run `fork-test/` after any change of it, because soroban-sdk 29 reads the export with 28.
 
 ## 3. JSON-RPC server (optional hosted read-only service)
 

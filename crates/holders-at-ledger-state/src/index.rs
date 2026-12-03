@@ -20,6 +20,7 @@
 //! stored hash of the ledger before it, so the indexed range is a hash chain.
 
 use hal_core::error::{ErrorCode, HalError, Result};
+use hal_core::lake::{LakeNetwork, PUBNET, TESTNET};
 use hal_sources::decode::{entry_xdr, key_xdr, DecodedLedger, LedgerInfo, RawKind};
 use redb::{Database, ReadableTable, ReadableTableMetadata, TableDefinition};
 use std::collections::HashMap;
@@ -194,6 +195,29 @@ impl StateIndex {
         let r = self.db.begin_read().map_err(db_err)?;
         let t = r.open_table(META).map_err(db_err)?;
         Ok(t.get(k).map_err(db_err)?.map(|g| g.value()))
+    }
+
+    /// The network the indexed ledgers come from (pubnet for indexes built before this was recorded).
+    pub fn network(&self) -> Result<LakeNetwork> {
+        Ok(if self.meta("network")? == Some(1) { TESTNET } else { PUBNET })
+    }
+
+    /// Record the network before the first ledger; an index never mixes two.
+    pub fn set_network(&self, network: LakeNetwork) -> Result<()> {
+        if self.range()?.is_some() {
+            let have = self.network()?;
+            return if have == network {
+                Ok(())
+            } else {
+                Err(HalError::new(ErrorCode::InvalidArgument, format!("index holds {} ledgers, not {}", have.name, network.name)))
+            };
+        }
+        let w = self.db.begin_write().map_err(db_err)?;
+        {
+            let mut m = w.open_table(META).map_err(db_err)?;
+            m.insert("network", u64::from(network == TESTNET)).map_err(db_err)?;
+        }
+        w.commit().map_err(db_err)
     }
 
     /// `(first, last)` indexed ledgers, `None` when empty.

@@ -12,6 +12,10 @@
 //!    was created inside the window (its baseline record is "absent"): then no
 //!    entry of the asset can predate the window. Otherwise every class is
 //!    recorded as excluded and the snapshot is `unreconciled`.
+//! 6. A custom token `C...` (OpenZeppelin `stellar-tokens` layout, HAL-017 first profile): holders are its
+//!    `Balance` entries (archived ones included: the holder can restore them). Completeness is proven when
+//!    the contract instance was created inside the window. RC-04 compares the holders with the token's own
+//!    `TotalSupply`; RC-03 compares them with its `mint` / `burn` / `clawback` events.
 //! 5. RC-03 `event_delta`: baseline sum + net CAP-67 `mint - burn - clawback`
 //!    emitted by the asset's SAC over `[first, N]`, read from the (cached) lake.
 
@@ -28,7 +32,7 @@ use hal_sources::{BaselineRow, BaselineSource, ChangeKind, CsvBaseline, EntryCha
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 use std::str::FromStr;
-use stellar_xdr::{ContractId, LedgerEntryData, LedgerKey, ScVal};
+use stellar_xdr::{ContractExecutable, ContractId, LedgerEntryData, LedgerKey, ScVal};
 
 pub struct SnapshotRequest<'a> {
     pub asset: AssetId,
@@ -205,10 +209,59 @@ impl EventDeltas {
     }
 }
 
+/// What the snapshot needs from a custom token's instance entry at the requested ledger.
+struct Token {
+    decimals: u32,
+    total_supply: i128,
+}
+
+fn unsupported(why: impl Into<String>) -> HalError {
+    HalError::new(ErrorCode::UnsupportedAssetClass, why.into())
+}
+
+/// Read an OpenZeppelin-layout token instance (`Meta`, `TotalSupply`); anything else is unsupported.
+fn token_instance(index: &StateIndex, contract_id: &str, at: u32) -> Result<Token> {
+    let key = crate::fork::instance_key(contract_id)?;
+    let entry = match query::resolve_opts(index, std::slice::from_ref(&key), at, None, false)?.into_iter().next() {
+        Some(At::Entry { entry, .. }) => entry,
+        _ => return Err(unsupported(format!("{contract_id} has no contract instance at ledger {at} in this index"))),
+    };
+    let LedgerEntryData::ContractData(data) = &entry.data else { return Err(unsupported("instance key is not contract data")) };
+    let ScVal::ContractInstance(instance) = &data.val else { return Err(unsupported("not a contract instance")) };
+    if matches!(instance.executable, ContractExecutable::StellarAsset) {
+        return Err(unsupported("this is a Stellar Asset Contract: pass the asset as CODE:ISSUER (HAL-018)"));
+    }
+    let named = |key: &ScVal, name: &str| matches!(key, ScVal::Vec(Some(v)) if v.len() == 1 && matches!(&v[0], ScVal::Symbol(s) if s.0.as_slice() == name.as_bytes()));
+    let get = |name: &str| instance.storage.as_ref().and_then(|m| m.iter().find(|e| named(&e.key, name))).map(|e| &e.val);
+    let decimals = match get("Meta") {
+        Some(ScVal::Map(Some(m))) => m.iter().find_map(|e| match (&e.key, &e.val) {
+            (ScVal::Symbol(k), ScVal::U32(d)) if k.0.as_slice() == b"decimals" => Some(*d),
+            _ => None,
+        }),
+        _ => None,
+    };
+    let total_supply = match get("TotalSupply") {
+        Some(ScVal::I128(p)) => Some(i128_of(p)),
+        _ => None,
+    };
+    match (decimals, total_supply) {
+        (Some(decimals), Some(total_supply)) => Ok(Token { decimals, total_supply }),
+        _ => Err(unsupported("no token profile matches: only the OpenZeppelin stellar-tokens storage layout is read (HAL-017)")),
+    }
+}
+
+/// The key was absent before the first indexed ledger, so it was created inside the window.
+fn created_in_window(index: &StateIndex, k: &LedgerKey) -> Result<bool> {
+    let (first, _) = index.range()?.unwrap_or((0, 0));
+    Ok(matches!(index.history(k)?.first(), Some((l, Resolved::Absent)) if *l == first - 1))
+}
+
 /// Everything about one request that does not need the shared key lists or events.
 struct Plan<'a> {
     req: &'a SnapshotRequest<'a>,
+    /// The contract whose storage and supply events are read: the asset's SAC, or the custom token itself.
     sac: String,
+    token: Option<Token>,
     canonical: String,
     issuer: Option<String>,
     rows: Vec<BaselineRow>,
@@ -230,21 +283,27 @@ fn plan<'a>(index: &StateIndex, req: &'a SnapshotRequest<'a>, first: u32, last: 
             format!("ledger {} outside the index window [{}, {last}]", req.at, first - 1),
         ));
     }
-    let (issuer, xdr_asset) = match &req.asset {
-        AssetId::Classic { issuer, .. } => (Some(issuer.clone()), decode::asset_from_canonical(&req.asset.canonical())?),
-        AssetId::Native => (None, stellar_xdr::Asset::Native),
-        AssetId::Contract { .. } => {
-            return Err(HalError::new(ErrorCode::UnsupportedAssetClass, "contract tokens need token profiles (HAL-017/018)"));
+    let passphrase = index.network()?.passphrase;
+    let (issuer, sac, token) = match &req.asset {
+        AssetId::Classic { issuer, .. } => {
+            (Some(issuer.clone()), sac_contract_id(&decode::asset_from_canonical(&req.asset.canonical())?, passphrase), None)
+        }
+        AssetId::Native => (None, sac_contract_id(&stellar_xdr::Asset::Native, passphrase), None),
+        AssetId::Contract { contract_id } => {
+            if req.baseline.is_some() {
+                return Err(unsupported("there is no baseline format for custom tokens: index from before the contract was deployed"));
+            }
+            (None, contract_id.clone(), Some(token_instance(index, contract_id, req.at)?))
         }
     };
-    let sac = sac_contract_id(&xdr_asset, hal_core::PUBNET_PASSPHRASE);
     let canonical = req.asset.canonical();
     let mut rows = Vec::new();
     let mut baseline_sum: i128 = 0;
     let mut excluded: Vec<(HolderType, String)> = Vec::new();
-    let proven_new = match &issuer {
-        Some(i) => issuer_created_in_window(index, i)?,
-        None => false,
+    let proven_new = match (&issuer, &token) {
+        (Some(i), _) => issuer_created_in_window(index, i)?,
+        (None, Some(_)) => created_in_window(index, &crate::fork::instance_key(&sac)?)?,
+        (None, None) => false,
     };
     let baseline_desc = match req.baseline {
         Some(b) => {
@@ -265,7 +324,12 @@ fn plan<'a>(index: &StateIndex, req: &'a SnapshotRequest<'a>, first: u32, last: 
             json!({"source": b.meta().source, "asOfLedger": b.meta().as_of_ledger, "rows": rows.len()})
         }
         None if proven_new => {
-            json!({"source": "none", "assertedEmptyBefore": first, "proof": "issuer account created inside the index window"})
+            let proof = if token.is_some() {
+                "token contract created inside the index window"
+            } else {
+                "issuer account created inside the index window"
+            };
+            json!({"source": "none", "assertedEmptyBefore": first, "proof": proof})
         }
         None if req.asserted_new => {
             json!({"source": "none", "assertedEmptyBefore": first, "proof": "asserted by the caller (--assert-new), not proven"})
@@ -278,7 +342,7 @@ fn plan<'a>(index: &StateIndex, req: &'a SnapshotRequest<'a>, first: u32, last: 
             json!({"source": "none", "complete": false})
         }
     };
-    Ok(Plan { req, sac, canonical, issuer, rows, baseline_sum, excluded, baseline_desc })
+    Ok(Plan { req, sac, token, canonical, issuer, rows, baseline_sum, excluded, baseline_desc })
 }
 
 /// Candidate keys read once per batch: trustlines grouped by asset (only the
@@ -367,7 +431,10 @@ fn finish(
                 .cloned(),
         );
     }
-    keys.extend(shared.claimable_and_pools.iter().cloned());
+    // A custom token's balances live only in its own storage.
+    if p.token.is_none() {
+        keys.extend(shared.claimable_and_pools.iter().cloned());
+    }
     let mut sac_prefix = prefix(6);
     sac_prefix.extend(
         stellar_xdr::WriteXdr::to_xdr(
@@ -383,7 +450,7 @@ fn finish(
     let mut unresolved = Vec::new();
     for (k, a) in keys.iter().zip(resolved) {
         match a {
-            At::Entry { entry, archived: false, .. } => {
+            At::Entry { entry, archived, .. } if !archived || p.token.is_some() => {
                 if matches!(entry.data, LedgerEntryData::Ttl(_)) {
                     continue;
                 }
@@ -391,7 +458,7 @@ fn finish(
                     changes.push(EntryChange { ledger_sequence: req.at, ordinal: 0, kind: ChangeKind::Updated, entry: e });
                 }
             }
-            At::Entry { archived: true, .. } | At::Absent => {
+            At::Entry { .. } | At::Absent => {
                 if let Some(e) = removed_entry(k) {
                     changes.push(EntryChange { ledger_sequence: req.at, ordinal: 0, kind: ChangeKind::Removed, entry: e });
                 }
@@ -421,7 +488,7 @@ fn finish(
     for res in resolvers {
         holders.extend(res.finish()?);
     }
-    // 5. Reference supply (RC-03) and checks.
+    // 5. Reference supply (RC-03, and RC-04 for a custom token) and checks.
     let mut checks = vec![Check { id: "RC-01".into(), status: CheckStatus::Pass }, Check { id: "RC-02".into(), status: CheckStatus::Pass }];
     let mut reference = None;
     let mut events_note = None;
@@ -442,7 +509,16 @@ fn finish(
     } else {
         checks.push(Check { id: "RC-03".into(), status: CheckStatus::Skipped });
     }
-    for id in ["RC-04", "RC-05", "RC-06"] {
+    // A token's own supply counter is the reference when there is one; RC-03 stays as a second check.
+    let mut remaining = vec!["RC-04", "RC-05", "RC-06"];
+    if let Some(token) = p.token.as_ref().filter(|_| p.excluded.is_empty()) {
+        let supply = u128::try_from(token.total_supply).map_err(|_| HalError::new(ErrorCode::SupplyMismatch, "negative total supply"))?;
+        let holders_sum: u128 = holders.iter().map(|h| h.balance.0).sum();
+        checks.push(Check { id: "RC-04".into(), status: if holders_sum == supply { CheckStatus::Pass } else { CheckStatus::Fail } });
+        reference = Some(SupplyReference { value: Amount(supply), method: "contract_total_supply".into() });
+        remaining.remove(0);
+    }
+    for id in remaining {
         checks.push(Check { id: id.into(), status: CheckStatus::Skipped });
     }
     let info = index.ledger_info(req.at)?.ok_or_else(|| HalError::new(ErrorCode::LakeGap, format!("no header for {}", req.at)))?;
@@ -458,8 +534,9 @@ fn finish(
         provenance["eventDelta"] = e;
     }
     hal_reconcile::assemble(AssembleInput {
+        network: index.network()?,
         asset: req.asset.clone(),
-        decimals: 7,
+        decimals: p.token.as_ref().map_or(7, |t| t.decimals),
         ledger_sequence: req.at,
         closed_at_unix: info.close_time,
         holders,

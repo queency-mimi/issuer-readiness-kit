@@ -28,9 +28,35 @@ pub fn partition_dir(seq: u32) -> String {
     format!("{:08X}--{start}-{end}", rev(start))
 }
 
-/// Object key relative to the bucket root.
+/// Key prefix of the current testnet. A testnet reset starts a new dated prefix (HAL-031).
+pub const TESTNET_PREFIX: &str = "v1.1/stellar/ledgers/testnet/2025-12-18";
+
+/// One network's name, passphrase and place in the lake.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LakeNetwork {
+    /// Value of `network.name` in a snapshot.
+    pub name: &'static str,
+    pub passphrase: &'static str,
+    pub prefix: &'static str,
+}
+
+pub const PUBNET: LakeNetwork = LakeNetwork { name: "public", passphrase: crate::PUBNET_PASSPHRASE, prefix: PUBNET_PREFIX };
+pub const TESTNET: LakeNetwork = LakeNetwork { name: "testnet", passphrase: crate::TESTNET_PASSPHRASE, prefix: TESTNET_PREFIX };
+
+impl LakeNetwork {
+    pub fn from_name(name: &str) -> Option<LakeNetwork> {
+        [PUBNET, TESTNET].into_iter().find(|n| n.name == name)
+    }
+}
+
+/// Object key relative to the bucket root (pubnet).
 pub fn object_key(seq: u32) -> String {
-    format!("{PUBNET_PREFIX}/{}/{:08X}--{seq}.xdr.zst", partition_dir(seq), rev(seq))
+    object_key_in(PUBNET_PREFIX, seq)
+}
+
+/// Object key under a network's prefix.
+pub fn object_key_in(prefix: &str, seq: u32) -> String {
+    format!("{prefix}/{}/{:08X}--{seq}.xdr.zst", partition_dir(seq), rev(seq))
 }
 
 pub fn object_url(seq: u32) -> String {
@@ -48,6 +74,14 @@ mod tests {
         assert_eq!(object_key(63_999), "v1.1/stellar/ledgers/pubnet/FFFFFFFF--0-63999/FFFF0600--63999.xdr.zst");
         assert_eq!(object_key(60_559_443), "v1.1/stellar/ledgers/pubnet/FC642BFF--60544000-60607999/FC63EFAC--60559443.xdr.zst");
         assert_eq!(object_key(65_234_881), "v1.1/stellar/ledgers/pubnet/FC1CE1FF--65216000-65279999/FC1C983E--65234881.xdr.zst");
+    }
+
+    #[test]
+    fn testnet_key_as_listed_on_2026_12_03() {
+        assert_eq!(
+            object_key_in(TESTNET_PREFIX, 6_047_635),
+            "v1.1/stellar/ledgers/testnet/2025-12-18/FFA433FF--6016000-6079999/FFA3B86C--6047635.xdr.zst"
+        );
     }
 
     #[test]

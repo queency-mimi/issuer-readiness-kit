@@ -233,7 +233,7 @@ Status: PARTIAL 2026-11-08. `diffProfiles` done with tests; `scripts/watch.ts` (
 - Accept: running twice yields an empty diff; a mocked change of the product-page tile is reported. Test: `node --test packages/profile-spec/test/diff.test.ts packages/conformance/test/watch.test.ts`.
 
 ### DTC-032 Reconciliation: HoldersSnapshot mapping
-Status: DONE 2026-11-08 (unblocked: holders-at-ledger published its SPEC and schema). Maps the golden mainnet capture robovac@65,290,900 losslessly; malformed input rejected with the schema error.
+Status: DONE 2026-11-08 (unblocked: holders-at-ledger published its SPEC and schema). Maps the golden mainnet capture robovac@65,290,900 losslessly; malformed input rejected with the schema error. 2026-12-03 (M16): both hashes are recomputed, the network must match the ledger id, and `holdersSnapshotPositionSource` answers only for the instant the snapshot proves; the testnet record-date run is `packages/dtc-kit-reconciliation/test/record-date.test.ts`.
 - Do: read `projects/holders-at-ledger/SPEC.md` and its schema (path from the docs/ARCHITECTURE.md contract table), validate input with that schema, map holders to `CapturedPosition`, copy `ledgerSeq`, `supplyHash`. Do not redefine the shape.
 - Accept: a fixture snapshot produced by that project maps with no lossy conversion; a malformed snapshot is rejected with its schema error. Test: `node --test packages/reconciliation/test/holders-source.test.ts`.
 

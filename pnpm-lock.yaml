@@ -111,6 +111,9 @@ importers:
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
+      '@sik/canonical':
+        specifier: workspace:*
+        version: link:../canonical
       '@sik/dtc-kit-core':
         specifier: workspace:*
         version: link:../dtc-kit-core

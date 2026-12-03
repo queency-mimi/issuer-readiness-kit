@@ -1,6 +1,6 @@
 # Separate workspace: proves a HAL fork export loads in a real soroban-sdk test.
-# soroban-sdk 29.0.1 (protocol 29, what mainnet runs on 2026-11-03) shares
-# stellar-xdr =28.0.0 with the main workspace. Kept separate because
+# soroban-sdk 29.0.1 uses stellar-xdr 28; the main workspace decodes with 30. The export is JSON,
+# and this test is what shows the two serde forms still agree. Kept separate because
 # soroban-env-host takes minutes to compile and the main check stays fast.
 [workspace]
 

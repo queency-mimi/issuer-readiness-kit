@@ -23,3 +23,5 @@ pub const SCHEMA_VERSION: &str = "1.0.0";
 
 /// Pubnet network passphrase (SPEC section 3.2).
 pub const PUBNET_PASSPHRASE: &str = "Public Global Stellar Network ; September 2015";
+/// Testnet network passphrase.
+pub const TESTNET_PASSPHRASE: &str = "Test SDF Network ; September 2015";

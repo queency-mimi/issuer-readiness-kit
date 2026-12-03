@@ -105,7 +105,7 @@ See README "Measured" (HAL-043). Numbers there are [P] measurements on this mach
 
 ## Dependencies added 2026-11-03
 
-`stellar-xdr` =28.0.0 (Apache-2.0), `zstd` =0.13.3 (BSD-3-Clause; libzstd BSD/GPLv2 dual, used under BSD), `ureq` 2 (MIT OR Apache-2.0, rustls), `redb` 2.6 (MIT OR Apache-2.0), `base64` 0.22 (MIT OR Apache-2.0). Dev/test only: `soroban-sdk` =29.0.1 with `testutils` in the separate `fork-test/` workspace (Apache-2.0). No code copied (G-LICENCE); licence list goes to the `docs/THIRD_PARTY.md` cross-project request.
+`stellar-xdr` =30.0.0 (Apache-2.0), `zstd` =0.13.3 (BSD-3-Clause; libzstd BSD/GPLv2 dual, used under BSD), `ureq` 2 (MIT OR Apache-2.0, rustls), `redb` 2.6 (MIT OR Apache-2.0), `base64` 0.22 (MIT OR Apache-2.0). Dev/test only: `soroban-sdk` =29.0.1 with `testutils` in the separate `fork-test/` workspace (Apache-2.0). No code copied (G-LICENCE); licence list goes to the `docs/THIRD_PARTY.md` cross-project request.
 
 ## Not verified
 
@@ -113,3 +113,9 @@ See README "Measured" (HAL-043). Numbers there are [P] measurements on this mach
 * Any Hubble query result (login required).
 * Native Rust decode cost; size of a history-archive checkpoint.
 * Whether SDF or others host a ledger-time index (searched GitHub only, see PRIOR-ART).
+
+## Testnet lake and protocol 30 (2026-12-03) [P]
+
+* `https://aws-public-blockchain.s3.amazonaws.com/v1.1/stellar/ledgers/testnet/2025-12-18/`: same partition and key layout as pubnet, one ledger per object, Test SDF passphrase in `.config.json`; head about 6,047,750. The dated prefix changes at a testnet reset.
+* Testnet RPC `getVersionInfo`: protocol 30, stellar-core 30.0.0. `stellar-xdr` 28.0.0 fails on these ledgers (`LedgerCloseMetaBatch: xdr value invalid`); 30.0.0 decodes ledgers 6,046,838-6,047,752 with 120,507 pre-image checks and 0 mismatches.
+* OpenZeppelin `stellar-tokens` 0.7.1 `src/fungible/storage.rs`: `FungibleStorageKey::{Meta, TotalSupply}` in instance storage, `Balance(Address)` persistent `i128`.

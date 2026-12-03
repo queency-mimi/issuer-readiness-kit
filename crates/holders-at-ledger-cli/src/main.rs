@@ -3,6 +3,7 @@
 
 use clap::{Parser, Subcommand};
 use hal_core::error::{ErrorCode, HalError, Result};
+use hal_core::lake::LakeNetwork;
 use hal_core::snapshot::HoldersSnapshot;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -86,6 +87,9 @@ enum Cmd {
     LakeHead {
         #[arg(long, default_value = hal_core::lake::BUCKET_URL)]
         lake_url: String,
+        /// public | testnet
+        #[arg(long, default_value = "public", value_parser = network_arg)]
+        network: LakeNetwork,
     },
     /// Build or extend a state index from the lake (SPEC 14.2).
     Index {
@@ -102,6 +106,9 @@ enum Cmd {
         last: Option<u32>,
         #[arg(long, default_value = hal_core::lake::BUCKET_URL)]
         lake_url: String,
+        /// public | testnet
+        #[arg(long, default_value = "public", value_parser = network_arg)]
+        network: LakeNetwork,
         #[arg(long)]
         cache_dir: Option<PathBuf>,
         #[arg(long, default_value_t = 4)]
@@ -195,6 +202,10 @@ enum Cmd {
     },
 }
 
+fn network_arg(s: &str) -> std::result::Result<LakeNetwork, String> {
+    LakeNetwork::from_name(s).ok_or_else(|| format!("{s:?} is not public or testnet"))
+}
+
 fn read_snapshot(path: &std::path::Path) -> Result<HoldersSnapshot> {
     let text = std::fs::read_to_string(path).map_err(|e| HalError::new(ErrorCode::InvalidArgument, format!("{}: {e}", path.display())))?;
     serde_json::from_str(&text).map_err(|e| HalError::new(ErrorCode::SchemaViolation, e.to_string()))
@@ -276,13 +287,13 @@ fn upstream(u: &Option<String>) -> Option<hal_state::rpc_client::RpcClient> {
 
 fn run(cli: Cli) -> Result<()> {
     match cli.cmd {
-        Cmd::LakeHead { lake_url } => {
-            println!("{}", hal_sources::HttpLake::new(lake_url, None).head()?);
+        Cmd::LakeHead { lake_url, network } => {
+            println!("{}", hal_sources::HttpLake::new(lake_url, None).on(network).head()?);
             Ok(())
         }
-        Cmd::Index { db, from, to, last, lake_url, cache_dir, workers, batch, report } => {
+        Cmd::Index { db, from, to, last, lake_url, network, cache_dir, workers, batch, report } => {
             let index = hal_state::StateIndex::open(&db)?;
-            let lake = hal_sources::HttpLake::new(lake_url, cache_dir);
+            let lake = hal_sources::HttpLake::new(lake_url, cache_dir).on(network);
             let to = match to {
                 Some(t) => t,
                 None => lake.head()?,
@@ -426,7 +437,7 @@ fn run(cli: Cli) -> Result<()> {
                 return Err(HalError::new(ErrorCode::InvalidArgument, format!("{}: no such index", index.display())));
             }
             let idx = hal_state::StateIndex::open(&index)?;
-            let lake = hal_sources::HttpLake::new(lake_url, cache_dir);
+            let lake = hal_sources::HttpLake::new(lake_url, cache_dir).on(idx.network()?);
             let reqs: Vec<hal_state::holders::SnapshotRequest> = items
                 .iter()
                 .flat_map(|it| {
@@ -539,7 +550,7 @@ fn run(cli: Cli) -> Result<()> {
                 }
             };
             let baseline = baseline_csv.as_deref().map(hal_sources::CsvBaseline::open).transpose()?;
-            let lake = hal_sources::HttpLake::new(lake_url, cache_dir);
+            let lake = hal_sources::HttpLake::new(lake_url, cache_dir).on(index.network()?);
             let req = hal_state::holders::SnapshotRequest {
                 asset,
                 at: n,
@@ -547,7 +558,16 @@ fn run(cli: Cli) -> Result<()> {
                 lake: Some(&lake),
                 asserted_new: assert_new,
             };
-            let snap = hal_state::holders::snapshot(&index, &req)?;
+            let mut snap = hal_state::holders::snapshot(&index, &req)?;
+            // A request by instant is recorded with the close time of the following ledger, so a reader can
+            // check that no later ledger closed at or before that instant. Provenance is not hashed.
+            if let (hal_time::TimeSpec::Unix(t), Some(p)) = (spec, snap.provenance.as_mut()) {
+                let mut requested = serde_json::json!({"kind": "time", "valueUnix": t});
+                if let Some(next) = index.ledger_info(n + 1)? {
+                    requested["nextLedgerClosedAtUnix"] = next.close_time.into();
+                }
+                p["requested"] = requested;
+            }
             let v = snap.to_value()?;
             let text = String::from_utf8(hal_core::canonical::canonical_bytes(&v)?).expect("canonical JSON is UTF-8") + "\n";
             match out {

@@ -27,6 +27,8 @@ pub struct HttpLake {
     pub bucket_url: String,
     pub cache_dir: Option<PathBuf>,
     pub allow_large: bool,
+    /// Which network's ledgers to read (default pubnet).
+    pub network: lake::LakeNetwork,
     agent: ureq::Agent,
 }
 
@@ -72,7 +74,19 @@ pub fn agent() -> ureq::Agent {
 
 impl HttpLake {
     pub fn new(bucket_url: impl Into<String>, cache_dir: Option<PathBuf>) -> HttpLake {
-        HttpLake { bucket_url: bucket_url.into().trim_end_matches('/').to_string(), cache_dir, allow_large: false, agent: agent() }
+        HttpLake {
+            bucket_url: bucket_url.into().trim_end_matches('/').to_string(),
+            cache_dir,
+            allow_large: false,
+            network: lake::PUBNET,
+            agent: agent(),
+        }
+    }
+
+    /// Read another network's ledgers.
+    pub fn on(mut self, network: lake::LakeNetwork) -> HttpLake {
+        self.network = network;
+        self
     }
 
     /// The public pubnet lake with a cache directory.
@@ -80,12 +94,16 @@ impl HttpLake {
         HttpLake::new(lake::BUCKET_URL, cache_dir)
     }
 
+    fn key(&self, seq: u32) -> String {
+        lake::object_key_in(self.network.prefix, seq)
+    }
+
     fn local_root(&self) -> Option<PathBuf> {
         self.bucket_url.strip_prefix("file://").map(PathBuf::from)
     }
 
     fn cache_path(&self, seq: u32) -> Option<PathBuf> {
-        self.cache_dir.as_ref().map(|d| d.join(lake::object_key(seq)))
+        self.cache_dir.as_ref().map(|d| d.join(self.key(seq)))
     }
 
     /// Compressed object bytes for one ledger (one `LedgerCloseMetaBatch`).
@@ -97,7 +115,7 @@ impl HttpLake {
             }
         }
         let bytes = if let Some(root) = self.local_root() {
-            match std::fs::read(root.join(lake::object_key(seq))) {
+            match std::fs::read(root.join(self.key(seq))) {
                 Ok(b) => b,
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
                     return Err(HalError::new(ErrorCode::LakeGap, format!("ledger {seq} not in local mirror {}", root.display())))
@@ -105,7 +123,7 @@ impl HttpLake {
                 Err(e) => return Err(lake_err(format!("{}: {e}", root.display()))),
             }
         } else {
-            let url = format!("{}/{}", self.bucket_url, lake::object_key(seq));
+            let url = format!("{}/{}", self.bucket_url, self.key(seq));
             http_get(&self.agent, &url)?.ok_or_else(|| HalError::new(ErrorCode::LakeGap, format!("ledger {seq}: 404 at {url}")))?
         };
         if bytes.len() > MAX_OBJECT_BYTES && !self.allow_large {
@@ -124,7 +142,7 @@ impl HttpLake {
     /// (newest partition, reversed numbering), then its first key.
     pub fn head(&self) -> Result<u32> {
         if let Some(root) = self.local_root() {
-            return local_head(&root);
+            return local_head(&root, self.network.prefix);
         }
         let list = |prefix: &str, delimiter: bool| -> Result<String> {
             let mut url = format!("{}/?list-type=2&max-keys=2&prefix={}", self.bucket_url, prefix);
@@ -134,7 +152,7 @@ impl HttpLake {
             let body = http_get(&self.agent, &url)?.ok_or_else(|| lake_err(format!("{url}: 404")))?;
             String::from_utf8(body).map_err(|_| lake_err("listing is not UTF-8"))
         };
-        let top = list(&format!("{}/", lake::PUBNET_PREFIX), true)?;
+        let top = list(&format!("{}/", self.network.prefix), true)?;
         let part =
             xml_values(&top, "Prefix").into_iter().find(|p| p.contains("--")).ok_or_else(|| lake_err("no partition prefix in listing"))?;
         let inner = list(&part, false)?;
@@ -152,8 +170,8 @@ fn write_atomic(p: &Path, bytes: &[u8]) -> Result<()> {
     std::fs::rename(&tmp, p).map_err(|e| lake_err(format!("{}: {e}", p.display())))
 }
 
-fn local_head(root: &Path) -> Result<u32> {
-    let dir = root.join(lake::PUBNET_PREFIX);
+fn local_head(root: &Path, prefix: &str) -> Result<u32> {
+    let dir = root.join(prefix);
     let mut best: Option<u32> = None;
     let parts = std::fs::read_dir(&dir).map_err(|e| lake_err(format!("{}: {e}", dir.display())))?;
     for part in parts.flatten() {

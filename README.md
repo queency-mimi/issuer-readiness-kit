@@ -28,7 +28,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 | dtc-kit | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 260 tests passing |
 | preflight-harness | TypeScript | `packages/preflight-harness` | In repo: 87 tests (1 opt-in skip), read-only |
 | maker-checker | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
-| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 63 tests offline; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
+| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 69 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
 | token-invariants | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
 
 The full plan to a working MVP, a single evidence pack from one command and a web console to view it, is in [`MILESTONES.md`](MILESTONES.md).
@@ -128,6 +128,8 @@ bash scripts/token-invariants/live-demo.sh   # SEP-41 and SEP-57 invariants agai
 ```sh
 pnpm demo-token:controls   # maker-checker approvals, adapter plans, override behaviour; undoes every change
 ```
+
+The record date: who held the token at 20:00 New York time on 2026-12-02, 900 + 600 + 250 adding up to the token's own supply of 1750, reconciled against a (synthetic) cash credit with no breaks. Recorded, with the commands to reproduce it, in [`fixtures/testnet/record-date/`](fixtures/testnet/record-date/).
 
 Recorded 2026-12-03 in [`fixtures/testnet/controls/`](fixtures/testnet/controls/): freeze, forced transfer and unfreeze approved by three people and executed, with the audit log; the DTC adapter's own plans submitted; and one thing to know: on this token the forced transfer also works **to an unverified address**, so that rule has to be enforced before the call.
 

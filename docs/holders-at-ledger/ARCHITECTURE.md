@@ -46,7 +46,7 @@ scripts/      capture + independent verifier
 ## State at a past ledger (added 2026-11-04, SPEC 14)
 
 ```
- lake (HTTP or file://, cache) ──► sources::http ──► sources::decode (zstd + stellar-xdr 28, apply order)
+ lake (HTTP or file://, cache) ──► sources::http ──► sources::decode (zstd + stellar-xdr 30, apply order)
                                                          │ RawChange{kind, key, entry, phase}
                                                          ▼
                          state::ingest (N workers fetch+decode, 1 ordered writer)
@@ -58,7 +58,7 @@ scripts/      capture + independent verifier
              └──┘ (state::rpc_client)                                                      via hal_assets resolvers)
 ```
 
-Decisions: **D11** a change log, not a state copy: the index stores only keys that changed in the window plus their pre-window state from STATE pre-images, so its size grows with activity, not with total state; keys never touched are answered from an upstream only when provably unchanged. **D12** order is verified, not trusted: each pre-image is compared with the reconstructed running state (this found the protocol-23 sequence-bump order). **D13** redb (pure Rust, MIT/Apache-2.0) for a single-file, transactional store; no server. **D14** `stellar-xdr` =28.0.0 so the fork JSON is the same serde form soroban-sdk 29 reads.
+Decisions: **D11** a change log, not a state copy: the index stores only keys that changed in the window plus their pre-window state from STATE pre-images, so its size grows with activity, not with total state; keys never touched are answered from an upstream only when provably unchanged. **D12** order is verified, not trusted: each pre-image is compared with the reconstructed running state (this found the protocol-23 sequence-bump order). **D13** redb (pure Rust, MIT/Apache-2.0) for a single-file, transactional store; no server. **D14** `stellar-xdr` =30.0.0 to read protocol-30 ledgers; the fork JSON is still read by soroban-sdk 29 (stellar-xdr 28), which `fork-test/` checks.
 
 ## Data flow
 

@@ -4,9 +4,10 @@
 use hal_core::amount::Amount;
 use hal_core::asset::AssetId;
 use hal_core::error::{ErrorCode, HalError, Result};
+use hal_core::lake::LakeNetwork;
 use hal_core::snapshot::*;
 use hal_core::timefmt;
-use hal_core::{PUBNET_PASSPHRASE, SCHEMA_VERSION};
+use hal_core::SCHEMA_VERSION;
 
 /// Sort holders by address and reject duplicates.
 pub fn sort_and_validate(mut holders: Vec<Holder>) -> Result<Vec<Holder>> {
@@ -75,6 +76,7 @@ pub fn reconcile(holders_sum: Amount, reference: Option<SupplyReference>, checks
 }
 
 pub struct AssembleInput {
+    pub network: LakeNetwork,
     pub asset: AssetId,
     pub decimals: u32,
     pub ledger_sequence: u32,
@@ -86,7 +88,7 @@ pub struct AssembleInput {
     pub provenance: Option<serde_json::Value>,
 }
 
-/// Build a sealed pubnet snapshot from resolved holders.
+/// Build a sealed snapshot from resolved holders.
 pub fn assemble(input: AssembleInput) -> Result<HoldersSnapshot> {
     let holders = sort_and_validate(input.holders)?;
     let coverage = build_coverage(&holders, &input.excluded)?;
@@ -100,7 +102,7 @@ pub fn assemble(input: AssembleInput) -> Result<HoldersSnapshot> {
     let mut snap = HoldersSnapshot {
         schema_version: SCHEMA_VERSION.to_string(),
         kind: "HoldersSnapshot".to_string(),
-        network: Network { name: "public".to_string(), passphrase: PUBNET_PASSPHRASE.to_string() },
+        network: Network { name: input.network.name.to_string(), passphrase: input.network.passphrase.to_string() },
         asset: SnapshotAsset {
             kind: input.asset.type_str().to_string(),
             canonical: input.asset.canonical(),
@@ -148,6 +150,7 @@ mod tests {
 
     fn input(holders: Vec<Holder>, reference: Option<SupplyReference>) -> AssembleInput {
         AssembleInput {
+            network: hal_core::lake::PUBNET,
             asset: AssetId::parse(&format!("TEST:{ISSUER}")).unwrap(),
             decimals: 7,
             ledger_sequence: 100,
