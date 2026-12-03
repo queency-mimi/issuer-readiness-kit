@@ -6,6 +6,7 @@ import type { Answer, AssetReport, Level, Network, Power } from "../../../packag
 import { href } from "../route.ts";
 import { Button, EmptyState, PageHeader, ProvenanceChip, Skeleton, StatusLabel } from "../ui/kit";
 import { Feedback } from "./Feedback.tsx";
+import { Wallets } from "./Wallets.tsx";
 
 // A third party's asset, offered only so the page can be tried. No affiliation.
 const EXAMPLE = "USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6";
@@ -85,8 +86,11 @@ function Report({ report }: { report: AssetReport }) {
       )}
       {report.contract.status === "unknown" && <p className="mt-4 text-sm text-ink-2">The contract form of this asset could not be read, so another administrator cannot be ruled out.</p>}
 
+      {/* A new read starts the wallet list afresh: its answers belong to one asset. */}
+      <Wallets key={`${report.network}:${report.asset.code}:${report.asset.issuer}:${report.readAt}`} report={report} />
+
       <p className="mt-6 text-sm text-ink-3">
-        An observation from public data, with no affiliation, endorsement or certification. Not checked here yet: whether wallets can receive the asset, how it behaves, who holds it, whether past actions were approved, and any DTC-shaped requirement.
+        An observation from public data, with no affiliation, endorsement or certification. Not checked here yet: how particular wallet apps behave, how the token behaves, who holds it, whether past actions were approved, and any DTC-shaped requirement.
       </p>
     </>
   );

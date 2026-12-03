@@ -23,7 +23,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 ![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
 
-**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, and how many keys that takes. No account or wallet.
+**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, and which wallets can receive it. No account or wallet.
 
 **[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.1.0.md)
 
@@ -37,7 +37,7 @@ pnpm irk readiness   # writes out/readiness/demo/pack.{json,html}; exit 1 means 
 pnpm web             # the console
 ```
 
-The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, the web page answers the first questions only (identity and issuer powers); **a full evidence pack for your own token is not supported yet** ([plan](docs/PRODUCT.md)).
+The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, the web page answers the first questions only (identity, issuer powers and which wallets can receive it); **a full evidence pack for your own token is not supported yet** ([plan](docs/PRODUCT.md)).
 
 ## Status
 
