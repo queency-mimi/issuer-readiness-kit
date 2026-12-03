@@ -7,7 +7,7 @@ import { loadBundledProfile, resolveProfile } from "@sik/dtc-kit-profile-spec";
 import { SandboxLedgerAdapter } from "@sik/dtc-kit-sandbox";
 import { DTC_KIT_PACK, runPack } from "../src/index.ts";
 import type { RecordedTestnetRun, RunReport } from "../src/index.ts";
-import { RECORDED_TESTNET_RUN, makeAdapter } from "../src/bin.ts";
+import { RECORDED_TESTNET_RUN, makeAdapter, recordedRun } from "../src/bin.ts";
 
 const profile = resolveProfile(loadBundledProfile("dtc-stellar"));
 const testnetRun = JSON.parse(readFileSync(RECORDED_TESTNET_RUN, "utf8")) as RecordedTestnetRun;
@@ -35,9 +35,24 @@ describe("implemented scenarios", () => {
     assert.ok(r["SC-019"]?.evidence?.every((e) => e.kind === "testnet-recorded" && e.ledger && e.hash));
     assert.equal(r["SC-029"]?.outcome, "pass");
     assert.equal(r["SC-031"]?.outcome, "pass");
-    assert.equal(r["SC-020"]?.skipReason, "not-implemented:DTC-026");
+    assert.equal(r["SC-020"]?.skipReason, "other-adapter:@stellar-sep57");
     assert.equal(r["SC-013"]?.skipReason, "not-implemented:DTC-030");
     assert.ok(r["SC-006"]?.evidence?.some((e) => e.kind === "testnet-recorded"));
+  });
+
+  it("target testnet-recorded, SEP-57 adapter: SC-018 carries the on-chain override, SC-020 is observed", async () => {
+    const adapter = makeAdapter("stellar-sep57", profile);
+    const report = await runPack({ pack: DTC_KIT_PACK, profile, adapter, target: "testnet-recorded", testnetRun: recordedRun("stellar-sep57") });
+    assert.deepEqual(fails(report), []);
+    const r = byId(report);
+    assert.equal(r["SC-018"]?.outcome, "pass");
+    assert.ok(r["SC-018"]?.evidence?.some((e) => e.kind === "testnet-recorded" && e.hash));
+    assert.equal(r["SC-020"]?.outcome, "observed");
+    assert.equal(r["SC-020"]?.trust, "unknown");
+    assert.equal(r["SC-019"]?.skipReason, "other-adapter:@stellar-sac");
+    // Without the recording the same scenarios are skipped, never passed.
+    const bare = byId(await runPack({ pack: DTC_KIT_PACK, profile, adapter, target: "sandbox" }));
+    assert.equal(bare["SC-020"]?.skipReason, "excluded-tag:@testnet");
   });
 
   it("SC-035 (@slow) runs within its measured budget when included", async () => {

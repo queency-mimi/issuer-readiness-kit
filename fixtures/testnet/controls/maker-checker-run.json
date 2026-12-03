@@ -1,0 +1,363 @@
+{
+  "schema": "sik.controls-run/1",
+  "network": "testnet",
+  "script": "packages/demo-token/scripts/controls.ts",
+  "token": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+  "containsSecrets": false,
+  "disclaimer": "DEMO-ONLY testnet run with fictional people. Not audited, not DTC-certified.",
+  "startedAt": "2026-12-03T01:25:44Z",
+  "finishedAt": "2026-12-03T01:27:54Z",
+  "policy": {
+    "version": 1,
+    "id": "sik-demo-token-controls",
+    "name": "Controls on the kit demo token (testnet; fictional people)",
+    "network": {
+      "name": "testnet",
+      "passphrase": "Test SDF Network ; September 2015"
+    },
+    "validity": {
+      "notBefore": "2026-12-03T01:24:53Z",
+      "expiresAt": "2026-12-04T01:25:53Z"
+    },
+    "principals": [
+      {
+        "id": "admin-dana",
+        "label": "admin-dana",
+        "roles": [
+          "admin"
+        ],
+        "address": "GAZDMAONYCI4QEQCWXRVOYUUBAHCK47D64GBO2RQLTC3VPJ3QYOEUF6F",
+        "attestation": [
+          "stellar-sep53"
+        ]
+      },
+      {
+        "id": "checker-bob",
+        "label": "checker-bob",
+        "roles": [
+          "checker"
+        ],
+        "address": "GDA3UQTWJRZLZ4Z7XQLGX2KWJJTBB554RPC3WRWDABFO24XOIYFYH6ZK",
+        "attestation": [
+          "stellar-sep53"
+        ]
+      },
+      {
+        "id": "checker-carol",
+        "label": "checker-carol",
+        "roles": [
+          "checker"
+        ],
+        "address": "GDMBAKTZ73PW5H4XMYJD72XS274VTVQFZ7EDOQX337R7GCPRYLFURQEE",
+        "attestation": [
+          "stellar-sep53"
+        ]
+      },
+      {
+        "id": "maker-alice",
+        "label": "maker-alice",
+        "roles": [
+          "maker"
+        ],
+        "address": "GD2C2P5FOVZ65G2GKBL2E3BV4622TQCFC54NPSXLNSADHRPHG4P7QAWR",
+        "attestation": [
+          "stellar-sep53"
+        ]
+      }
+    ],
+    "separation": {
+      "makerCannotSign": true
+    },
+    "requestTtlSeconds": 3600,
+    "authEntryTtlLedgers": 720,
+    "rules": [
+      {
+        "id": "allow-controls",
+        "effect": "allow",
+        "description": "Freeze, unfreeze and forced transfer: two checkers and one admin, then a cooldown. Forced transfers only to the two listed holders.",
+        "match": {
+          "targets": [
+            {
+              "contract": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+              "functions": [
+                {
+                  "name": "forced_transfer",
+                  "amountArg": 2,
+                  "recipientArg": 1,
+                  "recipients": [
+                    "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+                    "GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y"
+                  ]
+                },
+                {
+                  "name": "set_address_frozen"
+                }
+              ]
+            }
+          ],
+          "controlKinds": [
+            "forced_transfer",
+            "freeze",
+            "unfreeze"
+          ]
+        },
+        "makers": [
+          "maker-alice"
+        ],
+        "approval": {
+          "checkers": {
+            "min": 2,
+            "from": [
+              "checker-bob",
+              "checker-carol"
+            ]
+          },
+          "admins": {
+            "min": 1,
+            "from": [
+              "admin-dana"
+            ]
+          }
+        },
+        "cooldownSeconds": 10
+      },
+      {
+        "id": "deny-mint-burn",
+        "effect": "deny",
+        "match": {
+          "targets": [
+            {
+              "contract": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+              "functions": [
+                {
+                  "name": "burn"
+                },
+                {
+                  "name": "mint"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "policyHash": "1ed9424d6ae6d5620408d667688b9740ce6c1cb5c724c4d1ea3599778c6a802f",
+  "refusals": [
+    {
+      "attempt": "a forced transfer to an account that is not on the recipients list (the token itself would allow it)",
+      "code": "MKR_E_POLICY_DENIED",
+      "message": "denied: NO_MATCHING_ALLOW_RULE, RECIPIENT_NOT_ALLOWED"
+    },
+    {
+      "attempt": "the maker approves their own request",
+      "code": "MKR_E_SOD_VIOLATION",
+      "message": "S1: the maker cannot approve or reject their own request"
+    },
+    {
+      "attempt": "planning before the approvals are in",
+      "code": "MKR_E_TRANSITION_ILLEGAL",
+      "message": "auth is planned only when approved (state proposed)"
+    }
+  ],
+  "frozenHolderTransfer": {
+    "call": "transfer(bob, alice, 1) while bob is frozen (simulated)",
+    "ok": false,
+    "error": 302
+  },
+  "actions": [
+    {
+      "title": "Freeze bob",
+      "requestId": "2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f",
+      "headline": "FREEZE all balances of GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)",
+      "txHash": "a118861799bf66a59f697330980f93373d664dee6e83bb4b691c84834693aea9",
+      "ledger": 6047505,
+      "after": {
+        "totalSupply": "1750",
+        "paused": false,
+        "holders": {
+          "alice": {
+            "balance": "900",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "bob": {
+            "balance": "600",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "carol": {
+            "balance": "250",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "mallory": {
+            "balance": "0",
+            "frozen": false,
+            "frozenTokens": "0"
+          }
+        }
+      }
+    },
+    {
+      "title": "Forced transfer of 10 from frozen bob to alice",
+      "requestId": "ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf",
+      "headline": "FORCED TRANSFER 10. units from GBOF...CM6Y to GBH6...AVRF on token CBT7...PYS7 (operator GATD...FDZC)",
+      "txHash": "c54ce3375d95bda96316154d146b0718f8d5d5f91a5bb014f5d1a45266a9b13c",
+      "ledger": 6047511,
+      "after": {
+        "totalSupply": "1750",
+        "paused": false,
+        "holders": {
+          "alice": {
+            "balance": "910",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "bob": {
+            "balance": "590",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "carol": {
+            "balance": "250",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "mallory": {
+            "balance": "0",
+            "frozen": false,
+            "frozenTokens": "0"
+          }
+        }
+      }
+    },
+    {
+      "title": "Unfreeze bob",
+      "requestId": "a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078",
+      "headline": "UNFREEZE all balances of GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)",
+      "txHash": "2d87ea3f486f909c24d55d1e352ecededc99831a508ef729f524351c1ca8b1fc",
+      "ledger": 6047517,
+      "after": {
+        "totalSupply": "1750",
+        "paused": false,
+        "holders": {
+          "alice": {
+            "balance": "910",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "bob": {
+            "balance": "590",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "carol": {
+            "balance": "250",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "mallory": {
+            "balance": "0",
+            "frozen": false,
+            "frozenTokens": "0"
+          }
+        }
+      }
+    },
+    {
+      "title": "Forced transfer of 10 back from alice to bob",
+      "requestId": "88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1",
+      "headline": "FORCED TRANSFER 10. units from GBH6...AVRF to GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)",
+      "txHash": "0a4b78732df6cb026c591aa497eea141b0f4b2238eeb14abb00c8993c8ff47cc",
+      "ledger": 6047523,
+      "after": {
+        "totalSupply": "1750",
+        "paused": false,
+        "holders": {
+          "alice": {
+            "balance": "900",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "bob": {
+            "balance": "600",
+            "frozen": false,
+            "frozenTokens": "0"
+          },
+          "carol": {
+            "balance": "250",
+            "frozen": true,
+            "frozenTokens": "0"
+          },
+          "mallory": {
+            "balance": "0",
+            "frozen": false,
+            "frozenTokens": "0"
+          }
+        }
+      }
+    }
+  ],
+  "audit": {
+    "file": "audit.jsonl",
+    "sha256": "e0bb47614894d8120c5b28a066d8d210d98851a9ea30472a36481e42e30e6746",
+    "entries": 43,
+    "head": {
+      "seq": 42,
+      "hash": "fada7b762f1eb54959c29996b6f015825f93520297fda13fc18e7556e0be3de9"
+    }
+  },
+  "stateBefore": {
+    "totalSupply": "1750",
+    "paused": false,
+    "holders": {
+      "alice": {
+        "balance": "900",
+        "frozen": false,
+        "frozenTokens": "0"
+      },
+      "bob": {
+        "balance": "600",
+        "frozen": false,
+        "frozenTokens": "0"
+      },
+      "carol": {
+        "balance": "250",
+        "frozen": true,
+        "frozenTokens": "0"
+      },
+      "mallory": {
+        "balance": "0",
+        "frozen": false,
+        "frozenTokens": "0"
+      }
+    }
+  },
+  "stateAfter": {
+    "totalSupply": "1750",
+    "paused": false,
+    "holders": {
+      "alice": {
+        "balance": "900",
+        "frozen": false,
+        "frozenTokens": "0"
+      },
+      "bob": {
+        "balance": "600",
+        "frozen": false,
+        "frozenTokens": "0"
+      },
+      "carol": {
+        "balance": "250",
+        "frozen": true,
+        "frozenTokens": "0"
+      },
+      "mallory": {
+        "balance": "0",
+        "frozen": false,
+        "frozenTokens": "0"
+      }
+    }
+  }
+}

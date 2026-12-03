@@ -39,7 +39,8 @@ const address = (name: string, v: string): Named => ({ name, arg: { kind: "addre
  * by the operator, so `atomic` is true by construction. Function names and argument order follow the SEP
  * text (sep-0057.md Draft v0.4.0, read 2026-10-31): forced_transfer(from, to, amount, operator),
  * mint(to, amount, operator), burn(user_address, amount, operator), set_address_frozen(user_address,
- * freeze, operator). Plans only: never signs (G-SECRETS); NOT yet run on testnet (DTC-026).
+ * freeze, operator). Plans only: never signs (G-SECRETS). Run on testnet by
+ * packages/demo-token/scripts/controls.ts (DTC-026).
  */
 export class StellarSep57Adapter implements ChainAdapter {
   readonly id = "stellar-sep57";
@@ -63,7 +64,7 @@ export class StellarSep57Adapter implements ChainAdapter {
       signer: this.config.operator,
       params: { contract: this.config.tokenContractId, ...Object.fromEntries(args.map((a) => [a.name, a.arg.v])) },
     };
-    const caveats = ["SEP-57 behaviour in combination (freeze x forced_transfer x pause) is not specified by the SEP; not yet observed on testnet (DTC-024, DTC-026).", ...(extra.caveats ?? [])];
+    const caveats = ["SEP-57 does not specify how freeze, forced_transfer and pause combine; what was observed holds for OZ stellar-tokens 0.7.1 only (fixtures/testnet/controls/).", ...(extra.caveats ?? [])];
     const plan: ChainActionPlan = {
       adapterId: this.id,
       action,
@@ -123,9 +124,9 @@ export class StellarSep57Adapter implements ChainAdapter {
     });
   }
 
-  /** set_address_frozen(user, true, operator). Inbound-only/outbound-only is not expressible [U]. */
+  /** set_address_frozen(user, true, operator). Blocks both directions on OZ 0.7.1; one-way is not expressible. */
   planRestrict(req: AddressRequest & { inbound: boolean; outbound: boolean }): ChainActionPlan {
-    const caveats = req.inbound && req.outbound ? [] : ["Whether a frozen address can still receive (inbound) is not stated in SEP-57; an outbound-only chill may not be exact."];
+    const caveats = req.inbound && req.outbound ? [] : ["A one-way chill is not expressible: SEP-57 does not say, and on OZ 0.7.1 a frozen address cannot receive (inbound) either."];
     return this.plan("restrict", SEP57_FUNCTIONS.freeze, [address("user_address", req.address), { name: "freeze", arg: { kind: "bool", v: true } }, this.op()], { caveats, control: this.freeze("freeze", req.address) });
   }
 

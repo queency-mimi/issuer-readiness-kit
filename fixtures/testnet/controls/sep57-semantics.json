@@ -1,0 +1,98 @@
+{
+  "schema": "sik.sep57-semantics/1",
+  "network": "testnet",
+  "script": "packages/demo-token/scripts/controls.ts",
+  "token": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+  "containsSecrets": false,
+  "disclaimer": "DEMO-ONLY testnet run with fictional people. Not audited, not DTC-certified.",
+  "capturedAt": "2026-12-03T01:30:21Z",
+  "method": "simulateTransaction against the demo token (OpenZeppelin stellar-tokens 0.7.1); the partly-frozen and paused variants first put the token in that state and undo it",
+  "registry": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+  "observations": [
+    {
+      "id": "from-frozen",
+      "question": "forced_transfer from a frozen address",
+      "call": "forced_transfer(carol, alice, 1, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "transfer"
+      ],
+      "ledger": 6047545
+    },
+    {
+      "id": "to-frozen",
+      "question": "forced_transfer to a frozen address",
+      "call": "forced_transfer(alice, carol, 1, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "transfer"
+      ],
+      "ledger": 6047545
+    },
+    {
+      "id": "to-unverified",
+      "question": "forced_transfer to an address the identity verifier rejects",
+      "call": "forced_transfer(alice, mallory, 1, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "transfer"
+      ],
+      "ledger": 6047545
+    },
+    {
+      "id": "transfer-to-frozen",
+      "question": "can a frozen address receive an ordinary transfer",
+      "call": "transfer(alice, carol, 1)",
+      "ok": false,
+      "errorCode": 302,
+      "events": [],
+      "ledger": 6047546
+    },
+    {
+      "id": "transfer-to-unverified",
+      "question": "ordinary transfer to an unverified address",
+      "call": "transfer(alice, mallory, 1)",
+      "ok": false,
+      "errorCode": 304,
+      "events": [],
+      "ledger": 6047546
+    },
+    {
+      "id": "from-partly-frozen",
+      "question": "forced_transfer of 10 when only 5 are free (595 frozen)",
+      "call": "forced_transfer(bob, alice, 10, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "tokens_unfrozen",
+        "transfer"
+      ],
+      "ledger": 6047547
+    },
+    {
+      "id": "while-paused",
+      "question": "forced_transfer while the token is paused",
+      "call": "forced_transfer(alice, bob, 1, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "transfer"
+      ],
+      "ledger": 6047551
+    },
+    {
+      "id": "freeze-while-paused",
+      "question": "set_address_frozen while the token is paused",
+      "call": "set_address_frozen(bob, true, operator)",
+      "ok": true,
+      "errorCode": null,
+      "events": [
+        "address_frozen"
+      ],
+      "ledger": 6047551
+    }
+  ]
+}

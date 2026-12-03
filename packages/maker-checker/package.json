@@ -9,7 +9,10 @@
     ".": "./src/index.ts",
     "./policy": "./src/policy/index.ts",
     "./control": "./src/control/sep57.ts",
-    "./auth/scval": "./src/auth/scval.ts"
+    "./auth/scval": "./src/auth/scval.ts",
+    "./service": "./src/service/requests.ts",
+    "./submit": "./src/service/submit.ts",
+    "./net": "./src/net/rpc.ts"
   },
   "scripts": {
     "test": "node --test test/*.test.ts",

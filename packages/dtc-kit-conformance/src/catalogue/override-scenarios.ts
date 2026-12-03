@@ -42,8 +42,9 @@ export const OVERRIDE_AND_CA_SCENARIOS: Scenario[] = [
     given: ["a SEP-57 token on testnet", "address A frozen with set_address_frozen, and a variant with A partially frozen, and a variant with the token paused"],
     when: "the operator calls forced_transfer(A, B, amount)",
     then: ["no pass/fail assertion: the outcome of each variant is recorded as a fixture with provenance", "the capability matrix cell for force-transfer is updated from the observation"],
-    status: "catalogue",
+    status: "implemented",
     ticket: "DTC-026",
+    testFile: "packages/dtc-kit-conformance/test/scenarios.test.ts",
   }),
   sc({
     id: "SC-021",

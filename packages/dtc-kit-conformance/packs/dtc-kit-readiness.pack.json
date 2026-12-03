@@ -3,7 +3,7 @@
   "packFormat": "2",
   "packId": "dtc-kit-readiness",
   "idPrefix": "SC",
-  "version": "2026-11-08.1",
+  "version": "2026-12-03.1",
   "title": "DTC participant readiness scenarios",
   "profile": "dtc-stellar",
   "disclaimer": "DTC-shaped, not DTC-certified. Scenarios tagged @inferred or @unknown rest on profile rows that DTCC has not published; results must be labelled accordingly.",
@@ -530,8 +530,9 @@
         "no pass/fail assertion: the outcome of each variant is recorded as a fixture with provenance",
         "the capability matrix cell for force-transfer is updated from the observation"
       ],
-      "status": "catalogue",
-      "ticket": "DTC-026"
+      "status": "implemented",
+      "ticket": "DTC-026",
+      "testFile": "packages/dtc-kit-conformance/test/scenarios.test.ts"
     },
     {
       "id": "SC-021",

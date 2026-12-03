@@ -18,6 +18,13 @@ import { exitCodeFor, runPack, toJunitXml } from "./runner.ts";
 import type { Target } from "./runner.ts";
 import type { ScenarioPack, ScenarioTag } from "./pack.ts";
 
+const SEP57_RUN = join(import.meta.dirname, "..", "..", "..", "fixtures", "testnet", "controls");
+const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+/** The recorded testnet evidence for an adapter: SEP-57 has its own run on the kit demo token. */
+export const recordedRun = (adapterId: string): RecordedTestnetRun =>
+  adapterId === "stellar-sep57"
+    ? { ...readJson(join(SEP57_RUN, "adapter-run.json")), semantics: readJson(join(SEP57_RUN, "sep57-semantics.json")).observations }
+    : readJson(RECORDED_TESTNET_RUN);
 export const RECORDED_TESTNET_RUN = join(import.meta.dirname, "..", "..", "..", "fixtures", "dtc-kit", "sac-force-transfer", "testnet-run.json");
 
 export function makeAdapter(id: string, profile: ReturnType<typeof resolveProfile>): ChainAdapter {
@@ -66,7 +73,7 @@ async function main(argv: string[]): Promise<number> {
   }
   const include = many("--include");
   const exclude = many("--exclude");
-  const testnetRun = target === "testnet-recorded" ? (JSON.parse(readFileSync(RECORDED_TESTNET_RUN, "utf8")) as RecordedTestnetRun) : undefined;
+  const testnetRun = target === "testnet-recorded" ? recordedRun(adapter.id) : undefined;
   const report = await runPack({ pack, profile, adapter, target, ...(include.length ? { include } : {}), ...(exclude.length ? { exclude } : {}), ...(testnetRun ? { testnetRun } : {}) });
   console.log(report.disclaimer);
   console.log(`pack ${report.packId}@${report.packVersion}  profile ${report.profile}@${report.profileVersion}  adapter ${report.adapter}  target ${report.target}`);

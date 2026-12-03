@@ -11,9 +11,16 @@
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
-    "deploy": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/deploy.ts"
+    "deploy": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/deploy.ts",
+    "controls": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/controls.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0"
+  },
+  "devDependencies": {
+    "@sik/dtc-kit-adapter-stellar-sep57": "workspace:*",
+    "@sik/dtc-kit-core": "workspace:*",
+    "@sik/dtc-kit-profile-spec": "workspace:*",
+    "@sik/maker-checker": "workspace:*"
   }
 }

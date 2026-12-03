@@ -32,13 +32,13 @@ Gate reminders: **G-DTCC** (rows `inferred`/`unknown` are labelled in every outp
 | DTC-021 | SAC adapter: offline action plans | 002, 020 | DONE 2026-11-08 |
 | DTC-022 | Spike: whole-token enforcement (SAC 7 decimals, SEP-57 decimals 0) | | PARTIAL 2026-11-08 (SAC half done; SEP-57 decimals-0 half TODO) |
 | DTC-023 | SAC adapter on testnet end to end | 021 | PARTIAL 2026-11-08 (plans submitted on testnet by the spike; live runner target TODO) |
-| DTC-024 | Spike: SEP-57 semantics (forced_transfer vs frozen/paused, deny path) | | TODO |
+| DTC-024 | Spike: SEP-57 semantics (forced_transfer vs frozen/paused, deny path) | | DONE 2026-12-03 (OZ 0.7.1 only; `fixtures/testnet/controls/sep57-semantics.json`) |
 | DTC-025 | SEP-57 adapter: offline action plans | 002, 024 | DONE 2026-11-08 |
-| DTC-026 | SEP-57 adapter on testnet end to end | 025 | TODO |
+| DTC-026 | SEP-57 adapter on testnet end to end | 025 | DONE 2026-12-03 from a recording (`--target testnet-recorded`: SC-018 pass, SC-020 observed); no live runner target |
 | DTC-027 | Event decoders for SEP-41/CAP-67, SAC admin ops and SEP-57 | 021, 025 | TODO |
 | DTC-028 | Spike: contract (C) address as a registered wallet, token side | 023, 026 | TODO |
 | DTC-029 | Spike: wallet-vendor capability refresh and outreach drafts | | TODO |
-| DTC-030 | Implement remaining sandbox-level scenarios | 015, 019, 023, 026 | PARTIAL 2026-11-08 (12 of 13 done; SC-013 and the SEP-57 testnet run of SC-018 TODO) |
+| DTC-030 | Implement remaining sandbox-level scenarios | 015, 019, 023, 026 | PARTIAL (12 of 13 done; SC-013 TODO) |
 | DTC-031 | Profile diff and the DTCC-publication watcher | 001 | PARTIAL 2026-11-08 (diffProfiles done; watcher script TODO) |
 | DTC-032 | Reconciliation: HoldersSnapshot mapping | holders-at-ledger SPEC (written) | DONE 2026-11-08 |
 | DTC-033 | Reconciliation: allocation algorithm and property tests | 010 | DONE 2026-11-08 |

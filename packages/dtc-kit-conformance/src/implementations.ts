@@ -25,6 +25,8 @@ export interface RecordedTestnetRun {
   finishedAt: string;
   asset: { code: string; issuer: string };
   steps: RecordedTestnetStep[];
+  /** SEP-57 runs only: what each simulated variant did (fixtures/testnet/controls/sep57-semantics.json). */
+  semantics?: { id: string; call: string; ok: boolean; errorCode: number | null; events: string[]; ledger: number }[];
 }
 
 export interface ScenarioContext {
@@ -331,7 +333,26 @@ export const IMPLEMENTATIONS: Record<string, Impl> = {
     const plan = ft.body["plan"] as { steps: { signer: string }[] } | undefined;
     c.that(!!plan && plan.steps.every((s) => s.signer !== FAKE_ADDRESSES.birchClient1), "no step is signed by the holder");
     c.note(`adapter ${ctx.adapter.id} planned ${plan?.steps.length ?? 0} step(s)`);
+    // A recorded SEP-57 run adds the on-chain side: the adapter's own plan, signed by the operator only.
+    const rec = ctx.adapter.id === "stellar-sep57" ? step(ctx, /^SC-018 /) : undefined;
+    if (rec) {
+      c.that(rec.successful, "recorded force transfer failed");
+      c.evidence.push({ kind: "sandbox", detail: "in-memory mock DTC registry (fictional institutions)" });
+      c.evidence.push({ kind: "testnet-recorded", detail: rec.step, ...(rec.ledger ? { ledger: rec.ledger } : {}), hash: rec.hash });
+    }
     return c.done();
+  },
+  "SC-020": async (ctx) => {
+    const c = new Check();
+    const wanted = ["from-frozen", "from-partly-frozen", "while-paused"];
+    const seen = (ctx.testnetRun?.semantics ?? []).filter((o) => wanted.includes(o.id));
+    if (seen.length !== wanted.length) {
+      c.that(false, "recorded SEP-57 observations not provided");
+      return c.done();
+    }
+    for (const o of seen) c.evidence.push({ kind: "testnet-recorded", detail: `${o.id}: ${o.call} -> ${o.ok ? "ok" : `error ${o.errorCode}`} (simulated)`, ledger: o.ledger });
+    const reading = "Recorded, not judged: DTCC has not said what its override must do against a frozen address or a paused token.";
+    return { outcome: "observed", detail: [reading], evidence: c.evidence, observation: { variants: seen, reading } };
   },
   "SC-019": async (ctx) => {
     const c = new Check();

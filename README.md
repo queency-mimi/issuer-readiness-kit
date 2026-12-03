@@ -125,7 +125,13 @@ Keys are generated at run time and kept only in the git-ignored `.cache/`. Demo 
 bash scripts/token-invariants/live-demo.sh   # SEP-41 and SEP-57 invariants against the deployed token
 ```
 
-Last recorded run ([report](fixtures/testnet/token-invariants-run.json)): 36 pass, 1 fail, 9 not checked, each with its reason. The failure is real: OpenZeppelin 0.7.1 drops the muxed id from the transfer event (IV-S41-21).
+```sh
+pnpm demo-token:controls   # maker-checker approvals, adapter plans, override behaviour; undoes every change
+```
+
+Recorded 2026-12-03 in [`fixtures/testnet/controls/`](fixtures/testnet/controls/): freeze, forced transfer and unfreeze approved by three people and executed, with the audit log; the DTC adapter's own plans submitted; and one thing to know: on this token the forced transfer also works **to an unverified address**, so that rule has to be enforced before the call.
+
+Last recorded invariant run ([report](fixtures/testnet/token-invariants-run.json)): 36 pass, 1 fail, 9 not checked, each with its reason. The failure is real: OpenZeppelin 0.7.1 drops the muxed id from the transfer event (IV-S41-21).
 
 ## Repository layout
 

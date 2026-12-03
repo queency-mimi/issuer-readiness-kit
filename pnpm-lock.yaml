@@ -26,6 +26,19 @@ importers:
       '@stellar/stellar-sdk':
         specifier: 17.4.0
         version: 17.4.0
+    devDependencies:
+      '@sik/dtc-kit-adapter-stellar-sep57':
+        specifier: workspace:*
+        version: link:../dtc-kit-adapter-stellar-sep57
+      '@sik/dtc-kit-core':
+        specifier: workspace:*
+        version: link:../dtc-kit-core
+      '@sik/dtc-kit-profile-spec':
+        specifier: workspace:*
+        version: link:../dtc-kit-profile-spec
+      '@sik/maker-checker':
+        specifier: workspace:*
+        version: link:../maker-checker
 
   packages/dtc-kit-adapter-stellar-sac:
     dependencies:

@@ -1,0 +1,117 @@
+{
+  "network": "testnet",
+  "script": "packages/demo-token/scripts/controls.ts",
+  "token": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+  "containsSecrets": false,
+  "disclaimer": "DEMO-ONLY testnet run with fictional people. Not audited, not DTC-certified.",
+  "finishedAt": "2026-12-03T01:30:21Z",
+  "asset": {
+    "code": "SIKD",
+    "issuer": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7"
+  },
+  "steps": [
+    {
+      "step": "SC-018 force transfer bob -> alice 10, operator signature only",
+      "action": "force-transfer",
+      "hash": "2e62cdbc0b372431906537e40e2411447377552e988e3c0449dba8ecf1c74606",
+      "ledger": 6047526,
+      "successful": true,
+      "operations": [
+        "forced_transfer"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "910",
+        "bob": "590",
+        "carol": "250",
+        "mallory": "0"
+      }
+    },
+    {
+      "step": "restore: force transfer alice -> bob 10",
+      "action": "force-transfer",
+      "hash": "b01d6faa149c6eeea0f943a5e3fbbfc3ce93b13d90e8b6db7d6ee86676ae538a",
+      "ledger": 6047530,
+      "successful": true,
+      "operations": [
+        "forced_transfer"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "900",
+        "bob": "600",
+        "carol": "250",
+        "mallory": "0"
+      }
+    },
+    {
+      "step": "restrict bob",
+      "action": "restrict",
+      "hash": "d0669ad91366e231953e208e4978ffb58d46d31127b8e23dd39719e074e66dff",
+      "ledger": 6047533,
+      "successful": true,
+      "operations": [
+        "set_address_frozen"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "900",
+        "bob": "600",
+        "carol": "250",
+        "mallory": "0"
+      }
+    },
+    {
+      "step": "unrestrict bob",
+      "action": "unrestrict",
+      "hash": "023515c1e55cce6c089cf1b869ee8d888be4766e5ebfd0fcb56b42d91c2e7ece",
+      "ledger": 6047537,
+      "successful": true,
+      "operations": [
+        "set_address_frozen"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "900",
+        "bob": "600",
+        "carol": "250",
+        "mallory": "0"
+      }
+    },
+    {
+      "step": "mint 5 to alice",
+      "action": "mint",
+      "hash": "8d085cdef171223d8b5042b6280e090ca32f1a3e48cd68e8e9e612767c81045a",
+      "ledger": 6047540,
+      "successful": true,
+      "operations": [
+        "mint"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "905",
+        "bob": "600",
+        "carol": "250",
+        "mallory": "0"
+      }
+    },
+    {
+      "step": "burn 5 from alice",
+      "action": "burn",
+      "hash": "c7ab70bd52cd4aa7923d27b602594c96ccb5d6185b23d06f3ef5c3834484aeb1",
+      "ledger": 6047543,
+      "successful": true,
+      "operations": [
+        "burn"
+      ],
+      "resultCodes": null,
+      "balancesAfter": {
+        "alice": "900",
+        "bob": "600",
+        "carol": "250",
+        "mallory": "0"
+      }
+    }
+  ],
+  "registeredWalletRefusal": "DTC_DEST_NOT_REGISTERED"
+}

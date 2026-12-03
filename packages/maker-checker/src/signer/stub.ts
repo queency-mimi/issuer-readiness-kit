@@ -19,8 +19,9 @@ export type StubMode = "sign" | "decline" | "pending-then-sign";
 
 /**
  * Throwaway-key signer for tests and testnet demos. The ed25519 key is generated at runtime with
- * Keypair.random() inside the constructor and kept in a private field: it is never serialised, logged,
- * returned or written anywhere (G-SECRETS). Scripted behaviours: sign, decline, pending-then-sign.
+ * Keypair.random() (or handed in by a testnet script that already holds a demo key) and kept in a private
+ * field: it is never serialised, logged, returned or written anywhere (G-SECRETS). Scripted behaviours:
+ * sign, decline, pending-then-sign.
  *
  * Before signing an auth entry it recomputes the preimage hash from the entry and the requested expiry and
  * refuses a mismatch, so a coordinator cannot ask it to sign something other than what it shows.
@@ -33,10 +34,10 @@ export class StubSigner implements SignerAdapter {
   readonly #pending = new Map<string, () => Promise<SignerResult<SignedTransaction | SignedAuthEntry | SignedMessage>>>();
   #ticket = 0;
 
-  constructor(id: string, mode: StubMode = "sign") {
+  constructor(id: string, mode: StubMode = "sign", keypair: Keypair = Keypair.random()) {
     this.id = id;
     this.mode = mode;
-    this.#kp = Keypair.random();
+    this.#kp = keypair;
   }
 
   /** Public address of the runtime key. */

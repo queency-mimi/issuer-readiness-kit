@@ -1,0 +1,43 @@
+seq,at,type,actor,requestId,summary
+1,2026-12-03T01:25:53Z,control.built,maker-alice,,control forced_transfer built for CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7
+3,2026-12-03T01:25:54Z,control.built,maker-alice,,control freeze built for CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7
+4,2026-12-03T01:25:54Z,request.proposed,maker-alice,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,control freeze: FREEZE all balances of GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)
+5,2026-12-03T01:25:54Z,approval.recorded,checker-bob,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,checker-bob approve (stellar-sep53)
+6,2026-12-03T01:25:54Z,approval.recorded,checker-carol,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,checker-carol approve (stellar-sep53)
+7,2026-12-03T01:25:54Z,approval.recorded,admin-dana,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,admin-dana approve (stellar-sep53)
+8,2026-12-03T01:25:54Z,request.threshold_met,system,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,threshold met; signing from 2026-12-03T01:26:04Z
+9,2026-12-03T01:26:07Z,auth.planned,system,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,"auth plan 854b671aee0e, 1 slot(s), reason initial"
+10,2026-12-03T01:26:08Z,auth.slot_collected,admin-dana,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,slot 854b671aee0e71eb:0 signed by operator-key
+11,2026-12-03T01:26:09Z,request.signed,checker-carol,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,envelope signed 74cdabdc8306
+12,2026-12-03T01:26:13Z,request.submitted,system,2bf9dface7474bd2c3949078fad253190e6aeec33f203611d559ce6dc9f8be0f,submitted tx a118861799bf ledger 6047505
+13,2026-12-03T01:26:25Z,control.built,maker-alice,,control forced_transfer built for CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7
+14,2026-12-03T01:26:26Z,request.proposed,maker-alice,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,control forced_transfer: FORCED TRANSFER 10. units from GBOF...CM6Y to GBH6...AVRF on token CBT7...PYS7 (operator GATD...FDZC)
+15,2026-12-03T01:26:26Z,approval.recorded,checker-bob,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,checker-bob approve (stellar-sep53)
+16,2026-12-03T01:26:26Z,approval.recorded,checker-carol,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,checker-carol approve (stellar-sep53)
+17,2026-12-03T01:26:26Z,approval.recorded,admin-dana,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,admin-dana approve (stellar-sep53)
+18,2026-12-03T01:26:26Z,request.threshold_met,system,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,threshold met; signing from 2026-12-03T01:26:36Z
+19,2026-12-03T01:26:39Z,auth.planned,system,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,"auth plan f9353aca0213, 1 slot(s), reason initial"
+20,2026-12-03T01:26:39Z,auth.slot_collected,admin-dana,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,slot f9353aca02130cc7:0 signed by operator-key
+21,2026-12-03T01:26:40Z,request.signed,checker-carol,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,envelope signed 3568f391ad41
+22,2026-12-03T01:26:42Z,request.submitted,system,ba5b2cafa33c2c4b5b83d0567ed21c79b9d861548f766defe1371f36c8f7eeaf,submitted tx c54ce3375d95 ledger 6047511
+23,2026-12-03T01:26:54Z,control.built,maker-alice,,control unfreeze built for CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7
+24,2026-12-03T01:26:54Z,request.proposed,maker-alice,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,control unfreeze: UNFREEZE all balances of GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)
+25,2026-12-03T01:26:54Z,approval.recorded,checker-bob,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,checker-bob approve (stellar-sep53)
+26,2026-12-03T01:26:54Z,approval.recorded,checker-carol,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,checker-carol approve (stellar-sep53)
+27,2026-12-03T01:26:54Z,approval.recorded,admin-dana,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,admin-dana approve (stellar-sep53)
+28,2026-12-03T01:26:54Z,request.threshold_met,system,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,threshold met; signing from 2026-12-03T01:27:04Z
+29,2026-12-03T01:27:08Z,auth.planned,system,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,"auth plan 6767b5db6d74, 1 slot(s), reason initial"
+30,2026-12-03T01:27:08Z,auth.slot_collected,admin-dana,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,slot 6767b5db6d74e7fd:0 signed by operator-key
+31,2026-12-03T01:27:09Z,request.signed,checker-carol,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,envelope signed ad2a30024e07
+32,2026-12-03T01:27:13Z,request.submitted,system,a60140c13f8aee4319926a48608a6c556820a469c8a4e344ffd86f1e8c732078,submitted tx 2d87ea3f486f ledger 6047517
+33,2026-12-03T01:27:25Z,control.built,maker-alice,,control forced_transfer built for CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7
+34,2026-12-03T01:27:25Z,request.proposed,maker-alice,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,control forced_transfer: FORCED TRANSFER 10. units from GBH6...AVRF to GBOF...CM6Y on token CBT7...PYS7 (operator GATD...FDZC)
+35,2026-12-03T01:27:25Z,approval.recorded,checker-bob,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,checker-bob approve (stellar-sep53)
+36,2026-12-03T01:27:25Z,approval.recorded,checker-carol,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,checker-carol approve (stellar-sep53)
+37,2026-12-03T01:27:25Z,approval.recorded,admin-dana,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,admin-dana approve (stellar-sep53)
+38,2026-12-03T01:27:25Z,request.threshold_met,system,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,threshold met; signing from 2026-12-03T01:27:35Z
+39,2026-12-03T01:27:39Z,auth.planned,system,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,"auth plan f37620c651d8, 1 slot(s), reason initial"
+40,2026-12-03T01:27:39Z,auth.slot_collected,admin-dana,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,slot f37620c651d83f92:0 signed by operator-key
+41,2026-12-03T01:27:40Z,request.signed,checker-carol,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,envelope signed b3d0f5aac5f7
+42,2026-12-03T01:27:42Z,request.submitted,system,88164514ed10e06d08bbcdeb9345ad036ef477672feb265f2eb30017297468c1,submitted tx 0a4b78732df6 ledger 6047523
+# verified head seq 42 hash fada7b762f1eb54959c29996b6f015825f93520297fda13fc18e7556e0be3de9

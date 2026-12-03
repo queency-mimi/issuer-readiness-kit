@@ -27,6 +27,7 @@
     "mkr:e2e-testnet": "pnpm --filter @sik/maker-checker e2e:testnet",
     "mkr:contract:test": "pnpm --filter @sik/maker-checker contract:test",
     "mkr:contract:build": "pnpm --filter @sik/maker-checker contract:build",
+    "demo-token:controls": "pnpm --filter @sik/demo-token run controls",
     "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy"
   },
   "devDependencies": {
