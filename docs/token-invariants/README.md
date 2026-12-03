@@ -16,7 +16,7 @@ Property/invariant packs for Stellar tokens, run with `proptest` against `soroba
 | Census | 45 tokens, recorded 2026-11-04, ledgers 65,173,046..65,293,974; fixtures + offline re-derivation |
 | Demo app | `web/`: Vite + React + TS strict + Tailwind v4, static, data from `scripts/demo-data.sh` |
 | Known gaps | `cargo audit`: RUSTSEC-2026-0387 (crypto-bigint, transitive via soroban test host, accepted for test-only code, RISKS INV-R18); the 256-case OZ run predates the last wrapper edit |
-| Not done | `run` on testnet (INV-022 BLOCKED), fork runs (INV-023), OZ 0.8.0 / batch functions (INV-032), golden exports (INV-025), schema suite (INV-002), counterexample export (INV-014), `cargo deny` (INV-030), full-history replay (TIN-005 BLOCKED) |
+| Not done | fork runs (INV-023), OZ 0.8.0 / batch functions (INV-032), golden exports (INV-025), schema suite (INV-002), counterexample export (INV-014), `cargo deny` (INV-030), full-history replay (TIN-005 BLOCKED) |
 
 ## Versions
 

@@ -68,7 +68,7 @@ spec  <---- harness           (harness reads scenario JSON from spec; no cycle)
 
 **D9. Auth is mocked (`mock_all_auths`) in the model-checking loop**, with explicit auth assertions as a separate invariant (IV-S41-17, INV-008) so that auth checking does not mask logic bugs and vice versa.
 
-**D10. No network in tests, no keys, no deployment.** Everything runs in `soroban-sdk` testutils. Testnet/fork runs are separate gated tickets (INV-022/023).
+**D10. No network in tests, no keys, no deployment.** Everything runs in `soroban-sdk` testutils. The one exception is `crates/token-invariants-live` (`run`, INV-022): it talks to testnet RPC and is not part of any test; its recorded report is checked offline. Fork runs are INV-023.
 
 ## Interfaces other projects may rely on
 

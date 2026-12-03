@@ -185,10 +185,23 @@ token-invariants list [--pack <id>] [--format table|md]
 token-invariants export --pack <id>          # JSON to stdout
 token-invariants validate <file>             # parses, contentHash, known ids
 token-invariants schema
-token-invariants run --pack <id> --contract <C...>   # not implemented (INV-022/INV-023)
+token-invariants run --pack sep41-core|sep57-trex --contract <C...> --registry <C...>   # testnet only (INV-022)
 ```
 
-Exit codes: 0 ok; 1 error; 70 not implemented. Nothing in the CLI signs or sends a transaction.
+Exit codes: 0 ok; 1 error, a failed invariant or a run that stopped early. Only `run` signs or sends transactions, on testnet only.
+
+### 7.1 `run`: a deployed token on testnet (INV-022)
+
+Runs one scripted sequence over Soroban RPC against a SEP-57 token whose operator you hold (`TOKEN_INVARIANTS_OPERATOR_SECRET`) and whose identity verifier offers `set_verified(account, bool)` and `set_recovery(old, new)`. Actor keys are generated at run time and kept in memory. `scripts/token-invariants/live-demo.sh` runs it against the shared demo token and writes `fixtures/testnet/token-invariants-run.json`.
+
+Limits:
+
+* One fixed sequence, not property-based; each successful action is a transaction (about 40, a few minutes).
+* A failing call is rejected at simulation, so IV-EVT-06 is not observable.
+* Other holders cannot be enumerated: supply is checked as a change from the start.
+* `sep57-trex` and `sep41-core` only. IV-T57-10 needs a compliance contract that can be made to reject.
+* Cleanup unpauses, burns what the run minted, unfreezes and unverifies its accounts. They remain in the event history with zero balance. A killed run leaves that to the operator.
+* An event that has the wrong shape is a failure and the run continues; a wrong outcome or state stops it, and everything not proven is reported `not-checked`.
 
 ## 8. Harness requirements for new subjects
 

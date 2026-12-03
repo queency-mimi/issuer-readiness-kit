@@ -13,5 +13,6 @@ path = "src/main.rs"
 
 [dependencies]
 sik-token-invariants-spec = { path = "../token-invariants-spec" }
+sik-token-invariants-live = { path = "../token-invariants-live" }
 serde_json = { workspace = true }
 clap = { workspace = true }

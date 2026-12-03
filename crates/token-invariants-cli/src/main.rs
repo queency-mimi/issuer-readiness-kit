@@ -2,6 +2,7 @@
 //! `token-invariants` command line (SPEC section 7).
 
 use clap::{Parser, Subcommand};
+use sik_token_invariants_live as live;
 use sik_token_invariants_spec::{catalogue, pack, scenario_pack};
 use std::process::ExitCode;
 
@@ -40,12 +41,28 @@ enum Cmd {
     Validate { file: std::path::PathBuf },
     /// Print the invariant-pack JSON Schema.
     Schema,
-    /// Run the invariants against a deployed token (testnet/fork). Not implemented.
+    /// Run sep41-core / sep57-trex against a SEP-57 token deployed on testnet, over Soroban RPC.
+    /// Sends transactions from throwaway accounts and the token's operator.
     Run {
-        #[arg(long)]
-        pack: String,
+        /// sep41-core and/or sep57-trex (repeatable)
+        #[arg(long = "pack", required = true)]
+        packs: Vec<String>,
         #[arg(long)]
         contract: String,
+        /// Identity verifier offering `set_verified` and `set_recovery`
+        #[arg(long)]
+        registry: String,
+        /// Only `testnet` is accepted (G-VALUE)
+        #[arg(long, default_value = "testnet")]
+        network: String,
+        #[arg(long, default_value = live::DEFAULT_RPC)]
+        rpc_url: String,
+        /// Environment variable holding the operator's S... seed. The seed is never printed.
+        #[arg(long, default_value = "TOKEN_INVARIANTS_OPERATOR_SECRET")]
+        operator_secret_env: String,
+        /// Write the JSON report here
+        #[arg(long)]
+        out: Option<std::path::PathBuf>,
     },
 }
 
@@ -109,7 +126,30 @@ fn run(cli: Cli) -> Result<(), String> {
             println!("ok {}", doc["contentHash"].as_str().unwrap_or(""));
             Ok(())
         }
-        Cmd::Run { .. } => Err("E_NOT_IMPLEMENTED: run against a deployed token is INV-022 (testnet) / INV-023 (fork)".to_string()),
+        Cmd::Run { packs, contract, registry, network, rpc_url, operator_secret_env, out } => {
+            if network != "testnet" {
+                return Err(format!("network {network:?} refused: run writes transactions and supports testnet only (G-VALUE)"));
+            }
+            let secret = std::env::var(&operator_secret_env)
+                .map_err(|_| format!("set {operator_secret_env} to the operator's secret seed (testnet)"))?;
+            let operator = live::Key::from_secret(&secret).map_err(|e| e.to_string())?;
+            let target = live::Target { contract, registry, operator };
+            let report = live::run(&rpc_url, target, &packs).map_err(|e| e.to_string())?;
+            for r in &report.results {
+                println!("{:<11} {:<10} {}", r.status.as_str().to_uppercase(), r.id, r.note);
+            }
+            let s = &report.json["summary"];
+            println!("{} pass, {} fail, {} not checked", s["pass"], s["fail"], s["notChecked"]);
+            if let Some(path) = out {
+                let text = serde_json::to_string_pretty(&report.json).map_err(|e| e.to_string())?;
+                std::fs::write(&path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))?;
+            }
+            match report.aborted {
+                Some(why) => Err(format!("run stopped: {why}")),
+                None if report.failed => Err("invariants failed".to_string()),
+                None => Ok(()),
+            }
+        }
     }
 }
 
@@ -118,7 +158,7 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("{e}");
-            ExitCode::from(if e.starts_with("E_NOT_IMPLEMENTED") { 70 } else { 1 })
+            ExitCode::FAILURE
         }
     }
 }

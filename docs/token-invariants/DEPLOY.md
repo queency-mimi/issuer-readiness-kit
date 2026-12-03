@@ -12,7 +12,7 @@ Nothing in this file has been done. It is the checklist for the publishing phase
 | Invariant packs (JSON) | Release assets of the GitHub repo, or a `packs/` directory in the docs site | `sep41-core.json`, `sep57-trex.json`, `oz-allowlist.json`, `oz-blocklist.json` (pack version 0.2.0, format 0.1.0, each with `contentHash`) | Exported by the CLI; golden-file versioning (INV-025) still TODO |
 | `sik-token-invariants-spec` (catalogue + export) | crates.io | rename to a public name, e.g. `stellar-token-invariants-spec` | Code ready; `publish = false` in the workspace must be flipped per crate |
 | `sik-token-invariants-harness` (runner, model, list and SEP-57 extensions) | crates.io (dev-dependency for token authors) | e.g. `stellar-token-invariants` | Code ready; depends on `soroban-sdk = "25"` with `testutils` |
-| `token-invariants` CLI | crates.io (`cargo install`) and GitHub release binaries | `token-invariants` | `list`, `export`, `validate`, `schema` work; `run` exits 70 (INV-022) |
+| `token-invariants` CLI | crates.io (`cargo install`) and GitHub release binaries | `token-invariants` | `list`, `export`, `validate`, `schema` work offline; `run` drives a token on testnet (INV-022) |
 | `token-census` | Not published as a crate at first; run from source | n/a | Read-only mainnet tool |
 | Test subjects (`subject-min`, `subject-oz`) | **Never published.** Test fixtures with planted bugs | n/a | DEMO-ONLY |
 | Optional GitHub Action | `uses: <owner>/token-invariants-action@v0` running a pack against a token crate's testutils build | not written | Future ticket (not in TASKS yet) |
@@ -53,6 +53,6 @@ None for the web app (static, no keys, no live calls). The census capture uses p
 ## 5. What must never go to mainnet
 
 - No contract from this repository is deployed anywhere. `subject-min` and `subject-oz` are DEMO-ONLY test subjects with planted-bug features; they must never be deployed to mainnet or hold value (G-VALUE).
-- `token-invariants run` against a deployed token (INV-022) is BLOCKED; when built, it refuses the mainnet passphrase and uses testnet throwaway keys generated at runtime, never stored (G-SECRETS).
+- `token-invariants run` (INV-022) refuses any network but testnet, generates its actor keys at run time and never stores them; the operator seed comes from an environment variable (G-SECRETS).
 - The census is read-only: GET and JSON-RPC read methods only; it has no signing code path.
-- No testnet contract IDs exist for this project (nothing has been deployed).
+- The kit's shared demo token and its recorded run are in `fixtures/testnet/`.

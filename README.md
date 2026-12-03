@@ -121,6 +121,12 @@ pnpm demo-token:deploy --force   # new keys and contracts, e.g. after a testnet 
 
 Keys are generated at run time and kept only in the git-ignored `.cache/`. Demo only: not audited, not for value.
 
+```sh
+bash scripts/token-invariants/live-demo.sh   # SEP-41 and SEP-57 invariants against the deployed token
+```
+
+Last recorded run ([report](fixtures/testnet/token-invariants-run.json)): 36 pass, 1 fail, 9 not checked, each with its reason. The failure is real: OpenZeppelin 0.7.1 drops the muxed id from the transfer event (IV-S41-21).
+
 ## Repository layout
 
 ```

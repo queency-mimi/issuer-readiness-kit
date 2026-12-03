@@ -1,0 +1,451 @@
+{
+  "aborted": null,
+  "actors": [
+    "GA2WVYESA5DHRQEBSVV7WRC3IA5FQNTCHZ7NTIEUMIFEFC7FFDUYINHD",
+    "GC7EIWITADCLTP4SWIUJ7BTG7W5RQDC6XIDIAS6GZ6JWSTLPWUZ4WQBG",
+    "GCE7QYHGQVYF6O6DWR34JLBUV5ACXWWQCEENNLSLRNQOAYPKHV7NJTXY",
+    "GA7NJBIKMVHZHPDZMRP4UIE2HWL7QB5WWAWV57NDUUAO4EUTLGCHRVTJ"
+  ],
+  "cleanup": {
+    "left": "the run's accounts stay in the token's event history with zero balance",
+    "restored": true,
+    "supplyAfter": "1750",
+    "supplyBefore": "1750"
+  },
+  "contract": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+  "disclaimer": "One scripted sequence on testnet. Not property-based, not an audit, not a certification.",
+  "identityRegistry": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+  "ledgers": {
+    "end": 6047165,
+    "start": 6047083
+  },
+  "network": "testnet",
+  "operator": "GATDHW7NOTUTGO7TKAMA2ELTY7LIKB3RM572SAYUESHS34E3NOL3FDZC",
+  "packs": [
+    "sep41-core",
+    "sep57-trex"
+  ],
+  "results": [
+    {
+      "id": "IV-S41-01",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "58978e077b49718ee34b150287648a9de996d8cd38b9ec345548a252228df159"
+      ]
+    },
+    {
+      "id": "IV-S41-02",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "485c77d8d1daefa45df5fbfac39c3e97524b61b57461431302b74851b5c34cb7"
+      ]
+    },
+    {
+      "id": "IV-S41-03",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-04",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-05",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-06",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "ecf2dc4fdd730c461b0738042620acb9d762105702038f95122270b3a0af4559"
+      ]
+    },
+    {
+      "id": "IV-S41-07",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "75ec805e9426ccdc0ed2eeccd3575ee03f64863d328255c070610f9fec43ba3b",
+        "170bb7151f3832fb7e5ced3ed2f1ed9f2e38f14e054138da018b25751996955a",
+        "2593f5996a004f6350e1081a2947bba065842a483e72015727d45cc82b8f4542"
+      ]
+    },
+    {
+      "id": "IV-S41-08",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "75ec805e9426ccdc0ed2eeccd3575ee03f64863d328255c070610f9fec43ba3b"
+      ]
+    },
+    {
+      "id": "IV-S41-09",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "1378213dbe542b4af61b734073eab256c9a12c14de287f1561547574c0704f39"
+      ]
+    },
+    {
+      "id": "IV-S41-10",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-11",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-12",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "ad5625190b85e644c18d706ce38d9759cb44a4cc6a5c674d26629cb5e59be772"
+      ]
+    },
+    {
+      "id": "IV-S41-13",
+      "note": "not applicable: SEP-57 replaces SEP-41 burn with the operator burn (IV-T57-03)",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-14",
+      "note": "not applicable: SEP-57 has no burn_from",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-15",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "9a581ea8abad1eadb01d0af4df583158069f110079000ced2f5e35eeb8d3d40d",
+        "28e32a745a012ac63ecc96bf86bac589561baf4ce8e9f5174b15d61fcb70345e"
+      ]
+    },
+    {
+      "id": "IV-S41-16",
+      "note": "not applicable: the token has no clawback function",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-17",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "58978e077b49718ee34b150287648a9de996d8cd38b9ec345548a252228df159",
+        "485c77d8d1daefa45df5fbfac39c3e97524b61b57461431302b74851b5c34cb7",
+        "ecf2dc4fdd730c461b0738042620acb9d762105702038f95122270b3a0af4559",
+        "25f9244e900cbb25aa453b2f9973e7e63746afd9cb35befd8aaca62f22dcd72a",
+        "75ec805e9426ccdc0ed2eeccd3575ee03f64863d328255c070610f9fec43ba3b",
+        "170bb7151f3832fb7e5ced3ed2f1ed9f2e38f14e054138da018b25751996955a",
+        "1378213dbe542b4af61b734073eab256c9a12c14de287f1561547574c0704f39",
+        "ad5625190b85e644c18d706ce38d9759cb44a4cc6a5c674d26629cb5e59be772",
+        "2593f5996a004f6350e1081a2947bba065842a483e72015727d45cc82b8f4542",
+        "cee7cd975a806014972b437fc1f9fc274bebe8613ff98609d6f03e43add0a5fb",
+        "c9281727aeb806014d495f61eb03e0d7d67671d894ab03197fd9fd292c880f26"
+      ]
+    },
+    {
+      "id": "IV-S41-18",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-19",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-20",
+      "note": "checked as a change from the supply at the start; other holders cannot be enumerated",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-S41-21",
+      "note": "transfer: expected events [transfer(5) to_muxed_id=u64:7], the token emitted [transfer(5)]",
+      "pack": "sep41-core",
+      "status": "fail",
+      "transactions": [
+        "25f9244e900cbb25aa453b2f9973e7e63746afd9cb35befd8aaca62f22dcd72a"
+      ]
+    },
+    {
+      "id": "IV-S41-22",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-01",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "58978e077b49718ee34b150287648a9de996d8cd38b9ec345548a252228df159"
+      ]
+    },
+    {
+      "id": "IV-EVT-02",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "75ec805e9426ccdc0ed2eeccd3575ee03f64863d328255c070610f9fec43ba3b"
+      ]
+    },
+    {
+      "id": "IV-EVT-03",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "9a581ea8abad1eadb01d0af4df583158069f110079000ced2f5e35eeb8d3d40d"
+      ]
+    },
+    {
+      "id": "IV-EVT-04",
+      "note": "not applicable: SEP-57 replaces SEP-41 burn with the operator burn (IV-T57-03)",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-05",
+      "note": "not applicable: the token has no clawback function",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-06",
+      "note": "a failing call is rejected at simulation, so there is no applied transaction to inspect",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-07",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-08",
+      "note": "a property of the event checker, tested locally, not of a deployed token",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-EVT-09",
+      "note": "",
+      "pack": "sep41-core",
+      "status": "pass",
+      "transactions": [
+        "1378213dbe542b4af61b734073eab256c9a12c14de287f1561547574c0704f39"
+      ]
+    },
+    {
+      "id": "IV-EVT-10",
+      "note": "a property of the event checker, tested locally, not of a deployed token",
+      "pack": "sep41-core",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-T57-01",
+      "note": "checked as a change from the supply at the start; other holders cannot be enumerated",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-T57-02",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "9a581ea8abad1eadb01d0af4df583158069f110079000ced2f5e35eeb8d3d40d",
+        "28e32a745a012ac63ecc96bf86bac589561baf4ce8e9f5174b15d61fcb70345e"
+      ]
+    },
+    {
+      "id": "IV-T57-03",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "f6e7e9bb599b84b66aa3e770831dafd246221dbe016255737f48c51d65d72211"
+      ]
+    },
+    {
+      "id": "IV-T57-04",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "9b5514366bf948759d328c88ec6f5bd1db06a065dd60f1727ed7a403e11e485a"
+      ]
+    },
+    {
+      "id": "IV-T57-05",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "9b5514366bf948759d328c88ec6f5bd1db06a065dd60f1727ed7a403e11e485a",
+        "f6e7e9bb599b84b66aa3e770831dafd246221dbe016255737f48c51d65d72211",
+        "76c467e75fbf36a1124ae398d2f21fd389ef4987d0b434195c93168f7db8f0b9"
+      ]
+    },
+    {
+      "id": "IV-T57-06",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "4fa332ba42abc272d5d37a4c5a53981906980f7344283425828393dda2e6e272",
+        "9505a55715ece99b2b420036add4fbbd80b0a2bc277b1b30dc74ead5ecf07582",
+        "126103003cd5b7a7115eaa23c0788e27b2672e01f3eb89b133a5b70016400961"
+      ]
+    },
+    {
+      "id": "IV-T57-07",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "1380d144335872813f4898cb1a3eb4e8053eac6f0bd1df09daa28364bb624e6e",
+        "cee7cd975a806014972b437fc1f9fc274bebe8613ff98609d6f03e43add0a5fb",
+        "751dd528b852723bdef1f31c5e6722fb018d34c67052554b9e5f8d03ea21a18c",
+        "b3456942fc79d318889f8c27ea1f71f71f0d2e589a27eb022f7444c6aa150ebd",
+        "9f354ea4041b4e06dba1d1b0c4d9ac0cb08354a60aced4d5ae27fa3c6d9ec38d"
+      ]
+    },
+    {
+      "id": "IV-T57-08",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "76c467e75fbf36a1124ae398d2f21fd389ef4987d0b434195c93168f7db8f0b9"
+      ]
+    },
+    {
+      "id": "IV-T57-09",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "500509bd6d339ee593b7b24b369fd97d5655fde37a94e8a9b16ec4de39c3d0d4",
+        "77326cda4922997a366e5b69e0366fd3949a39175c11b0604badf14d2179e735",
+        "c9281727aeb806014d495f61eb03e0d7d67671d894ab03197fd9fd292c880f26"
+      ]
+    },
+    {
+      "id": "IV-T57-10",
+      "note": "the deployed compliance contract allows everything and cannot be made to reject",
+      "pack": "sep57-trex",
+      "status": "not-checked",
+      "transactions": []
+    },
+    {
+      "id": "IV-T57-11",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": []
+    },
+    {
+      "id": "IV-T57-12",
+      "note": "non-operator calls rejected at simulation; operator authorisation required on every control call",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "9a581ea8abad1eadb01d0af4df583158069f110079000ced2f5e35eeb8d3d40d",
+        "28e32a745a012ac63ecc96bf86bac589561baf4ce8e9f5174b15d61fcb70345e",
+        "4fa332ba42abc272d5d37a4c5a53981906980f7344283425828393dda2e6e272",
+        "9505a55715ece99b2b420036add4fbbd80b0a2bc277b1b30dc74ead5ecf07582",
+        "1380d144335872813f4898cb1a3eb4e8053eac6f0bd1df09daa28364bb624e6e",
+        "751dd528b852723bdef1f31c5e6722fb018d34c67052554b9e5f8d03ea21a18c",
+        "9b5514366bf948759d328c88ec6f5bd1db06a065dd60f1727ed7a403e11e485a",
+        "f6e7e9bb599b84b66aa3e770831dafd246221dbe016255737f48c51d65d72211",
+        "b3456942fc79d318889f8c27ea1f71f71f0d2e589a27eb022f7444c6aa150ebd",
+        "500509bd6d339ee593b7b24b369fd97d5655fde37a94e8a9b16ec4de39c3d0d4",
+        "77326cda4922997a366e5b69e0366fd3949a39175c11b0604badf14d2179e735",
+        "1853dead3eaa1084c3bb7c9e368289b3c3791ca050eb751c1a7996fd3915bf0a",
+        "894016bb34a531a648a2ae3b660982b64d12ccc904bcc1894b3133c5cc6b8de0",
+        "9f354ea4041b4e06dba1d1b0c4d9ac0cb08354a60aced4d5ae27fa3c6d9ec38d",
+        "126103003cd5b7a7115eaa23c0788e27b2672e01f3eb89b133a5b70016400961",
+        "76c467e75fbf36a1124ae398d2f21fd389ef4987d0b434195c93168f7db8f0b9"
+      ]
+    },
+    {
+      "id": "IV-T57-13",
+      "note": "",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "1853dead3eaa1084c3bb7c9e368289b3c3791ca050eb751c1a7996fd3915bf0a",
+        "894016bb34a531a648a2ae3b660982b64d12ccc904bcc1894b3133c5cc6b8de0"
+      ]
+    },
+    {
+      "id": "IV-T57-14",
+      "note": "the SEP-41 checks of this run, on a SEP-57 token",
+      "pack": "sep57-trex",
+      "status": "pass",
+      "transactions": [
+        "58978e077b49718ee34b150287648a9de996d8cd38b9ec345548a252228df159"
+      ]
+    }
+  ],
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "schema": "sik.live-invariants/1",
+  "summary": {
+    "fail": 1,
+    "notChecked": 9,
+    "pass": 36
+  },
+  "transactionsApplied": 43,
+  "wasmSha256": "48b6e9c59a736062499712b026c6c1c75f355637f59b7d2c2220ce5201e58e1a"
+}

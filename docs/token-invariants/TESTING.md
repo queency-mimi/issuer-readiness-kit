@@ -20,7 +20,7 @@
 | CLI | (INV-002) | export validates against the schema |
 | OZ subjects | `crates/subject-oz/tests/oz.rs` (2026-11-08) | OZ 0.7.1 fungible (sep41-core), allowlist, blocklist, RWA (sep57-trex + IV-T57-14 SEP-41 paths): 6 properties (`PROPTEST_CASES`, default 24 each) + 12 fixed sequences, including the two tests that pin OZ 0.7.1 RWA deviations |
 | OZ mutants | `crates/subject-oz/tests/mutants.rs` | 29 `bug-oz-*` features in the wrappers (never in OZ code), one per list/SEP-57 invariant plus IV-S41-09 on the SEP-57 token |
-| Testnet / fork | (INV-022/023) | not yet; gated |
+| Testnet | `scripts/token-invariants/live-demo.sh` (INV-022) | recorded in `fixtures/testnet/token-invariants-run.json`; fork runs (INV-023) not yet |
 
 ## Commands
 

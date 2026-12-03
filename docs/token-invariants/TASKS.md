@@ -120,7 +120,7 @@ Status: DONE(2026-11-08, IV-T57-10..14 implemented; IV-T57-14 runs the SEP-41 st
 ### INV-022 `run` against a deployed token on testnet
 Deps: INV-018. Size L. Touches: `crates/cli`, `crates/harness`.
 Acceptance: `token-invariants run --pack sep41-core --contract C... --network testnet` drives the pack over RPC with throwaway keys **generated at runtime** (never stored, G-SECRETS), testnet only; refuses mainnet passphrase (G-VALUE); idempotent cleanup notes; documented limits (each action is a transaction).
-Status: BLOCKED(design: needs a testnet RPC endpoint choice and a funded throwaway account via friendbot; no agent writes to mainnet). Review with the user before starting.
+Status: DONE (2026-12-03, kit milestone M13). Public SDF testnet RPC and Friendbot, as for the kit's demo token. `crates/token-invariants-live`; demo-token run: 36 pass, 1 fail (IV-S41-21, the known OZ 0.7.1 gap), 9 not checked.
 
 ### INV-023 SPIKE: fork run against mainnet state (read-only)
 Deps: INV-018. Size M. Touches: SOURCES, RISKS.

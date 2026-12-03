@@ -19,6 +19,7 @@ members = [
   "crates/token-invariants-subject-min",
   "crates/token-invariants-subject-oz",
   "crates/token-invariants-cli",
+  "crates/token-invariants-live",
   "crates/token-invariants-census",
 ]
 
