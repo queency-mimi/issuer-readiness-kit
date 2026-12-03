@@ -8,3 +8,8 @@ dtc-kit, holders-at-ledger, token-invariants, preflight-harness and
 maker-checker. Third-party code copied into this repository, if any, is listed
 here with its source, commit and licence. Normal package-manager dependencies
 are not copied code and are recorded in the lockfiles.
+
+The console in `web/` uses design tokens and components copied from the parent
+Stellar Institutional Kit (Apache-2.0). Its built output bundles the Geist and
+Geist Mono fonts (SIL Open Font License 1.1), Phosphor icons and React (MIT) and
+the Stellar SDK (Apache-2.0); their licence texts ship in `web/public/licenses/`.

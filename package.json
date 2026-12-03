@@ -12,8 +12,8 @@
   "scripts": {
     "lint": "node scripts/dtc-kit/lint.ts && node packages/preflight-harness/scripts/lint.ts && node packages/preflight-harness/scripts/check-inventory.ts && node packages/maker-checker/scripts/lint.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test \"packages/*/test/*.test.ts\"",
-    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "test": "node --test \"packages/*/test/*.test.ts\" \"web/test/*.test.ts\"",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm web:build",
     "check:all": "bash scripts/check.sh",
     "dtc:profiles": "node packages/dtc-kit-profile-spec/src/cli.ts",
     "dtc:conformance": "node packages/dtc-kit-conformance/src/bin.ts",
@@ -29,7 +29,9 @@
     "mkr:contract:test": "pnpm --filter @sik/maker-checker contract:test",
     "mkr:contract:build": "pnpm --filter @sik/maker-checker contract:build",
     "demo-token:controls": "pnpm --filter @sik/demo-token run controls",
-    "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy"
+    "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy",
+    "web": "pnpm --filter @sik/web run dev",
+    "web:build": "pnpm --filter @sik/web run build"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

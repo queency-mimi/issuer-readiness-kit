@@ -122,6 +122,17 @@ It answers the five questions for one token and writes `pack.json` and a printab
 
 The demo token's pack is not a clean sheet: a frozen and an unverified wallet cannot receive, one SEP-41 invariant fails, only 4 of its 44 administrative operations have an approval record (the rest are setup and test runs with the operator key), and the token does not itself stop a forced transfer to an unverified address.
 
+## Console
+
+```sh
+pnpm web          # development server
+pnpm web:build    # static build in web/dist
+```
+
+The five questions, the evidence pack and a live testnet tab in one page. Everything but the live tab is
+built from the committed packs and works offline. The live tab only simulates against testnet: no key, no
+wallet, nothing sent. See [web/README.md](web/README.md).
+
 ## Shared demo token (testnet)
 
 All five checks are meant to run against one token. It is a SEP-57 token (OpenZeppelin `stellar-tokens` 0.7.1) with 0 decimals and a deliberately minimal identity and compliance registry, recorded in [`fixtures/testnet/demo-token.json`](fixtures/testnet/demo-token.json): holders, one frozen address, one never-verified account.
