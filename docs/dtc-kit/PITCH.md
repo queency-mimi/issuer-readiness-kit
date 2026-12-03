@@ -33,7 +33,7 @@ Wallet and custody vendors who must support DTC-token operations on Stellar (the
 |---|---|---|
 | Tests passing (lint, typecheck, unit, property, fixture replay) | 260 of 260 | [M] 2026-11-08 |
 | Readiness scenarios on the sandbox | 25 pass, 0 fail, 11 skipped (of 36) | [M] `pnpm demo:data` |
-| Same pack with the SAC adapter and the recorded testnet run | 28 pass, 1 observed, 0 fail, 7 skipped | [M] |
+| Same pack with the SAC adapter and the recorded testnet run | 27 pass, 1 observed, 0 fail, 8 skipped | [M] |
 | Stellar testnet transactions recorded from adapter plans | 15, ledgers 5,621,465 to 5,621,491 | [P] fixture with SHA-256 |
 | Override as one transaction [clawback, issuer payment] | succeeded; with the destination deauthorised the whole transaction failed (`op_success, op_not_authorized`) and the holder kept 10 tokens | [P] ledgers 5,621,476 and 5,621,480 |
 | Allocation invariants | 10,000 seeded random cases: sum equals credit, no negatives, order-independent | [M] |

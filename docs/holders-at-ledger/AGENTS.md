@@ -1,6 +1,6 @@
 # holders-at-ledger: instructions for agents
 
-Follow `docs/AGENT_GUIDE.md` (programme root), then read in this order: `README.md`, `SPEC.md`, `ARCHITECTURE.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`.
+Follow [`docs/GATES.md`](../GATES.md), then read in this order: `README.md`, `SPEC.md`, `ARCHITECTURE.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`.
 
 Project rules:
 

@@ -64,7 +64,7 @@ Design: kit foundation copied into `web/src/styles/kit` and `web/src/ui/kit`, pr
 | M3/M4 sandbox, handler, runner | Done; five scenarios pass in-process and over HTTP |
 | M5 SAC adapter + testnet spike | Done; 15 testnet transactions recorded (ledgers 5,621,465-5,621,491); replay test offline |
 | M6 SEP-57 plans | Done (plans only; not run on testnet) |
-| M7 conformance runner | Done; 29 of 36 scenarios executable; sandbox 25 pass / 11 skipped; recorded testnet 28 pass / 1 observed / 7 skipped |
+| M7 conformance runner | Done; 29 of 36 scenarios executable; sandbox 25 pass / 11 skipped; recorded testnet 27 pass / 1 observed / 8 skipped |
 | M8 reconciliation | Done (DTC-032/033/034); CLI (rest of DTC-035) not built |
 | M9 console | Done; builds offline; checked by hand in Chrome, both themes, 1440 px and 390 px |
 | M10 docs | DEMO.md, PITCH.md, DEPLOY.md, README, TASKS, SPEC, TESTING, RISKS updated |

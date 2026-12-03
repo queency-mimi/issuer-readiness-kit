@@ -1,5 +1,7 @@
 # preflight-harness (`@sik/preflight-harness`, ticket prefix PFH)
 
+> Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
+
 **MVP (2026-11-08). Read-only on mainnet. Never signs or submits on mainnet. Not a new receive-check library.**
 
 A differential test harness for the Stellar libraries that answer "can this destination receive this asset?", plus a DTC registered-wallet readiness scenario pack. Demo: `DEMO.md`. Investor brief: `PITCH.md`. Later-phase hosting/publishing: `DEPLOY.md`. Plan and scope: `MVP-PLAN.md`. First findings: `docs/FINDINGS-2026-11-08.md`.
@@ -31,7 +33,7 @@ Not verified: `pnpm audit` (root and web) timed out against registry.npmjs.org i
 
 ## Read order
 
-`../../docs/AGENT_GUIDE.md`, `../../docs/GATES.md`, `../../docs/CONVENTIONS.md`, then `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
+[`docs/GATES.md`](../GATES.md), then `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
 
 ## Layout
 

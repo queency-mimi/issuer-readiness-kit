@@ -1,5 +1,7 @@
 # dtc-kit: DTC Participant Kit
 
+> Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
+
 Lets a DTC participant, a wallet vendor or a Stellar issuer test readiness **before DTCC publishes its Stellar requirements**. Gate G-DTCC: the DTCC Stellar spec is unpublished, so every dependency on it is a row in a requirements profile with a status `published | inferred | unknown`, a source URL, a date and a confidence. When DTCC publishes, the data changes, not the code.
 
 > **DTC-shaped, not DTC-certified.** This kit models public DTCC and SEC material (no-action letter, FAQ, Learning Center help pages, product page). It does not implement DTCC's API, does not use login-gated documents, and its outputs must never be described as "DTC-compatible". Fictional institutions only. Not legal advice.
@@ -15,7 +17,7 @@ Working MVP, not deployed or published. Demo: [DEMO.md](DEMO.md). Brief: [PITCH.
 | Mock DTC registry + HTTP API | Working (in-memory) | all routes implemented; five scripted scenarios pass in-process and over HTTP |
 | SAC adapter | Working, testnet-proven | plans with unsigned envelopes; 15 testnet transactions recorded (ledgers 5,621,465-5,621,491); atomic override shown at 5,621,476 / 5,621,480 |
 | SEP-57 adapter | Plans only | **not yet run on testnet** (DTC-024, DTC-026) |
-| Conformance runner + pack | Working | sandbox: 25 pass, 0 fail, 11 skipped of 36; with recorded testnet + SAC: 28 pass, 1 observed, 0 fail, 7 skipped |
+| Conformance runner + pack | Working | sandbox: 25 pass, 0 fail, 11 skipped of 36; with recorded testnet + SAC: 27 pass, 1 observed, 0 fail, 8 skipped |
 | Reconciliation (allocation, breaks, HoldersSnapshot mapping) | Working | 10,000-case property test; one test per break code; golden mainnet snapshot mapped |
 | Web console (`web/`) | Builds, static | `cd web && pnpm build`; runs the registry and runner in the browser |
 | docker-compose | **Not run** | no docker on the build machine (DTC-017) |
@@ -41,7 +43,7 @@ Nothing here has been run against a real DTC environment. No mainnet reads or wr
 
 ## Read order (for agents)
 
-1. `../../docs/AGENT_GUIDE.md`, `../../docs/GATES.md`, `../../docs/CONVENTIONS.md`, `../../docs/ARCHITECTURE.md`
+1. [`docs/GATES.md`](../GATES.md) and the [documentation index](../README.md)
 2. This README, [SPEC.md](SPEC.md) (normative), [ARCHITECTURE.md](ARCHITECTURE.md), [BUILD-PLAN.md](BUILD-PLAN.md), [TASKS.md](TASKS.md), [RISKS.md](RISKS.md), [PRIOR-ART.md](PRIOR-ART.md), [TESTING.md](TESTING.md), [SOURCES.md](SOURCES.md), [AGENTS.md](AGENTS.md)
 3. Take the lowest-numbered `TODO` ticket whose dependencies are `DONE`. Open next (2026-11-08): DTC-006 (re-verify published rows), DTC-024/026 (SEP-57 on testnet), DTC-029, DTC-038, DTC-041/042 (publication).
 
@@ -71,7 +73,7 @@ cd web && pnpm install --ignore-workspace && pnpm build   # the console
 | Command | Outcome |
 |---|---|
 | `pnpm check` | OK: lint ok (43 tickets), typecheck clean, 260 tests, 260 pass, 0 fail |
-| `pnpm demo:data` | OK: 5/5 scripted over HTTP; sandbox 25 pass / 0 fail / 11 skipped; testnet-recorded 28 pass / 1 observed / 0 fail / 7 skipped |
+| `pnpm demo:data` | OK: 5/5 scripted over HTTP; sandbox 25 pass / 0 fail / 11 skipped; testnet-recorded 27 pass / 1 observed / 0 fail / 8 skipped |
 | `pnpm testnet:spike` | OK once, 2026-11-08 09:44 UTC: 15 transactions on Stellar testnet (11 succeeded, 4 rejected as each step expected) |
 | `cd web && pnpm build` | OK: tsc clean, vite build (676 kB JS, 178 kB gzip). No automated UI tests; checked by hand and by an independent Playwright pass (2026-11-08) |
 | `docker compose ... up` | **NOT RUN**: docker is not installed (DTC-017) |

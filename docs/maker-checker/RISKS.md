@@ -1,6 +1,6 @@
 # RISKS: maker-checker
 
-Gates: see `../../docs/GATES.md`. Status date 2026-10-31. Likelihood/impact are judgements [I], not measurements.
+Gates: see [`docs/GATES.md`](../GATES.md). Status date 2026-10-31. Likelihood/impact are judgements [I], not measurements.
 
 ## Gates that apply
 

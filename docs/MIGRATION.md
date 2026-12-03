@@ -31,16 +31,16 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `dtc-kit/scripts/{capture-fixture,lint}.ts` | `scripts/dtc-kit/` | n/a | done (M2) |
 | `dtc-kit/scripts/demo-data.ts` | moves with the web console | n/a | planned (M19) |
 | `dtc-kit/fixtures` | `fixtures/dtc-kit/` | n/a | done (M2) |
-| `dtc-kit/*.md`, `dtc-kit/readiness-pack` | `docs/dtc-kit/`, `docs/dtc-kit/readiness-pack/` | n/a | copied (M2); links fixed in M7 |
+| `dtc-kit/*.md`, `dtc-kit/readiness-pack` | `docs/dtc-kit/`, `docs/dtc-kit/readiness-pack/` | n/a | done (M2, M7) |
 | `preflight-harness/{src,test,scripts}` | `packages/preflight-harness` (`test/golden/` stays with the tests) | `@sik/preflight-harness` | done (M3) |
 | `preflight-harness/schemas` | `schemas/preflight-harness/` | n/a | done (M3) |
 | `preflight-harness/fixtures` | `fixtures/preflight-harness/` | n/a | done (M3) |
-| `preflight-harness/*.md`, `docs/FINDINGS-2026-11-08.md` | `docs/preflight-harness/` | n/a | copied (M3); links fixed in M7 |
+| `preflight-harness/*.md`, `docs/FINDINGS-2026-11-08.md` | `docs/preflight-harness/` | n/a | done (M3, M7) |
 | `preflight-harness/web`, `scripts/demo-data.ts` output | `scripts/demo-data.ts` moved with the package; it still writes to `packages/preflight-harness/web/`, re-pointed when the console lands | n/a | planned (M19) |
 | `maker-checker/{src,test,scripts,openapi}` | `packages/maker-checker` (OpenAPI stays beside the server it describes) | `@sik/maker-checker` | done (M3) |
 | `maker-checker/schemas` | `schemas/maker-checker/` | n/a | done (M3) |
 | `maker-checker/fixtures` (incl. `wasm/rwa-demo.wasm`) | `fixtures/maker-checker/` | n/a | done (M3) |
-| `maker-checker/*.md` | `docs/maker-checker/` | n/a | copied (M3); links fixed in M7 |
+| `maker-checker/*.md` | `docs/maker-checker/` | n/a | done (M3, M7) |
 | `maker-checker/web`, `scripts/build-demo-data.ts` output | `scripts/build-demo-data.ts` moved with the package; it still writes to `packages/maker-checker/web/`, re-pointed when the console lands | n/a | planned (M19) |
 
 ## Rust (`crates/`, one workspace)
@@ -70,7 +70,7 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `holders-at-ledger/site` (Astro + Starlight) | decide: kit docs site or drop | open (not copied in M4) |
 | `holders-at-ledger/web/test/verify.test.ts` (third, browser-side verifier over `fixtures/explorer/`) | moves with the web console; until then the Rust and Python verifiers cover the same fixtures | planned (M19) |
 | `holders-at-ledger/drafts/` (unsent upstream comment, G-OUTREACH) | stays in the source project; not part of the kit | not moved |
-| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3), holders-at-ledger (M4) copied; token-invariants (M5); links in M7 |
+| each project's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES | `docs/<tool>/` | dtc-kit (M2), preflight-harness and maker-checker (M3), holders-at-ledger (M4) done: copied with each move, links fixed in M7 |
 
 ## Cross-tool links rewritten on the move
 
@@ -96,6 +96,6 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `scripts/token-invariants/*` | `cd "$(dirname "$0")/.."`; wasm built with `--release` | `cd "$(dirname "$0")/../.."`; the root release profile is for host binaries, so wasm builds use `--profile release-wasm`; `check.sh` and `record-tests.sh` are scoped to the six crates | done (M5) |
 | `scripts/holders-at-ledger/check.sh` | whole workspace | the seven `sik-holders-at-ledger-*` packages plus the Python verifier; `scripts/check.sh` runs the Python verifier too | done (M4) |
 
-## Known doc mismatch carried over (fix in M7)
+## Fixed doc mismatch (M7)
 
-dtc-kit's README says the recorded-testnet conformance run gives "28 pass, 1 observed, 0 fail, 7 skipped". The CLI (`pnpm dtc:conformance run --target testnet-recorded --adapter stellar-sac`) gives 27 pass, 1 observed, 0 fail, 8 skipped, both in the original dtc-kit folder and here. The move did not change it.
+dtc-kit's documents said the recorded-testnet conformance run gives "28 pass, 1 observed, 0 fail, 7 skipped". The CLI (`pnpm dtc:conformance run --target testnet-recorded --adapter stellar-sac`) gives 27 pass, 1 observed, 0 fail, 8 skipped, both in the original dtc-kit folder and here. The documents now say what the CLI prints.

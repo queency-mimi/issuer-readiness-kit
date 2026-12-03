@@ -1,6 +1,6 @@
 # token-invariants: RISKS
 
-Gates are defined in `docs/GATES.md`.
+Gates are defined in [`docs/GATES.md`](../GATES.md).
 
 ## Gates touched
 

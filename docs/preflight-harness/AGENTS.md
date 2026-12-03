@@ -1,6 +1,6 @@
 # AGENTS: preflight-harness
 
-Read `../../docs/AGENT_GUIDE.md`, `../../docs/GATES.md`, `../../docs/CONVENTIONS.md` first; then this project's README, SPEC, ARCHITECTURE, TASKS, RISKS, PRIOR-ART. Work inside this directory only. Do not commit.
+Read [`docs/GATES.md`](../GATES.md) first; then this project's README, SPEC, ARCHITECTURE, TASKS, RISKS, PRIOR-ART. Work inside this directory only. Do not commit.
 
 Project rules:
 

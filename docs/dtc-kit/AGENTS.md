@@ -1,6 +1,6 @@
 # AGENTS (dtc-kit)
 
-Follow `../../docs/AGENT_GUIDE.md` and `../../docs/GATES.md` first. Project specifics:
+Follow [`docs/GATES.md`](../GATES.md) first. Project specifics:
 
 1. **Label everything.** Never write "DTC-compatible", "certified" or "DTCC requires" about a Stellar row. Use the row's status. Output that depends on `inferred`/`unknown` rows carries a `TrustLabel` (G-DTCC). Disclaimer wording is fixed: "DTC-shaped, not DTC-certified."
 2. **Requirements are data.** Never hard-code hours, statuses, capture time or whole-token rules in code; read the row. To change a requirement, change the profile JSON, bump `version`, run `pnpm test`.

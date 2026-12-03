@@ -128,6 +128,8 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 ## Documentation
 
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
+- [`docs/README.md`](docs/README.md): documentation index
+- [`docs/GATES.md`](docs/GATES.md): what the kit never claims or does, including testnet-only writes
 - [`docs/adr/ADR-0001-monorepo.md`](docs/adr/ADR-0001-monorepo.md): why the five tools share one repository
 - [`docs/MIGRATION.md`](docs/MIGRATION.md): where each source file lands, and its move status
 - [`docs/dtc-kit/`](docs/dtc-kit/), [`docs/preflight-harness/`](docs/preflight-harness/), [`docs/maker-checker/`](docs/maker-checker/), [`docs/holders-at-ledger/`](docs/holders-at-ledger/), [`docs/token-invariants/`](docs/token-invariants/): each tool's specification, architecture, risks and testing

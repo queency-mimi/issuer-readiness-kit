@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+echo "== Markdown links"
+python3 -I scripts/check-links.py
+
 if ls packages/*/package.json >/dev/null 2>&1 || [ -f web/package.json ]; then
   echo "== TypeScript"
   pnpm check

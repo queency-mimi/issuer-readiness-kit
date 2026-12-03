@@ -1,5 +1,7 @@
 # maker-checker (`@sik/maker-checker`, ticket prefix MKR)
 
+> Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
+
 **DEMO-ONLY. Testnet only. Not audited. Holds no long-lived keys. Not a signer, not a wallet, not a custodian.**
 
 A headless **policy and audit layer for multi-party Soroban authorisation**. It sits on top of existing signers (wallets, KMS/HSM, custody APIs, or a UI such as `tupui/stellar-stratum` through XDR hand-off) through an adapter interface, and provides:
@@ -55,7 +57,7 @@ Test count: 70 TypeScript tests in 10 files (`pnpm test`) plus 4 contract tests 
 
 ## Read order
 
-`../../docs/AGENT_GUIDE.md`, `../../docs/GATES.md`, `../../docs/CONVENTIONS.md`, then here: `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
+[`docs/GATES.md`](../GATES.md), then here: `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # holders-at-ledger: RISKS
 
-Gates are defined in `docs/GATES.md`. Tags per `docs/CONVENTIONS.md`.
+Gates are defined in [`docs/GATES.md`](../GATES.md). Tags per `docs/CONVENTIONS.md`.
 
 ## Gates touched
 

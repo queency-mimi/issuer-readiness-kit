@@ -32,7 +32,7 @@ Each tool arrives unchanged, with its own checks green, before anything is merge
 | M4 | holders-at-ledger moves in | M | 7 crates in the Cargo workspace, `fork-test/` separate; 63 tests offline; Python verifier passes; no `.cache/` in git | done: 7 crates, 63/63 tests offline, clippy and fmt clean, Python verifier passes on the example, the golden and all 49 explorer snapshots, fixtures byte-identical, no `.cache/`; `fork-test/` 1/1; full `scripts/check.sh` green |
 | M5 | token-invariants moves in | M | 6 crates in the workspace; wasm subjects build with `--profile release-wasm`; 69 tests and all 56 planted bugs caught; census re-derives offline | done: 6 crates, 69/69 tests, 56/56 planted bugs caught, census re-derives offline, the four exported packs byte-identical to the source project's; lockfiles merged with four patch bumps (`cc`, `jiff`, `jiff-core`, `jiff-static`) |
 | M6 | CI | S | GitHub Actions runs `scripts/check.sh` on every push (Node + Rust caches); status badge in README | planned |
-| M7 | One set of docs | M | each tool's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES under `docs/<tool>/`; root `docs/GATES.md` (G-DTCC, G-VALUE, testnet-only writes); every link resolves | planned |
+| M7 | One set of docs | M | each tool's SPEC, ARCHITECTURE, RISKS, TESTING, PRIOR-ART, SOURCES under `docs/<tool>/`; root `docs/GATES.md` (G-DTCC, G-VALUE, testnet-only writes); every link resolves | done: documents under `docs/<tool>/`, `docs/GATES.md`, `docs/README.md` with the path map for the standalone-era documents; `scripts/check-links.py` (part of `scripts/check.sh`) finds 0 broken links or anchors; dtc-kit's recorded-testnet counts corrected |
 
 ### Phase B: Shared formats (M8-M10)
 
