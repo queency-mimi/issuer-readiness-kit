@@ -1,0 +1,20 @@
+{
+  "name": "@sik/scenario-pack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "The kit's one scenario-pack format: JSON Schema, types, id namespaces and checks.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./lint": "./src/lint.ts",
+    "./schema": "./schema/scenario-pack.schema.json"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

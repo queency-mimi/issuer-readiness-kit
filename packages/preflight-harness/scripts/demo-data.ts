@@ -3,10 +3,10 @@
 // comes from this file, which carries its provenance (recorded testnet capture: ledgers, dates, tools).
 // Output: web/src/data/report.json and web/public/dtc-wallet-readiness.pack.json. Deterministic for the same
 // fixtures and library versions: the "generated" stamp is the latest fixture capture time, not the clock.
+import { schemaProblems } from "@sik/scenario-pack/lint";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Ajv2020 } from "ajv/dist/2020.js";
 import { runHarness } from "../src/run.ts";
 import { runDtcScenarios } from "../src/dtc/run.ts";
 import { buildScenarioPack } from "../src/export/scenario-pack.ts";
@@ -32,15 +32,12 @@ const pick = <K extends "rpcVersion" | "horizonVersion" | "protocolVersion">(k: 
 const seedRunsDir = join(root, "../../fixtures/preflight-harness/seed-runs");
 const seedRuns = existsSync(seedRunsDir) ? readdirSync(seedRunsDir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(seedRunsDir, f), "utf8")) as { ranAt: string; setupTransactions: { purpose: string; hash: string }[]; addresses: Record<string, unknown> }) : [];
 
-// Pack: build, and validate against dtc-kit's published schema in this repository (read as JSON only).
-const pack = buildScenarioPack(DTC_SCENARIOS, { version: "2026-11-08" });
-const schemaPath = join(root, "../dtc-kit-conformance/schema/scenario-pack.schema.json");
-let packCheck: { validatedAgainst: string | null; errors: { path: string; message: string }[] } = { validatedAgainst: null, errors: [] };
-if (existsSync(schemaPath)) {
-  const validate = new Ajv2020({ strict: false, allErrors: true }).compile(JSON.parse(readFileSync(schemaPath, "utf8")) as object);
-  validate(pack);
-  packCheck = { validatedAgainst: "dtc-kit packages/conformance/schema/scenario-pack.schema.json", errors: (validate.errors ?? []).map((e) => ({ path: e.instancePath, message: e.message ?? e.keyword })) };
-}
+// Pack: build, and check against the shared format.
+const pack = buildScenarioPack(DTC_SCENARIOS, { version: "2026-11-08.2" });
+const packCheck: { validatedAgainst: string; errors: { path: string; message: string }[] } = {
+  validatedAgainst: "packages/scenario-pack/schema/scenario-pack.schema.json",
+  errors: schemaProblems(pack).map((message) => ({ path: "", message })),
+};
 
 const inventory = checkInventory(LIBRARY_INVENTORY, root);
 const data = {

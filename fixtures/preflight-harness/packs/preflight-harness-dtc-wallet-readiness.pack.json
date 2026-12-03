@@ -1,13 +1,14 @@
 {
-  "packFormat": "1",
+  "packFormat": "2",
   "packId": "preflight-harness-dtc-wallet-readiness",
-  "version": "2026-11-08",
+  "idPrefix": "WR",
+  "version": "2026-11-08.2",
   "title": "DTC registered-wallet readiness scenarios (preflight-harness)",
   "profile": "dtc-stellar",
   "disclaimer": "DTC-shaped, not DTC-certified. Every Stellar row in this profile is inferred or unknown: DTCC has published no Stellar wallet, token or API requirements. Do not describe any output built on these rows as DTC-compatible.",
   "scenarios": [
     {
-      "id": "SC-001",
+      "id": "WR-001",
       "title": "Participant G wallet with an authorised trustline is ready to receive",
       "area": "wallet",
       "tags": [
@@ -32,7 +33,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-002",
+      "id": "WR-002",
       "title": "Step 1 done (trustline), step 2 pending (DTC authorisation): not ready",
       "area": "wallet",
       "tags": [
@@ -57,7 +58,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-003",
+      "id": "WR-003",
       "title": "Wallet has not created the trustline: not ready",
       "area": "wallet",
       "tags": [
@@ -82,7 +83,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-004",
+      "id": "WR-004",
       "title": "DTC does not validate wallet addresses; a mistyped or unfunded address is caught here",
       "area": "wallet",
       "tags": [
@@ -107,7 +108,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-005",
+      "id": "WR-005",
       "title": "Trustline deauthorised or maintain-liabilities-only (possible chill/lock mapping)",
       "area": "control",
       "tags": [
@@ -133,7 +134,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-006",
+      "id": "WR-006",
       "title": "Asset has no AUTH_REQUIRED: nothing enforces 'transferable only to Registered Wallets'",
       "area": "transfer",
       "tags": [
@@ -159,7 +160,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-007",
+      "id": "WR-007",
       "title": "Asset has no clawback flag: cannot support the root override on the classic form",
       "area": "override",
       "tags": [
@@ -184,7 +185,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-008",
+      "id": "WR-008",
       "title": "Amount is not a whole number of tokens",
       "area": "conversion",
       "tags": [
@@ -209,7 +210,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-009",
+      "id": "WR-009",
       "title": "C address as Registered Wallet: whether DTC accepts it is unknown",
       "area": "stellar",
       "tags": [
@@ -234,7 +235,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-010",
+      "id": "WR-010",
       "title": "Muxed M address for a client sub-ledger wallet: registry fit is unknown",
       "area": "stellar",
       "tags": [
@@ -259,7 +260,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-011",
+      "id": "WR-011",
       "title": "Contract-token form: identity verifier rejects the wallet",
       "area": "stellar",
       "tags": [
@@ -285,7 +286,7 @@
       "ticket": "PFH-026"
     },
     {
-      "id": "SC-012",
+      "id": "WR-012",
       "title": "Wallet lacks XLM reserve to add the trustline",
       "area": "stellar",
       "tags": [

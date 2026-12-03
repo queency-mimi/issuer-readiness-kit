@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Smoke test: scaffold compiles, taxonomy and mappings are internally consistent, schemas compile, synthetic
 // fixtures validate, the two npm libraries install and load, stubs name their ticket.
+import { schemaProblems } from "@sik/scenario-pack/lint";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
@@ -128,24 +129,17 @@ test("cli: version, help, unknown command, unimplemented command", async () => {
   for (const c of COMMANDS) assert.ok(c.ticket === null || /^PFH-\d{3}$/.test(c.ticket));
 });
 
-test("scenario pack: built from the 12 DTC scenarios, trust tags are the weakest row status, matches dtc-kit's ScenarioPack schema", () => {
+test("scenario pack: built from the 12 DTC scenarios, trust tags are the weakest row status, passes the shared ScenarioPack checks", () => {
   const pack = pfh.buildScenarioPack(pfh.DTC_SCENARIOS, { version: "2026-10-31" });
   assert.equal(pack.scenarios.length, 12);
-  assert.equal(pack.packFormat, "1");
+  assert.equal(pack.packFormat, "2");
   assert.match(pack.disclaimer, /not DTC-certified/);
   const ids = new Set(pack.scenarios.map((s) => s.id));
   assert.equal(ids.size, 12);
   for (const s of pack.scenarios) {
     const trust = s.tags.filter((t) => ["@published", "@inferred", "@unknown"].includes(t));
     assert.equal(trust.length, 1, `${s.id}: exactly one trust tag`);
-    assert.match(s.id, /^SC-\d{3}$/);
+    assert.match(s.id, /^WR-\d{3}$/);
   }
-  // Validate against the owner's published schema, in this repository (read as JSON; no import of dtc-kit source).
-  const owner: unknown = JSON.parse(readFileSync(root + "../dtc-kit-conformance/schema/scenario-pack.schema.json", "utf8"));
-  const validate = new Ajv2020({ strict: false, allErrors: true }).compile(owner as object);
-  const ok = validate(pack);
-  // Known friction (TASKS.md cross-project requests): dtc-kit's `ticket` pattern is ^DTC-[0-9]{3}$ and ours are PFH tickets.
-  const other = (validate.errors ?? []).filter((e) => !(e.keyword === "pattern" && /\/ticket$/.test(e.instancePath)));
-  assert.deepEqual(other, [], JSON.stringify(other));
-  if (!ok) assert.ok((validate.errors ?? []).every((e) => /\/ticket$/.test(e.instancePath)));
+  assert.deepEqual(schemaProblems(pack), []);
 });

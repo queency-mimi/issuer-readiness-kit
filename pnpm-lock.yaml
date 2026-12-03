@@ -65,12 +65,9 @@ importers:
       '@sik/dtc-kit-sandbox':
         specifier: workspace:*
         version: link:../dtc-kit-sandbox
-      ajv:
-        specifier: ^8.20.0
-        version: 8.20.0
-      ajv-formats:
-        specifier: ^3.0.1
-        version: 3.0.1(ajv@8.20.0)
+      '@sik/scenario-pack':
+        specifier: workspace:*
+        version: link:../scenario-pack
 
   packages/dtc-kit-core:
     dependencies:
@@ -135,6 +132,9 @@ importers:
 
   packages/preflight-harness:
     dependencies:
+      '@sik/scenario-pack':
+        specifier: workspace:*
+        version: link:../scenario-pack
       '@stellar/stellar-sdk':
         specifier: ^17.3.0
         version: 17.4.0
@@ -151,6 +151,15 @@ importers:
       stellar-check:
         specifier: 0.1.1
         version: 0.1.1
+
+  packages/scenario-pack:
+    dependencies:
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: ^3.0.1
+        version: 3.0.1(ajv@8.20.0)
 
 packages:
 

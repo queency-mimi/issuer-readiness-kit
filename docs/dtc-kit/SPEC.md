@@ -217,9 +217,9 @@ Data-driven (`ScriptedScenario`: steps of `{actor, request, expect, capture}`), 
 
 ### 5.1 ScenarioPack format
 
-Schema: `packages/conformance/schema/scenario-pack.schema.json` (2020-12). TS types: `src/pack.ts`. Exported JSON: `packs/dtc-kit-readiness.pack.json` (regenerate with `pnpm export-pack`; a test fails if stale). This is a cross-project contract (docs/ARCHITECTURE.md): token-invariants and preflight-harness produce packs in this format.
+The format is owned by the shared `packages/scenario-pack` (schema `schema/scenario-pack.schema.json`, 2020-12; types and id registry in `src/`). Pack format `"2"`. Exported JSON: `packages/dtc-kit-conformance/packs/dtc-kit-readiness.pack.json` (regenerate with `pnpm dtc:export-pack`; a test fails if stale).
 
-Scenario fields: `id` (`SC-NNN`), `title`, `area`, `tags`, `requiresRows`, `onUnknown`, `given[]`, `when`, `then[]` (expected results), `status` (`catalogue | implemented`), `ticket`, `testFile` (required when implemented).
+Each pack declares an `idPrefix` and every scenario id is `<idPrefix>-NNN`, so two packs never share an id (this pack: `SC`). Scenario fields: `id`, `title`, `area`, `tags`, `requiresRows`, `onUnknown`, `given[]`, `when`, `then[]` (expected results), `status` (`catalogue | implemented`), `ticket`, `testFile` (required when implemented).
 
 Tags: exactly one trust tag `@published | @inferred | @unknown`, which MUST equal the weakest status of `requiresRows` (none if `requiresRows` is empty); adapter tags `@stellar-sac`, `@stellar-sep57` (which adapters it runs against); `@testnet` (needs a network); `@slow`. `catalogueProblems()` enforces this; a scenario can never claim more trust than its inputs.
 

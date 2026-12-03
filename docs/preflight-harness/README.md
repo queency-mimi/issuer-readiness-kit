@@ -21,7 +21,7 @@ A differential test harness for the Stellar libraries that answer "can this dest
 | stellar-check adapter | Working | replays all 29 (classic scope; muxed/contract cases reported as not applicable) |
 | Stellar-Preflight adapter, `Chain` feeder, mapper | Written and unit-tested, **not executed** | clone present at `4599d9c77c66`; its dependency install did not complete (registry timeout, then the retry was refused by the agent permission system); needs the owner to run `scripts/fetch-competitors.sh` and set `PFH_ALLOW_COMPETITOR_CODE=1` |
 | Diff engine, markdown/JSON reports, `pfh run`, `pfh report --check` | Working | `pnpm report`: 5 disagreements, 14 gaps, 2 differ from authored expectation, 0 contradict recorded results, 1 note; deterministic |
-| DTC readiness evaluator, `pfh dtc run`, `pfh export-pack` | Working | 11 of 12 scenarios evaluated (SC-011 needs a SEP-57 token) |
+| DTC readiness evaluator, `pfh dtc run`, `pfh export-pack` | Working | 11 of 12 scenarios evaluated (WR-011 needs a SEP-57 token) |
 | Web report (`web/`) | Working, static | `pnpm demo:data && cd web && pnpm build` |
 | Live mode (`pfh run --live`) | Not implemented | PFH-014 (throws `NotImplemented`) |
 | SEP-41 / allowlist / SEP-57 / SEP-8 cases | Not captured | PFH-021 (remaining), PFH-023, PFH-033, PFH-034 |

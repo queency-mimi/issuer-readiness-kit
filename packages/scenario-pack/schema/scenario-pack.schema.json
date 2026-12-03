@@ -1,15 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/stellar-institutional-kit/dtc-kit/schema/scenario-pack.schema.json",
+  "$id": "https://github.com/queency-mimi/issuer-readiness-kit/packages/scenario-pack/schema/scenario-pack.schema.json",
   "title": "ScenarioPack",
-  "description": "A tagged list of titled conformance scenarios with expected results. Owned by dtc-kit/conformance; consumed by token-invariants and preflight-harness (docs/ARCHITECTURE.md contract table). Scenarios are specifications: a pack may be all 'catalogue' (no code yet).",
+  "description": "A tagged list of titled conformance scenarios with expected results. Owned by packages/scenario-pack; used by dtc-kit/conformance and preflight-harness. Format 2 adds idPrefix, so scenario ids of two packs never clash. Scenarios are specifications: a pack may be all 'catalogue' (no code yet).",
   "type": "object",
-  "required": ["packFormat", "packId", "version", "title", "profile", "disclaimer", "scenarios"],
+  "required": ["packFormat", "packId", "idPrefix", "version", "title", "profile", "disclaimer", "scenarios"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "packFormat": { "const": "1" },
+    "packFormat": { "const": "2" },
     "packId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "idPrefix": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,6}$",
+      "description": "Namespace of this pack's scenario ids: every id is <idPrefix>-NNN."
+    },
     "version": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(\\.[0-9]+)?$" },
     "title": { "type": "string", "minLength": 1 },
     "profile": {
@@ -32,7 +37,7 @@
       "required": ["id", "title", "area", "tags", "requiresRows", "given", "when", "then", "onUnknown", "status", "ticket"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^SC-[0-9]{3}$" },
+        "id": { "type": "string", "pattern": "^[A-Z]{2,6}-[0-9]{3}$" },
         "title": { "type": "string", "minLength": 8 },
         "area": { "enum": ["infrastructure", "wallet", "transfer", "conversion", "control", "override", "corporate-action", "stellar", "vendor"] },
         "tags": {

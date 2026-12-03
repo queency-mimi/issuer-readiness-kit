@@ -4,6 +4,7 @@
 // (projects/dtc-kit/packages/profile-spec/profiles/dtc-generic.json and dtc-stellar.json, version 2026-10-31, read
 // 2026-10-31). `status` is copied for tagging; PFH-029 validates ids and status against the profile files.
 // G-DTCC: a scenario is tagged with the WEAKEST status among its refs and never described as DTC-compatible.
+import type { ScenarioArea } from "@sik/scenario-pack";
 import type { ReasonCode } from "../taxonomy/codes.ts";
 
 export type RowStatus = "published" | "inferred" | "unknown";
@@ -25,13 +26,13 @@ export interface RequirementRef {
   status: RowStatus;
 }
 
-export type ScenarioArea = "infrastructure" | "wallet" | "transfer" | "conversion" | "control" | "override" | "corporate-action" | "stellar" | "vendor";
+export type { ScenarioArea };
 
 export interface DtcScenarioDef {
   id: string;
-  /** Number used in the exported pack id `SC-NNN` (dtc-kit's ScenarioPack contract). Append-only: never renumber. */
+  /** Number used in the exported pack id `WR-NNN`. Append-only: never renumber. */
   sc: number;
-  /** dtc-kit ScenarioPack `area` enum value. */
+  /** ScenarioPack `area` enum value. */
   area: ScenarioArea;
   title: string;
   requirementRefs: RequirementRef[];
