@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { Keypair, Networks, StrKey, TransactionBuilder } from "@stellar/stellar-sdk";
-import type { Transaction } from "@stellar/stellar-sdk";
+import type { Transaction, xdr } from "@stellar/stellar-sdk";
+import { scValToJson } from "@sik/maker-checker/auth/scval";
+import { buildControlAction } from "@sik/maker-checker/control";
 import { loadBundledProfile, resolveProfile } from "@sik/dtc-kit-profile-spec";
 import { StellarSep57Adapter } from "../src/index.ts";
 
@@ -44,6 +46,23 @@ describe("StellarSep57Adapter plans (DTC-025)", () => {
     const p = adapter.planAllowlistAdd(req);
     assert.equal(p.envelopeXdr, undefined);
     assert.ok(p.caveats.some((c) => /identity/i.test(c)));
+  });
+  it("control actions carry exactly the arguments maker-checker's builder produces", () => {
+    const argsOf = (p: { envelopeXdr?: string }) => {
+      const op = (TransactionBuilder.fromXDR(p.envelopeXdr!, Networks.TESTNET) as Transaction).operations[0] as unknown as { func: { invokeContract: { args: xdr.ScVal[] } } };
+      return op.func.invokeContract.args.map(scValToJson);
+    };
+    const built = (params: Parameters<typeof buildControlAction>[0]) => buildControlAction(params).args;
+    const common = { token: TOKEN, operator: OPERATOR };
+    assert.deepEqual(argsOf(adapter.planRestrict({ ...req, inbound: true, outbound: true })), built({ ...common, kind: "freeze", userAddress: A }));
+    assert.deepEqual(argsOf(adapter.planUnrestrict(req)), built({ ...common, kind: "unfreeze", userAddress: A }));
+    assert.deepEqual(argsOf(adapter.planForceTransfer({ ...req, to: B, tokens: 10n })), built({ ...common, kind: "forced_transfer", from: A, to: B, amount: "10" }));
+  });
+  it("what the builder refuses gets no envelope and says why", () => {
+    for (const p of [adapter.planForceTransfer({ ...req, to: A, tokens: 10n }), adapter.planForceTransfer({ ...req, to: B, tokens: 0n })]) {
+      assert.equal(p.envelopeXdr, undefined);
+      assert.ok(p.caveats.some((c) => c.startsWith("No envelope: ")), p.caveats.join(" | "));
+    }
   });
   it("a mainnet config is refused", () => {
     // @ts-expect-error G-VALUE

@@ -86,7 +86,19 @@ describe("sandbox routes (DTC-011..013)", () => {
     assert.equal((o.body as J)["status"], "Pending Approval");
     const id = (o.body as J)["id"] as string;
     assert.equal((await call("sa-birch-1", "POST", `/v1/conversion-orders/${id}/approve`, { checker: "ann" })).status, 409);
+    const stranger = await call("sa-birch-1", "POST", `/v1/conversion-orders/${id}/approve`, { checker: "mallory" });
+    assert.deepEqual([stranger.status, (stranger.body as J)["code"]], [403, "CHECKER_NOT_PERMITTED"]);
     assert.equal(((await call("sa-birch-1", "POST", `/v1/conversion-orders/${id}/approve`, { checker: "ben" })).body as J)["status"], "Processing");
+  });
+
+  it("maker/checker: the policy engine refuses a proposer it does not know, and no order is created", async () => {
+    const { call } = sandbox();
+    await call("sim-1", "POST", "/v1/sim/reset", { fixture: "two-wallets-funded" });
+    for (const maker of ["zed", "ben", undefined]) {
+      const r = await call("sa-birch-1", "POST", "/v1/conversion-orders", { wallet: "W-2", cusip: FAKE_CUSIP, direction: "to-token", tokens: "10", makerChecker: true, ...(maker ? { maker } : {}) });
+      assert.deepEqual([r.status, (r.body as J)["code"]], [403, "POLICY_DENIED"], String(maker));
+    }
+    assert.deepEqual((await call("sa-birch-1", "GET", "/v1/conversion-orders")).body, { orders: [] });
   });
 
   it("SC-022: root-wallet uses are counted per quarter and reason", async () => {

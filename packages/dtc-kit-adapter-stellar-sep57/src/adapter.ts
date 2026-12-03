@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Account, Address, Networks, Operation, StrKey, TransactionBuilder, nativeToScVal } from "@stellar/stellar-sdk";
-import type { xdr } from "@stellar/stellar-sdk";
+import { Account, Networks, Operation, StrKey, TransactionBuilder } from "@stellar/stellar-sdk";
 import type { AddressRequest, CapabilityMatrix, ChainActionKind, ChainActionPlan, ChainAdapter, ChainStep, TransferRequest, Tokens } from "@sik/dtc-kit-core";
 import { weakestStatus } from "@sik/dtc-kit-profile-spec/pure";
 import type { ResolvedProfile } from "@sik/dtc-kit-profile-spec/pure";
+import { jsonToScVal } from "@sik/maker-checker/auth/scval";
+import type { ScValJson } from "@sik/maker-checker/auth/scval";
+import { SEP57_FUNCTIONS, buildControlAction } from "@sik/maker-checker/control";
+import type { ControlActionParams } from "@sik/maker-checker/control";
 import { SEP57_MATRIX } from "./matrix.ts";
 
 export interface StellarSep57Config {
@@ -27,6 +30,9 @@ const ACTION_ROWS: Record<ChainActionKind, string[]> = {
 };
 
 type Arg = { kind: "address"; v: string } | { kind: "i128"; v: bigint } | { kind: "bool"; v: boolean };
+type Named = { name: string; arg: Arg };
+
+const address = (name: string, v: string): Named => ({ name, arg: { kind: "address", v } });
 
 /**
  * ChainAdapter for a SEP-57 (T-REX style) token (DTC-025). Each plan is a single contract invocation signed
@@ -50,7 +56,7 @@ export class StellarSep57Adapter implements ChainAdapter {
     return SEP57_MATRIX;
   }
 
-  private plan(action: ChainActionKind, fn: string | undefined, args: { name: string; arg: Arg }[], extra: { caveats?: string[]; op?: string } = {}): ChainActionPlan {
+  private plan(action: ChainActionKind, fn: string | undefined, args: Named[], extra: { caveats?: string[]; op?: string; control?: ControlActionParams } = {}): ChainActionPlan {
     const rows = ACTION_ROWS[action];
     const step: ChainStep = {
       op: extra.op ?? fn ?? action,
@@ -76,30 +82,42 @@ export class StellarSep57Adapter implements ChainAdapter {
       caveats.push(`No envelope: ${bad.join(", ") || this.config.operator} is not a valid Stellar address.`);
       return plan;
     }
-    const scArgs: xdr.ScVal[] = args.map(({ arg }) =>
-      arg.kind === "address" ? new Address(arg.v).toScVal() : arg.kind === "i128" ? nativeToScVal(arg.v, { type: "i128" }) : nativeToScVal(arg.v, { type: "bool" }),
-    );
+    // Control actions take their function and arguments from maker-checker's builder, so what the adapter
+    // plans is what maker-checker approves. mint and burn have no control kind there.
+    let scValues = args.map(({ arg }): ScValJson => (arg.kind === "i128" ? { type: "i128", value: arg.v.toString() } : arg.kind === "bool" ? { type: "bool", value: arg.v } : { type: "address", value: arg.v }));
+    if (extra.control) {
+      try {
+        scValues = buildControlAction(extra.control).args;
+      } catch (e) {
+        caveats.push(`No envelope: ${(e as Error).message}`);
+        return plan;
+      }
+    }
     const passphrase = this.config.network === "testnet" ? Networks.TESTNET : (this.config.localPassphrase ?? "Standalone Network ; February 2017");
     const tx = new TransactionBuilder(new Account(this.config.operator, "0"), { fee: "100", networkPassphrase: passphrase })
-      .addOperation(Operation.invokeContractFunction({ contract: this.config.tokenContractId, function: fn, args: scArgs }))
+      .addOperation(Operation.invokeContractFunction({ contract: this.config.tokenContractId, function: fn, args: scValues.map(jsonToScVal) }))
       .setTimeout(0)
       .build();
     plan.envelopeXdr = tx.toXDR();
     return plan;
   }
 
-  private op = (v: string): { name: string; arg: Arg } => ({ name: "operator", arg: { kind: "address", v } });
+  private op = (): Named => address("operator", this.config.operator);
+
+  private freeze(kind: "freeze" | "unfreeze", user: string): ControlActionParams {
+    return { kind, token: this.config.tokenContractId, operator: this.config.operator, userAddress: user };
+  }
 
   /** Identity registration is wired through the token's identity verifier; SEP-57 does not standardise it. */
   planAllowlistAdd(req: AddressRequest): ChainActionPlan {
-    return this.plan("allowlist-add", undefined, [{ name: "account", arg: { kind: "address", v: req.address } }], {
+    return this.plan("allowlist-add", undefined, [address("account", req.address)], {
       op: "identity-registry:register",
       caveats: ["The call depends on the identity registry / verifier the token is wired to (set_identity_verifier); SEP-57 does not name it, so no envelope is built."],
     });
   }
 
   planAllowlistRemove(req: AddressRequest): ChainActionPlan {
-    return this.plan("allowlist-remove", undefined, [{ name: "account", arg: { kind: "address", v: req.address } }], {
+    return this.plan("allowlist-remove", undefined, [address("account", req.address)], {
       op: "identity-registry:remove",
       caveats: ["Identity-registry dependent, as for allowlist-add."],
     });
@@ -108,29 +126,27 @@ export class StellarSep57Adapter implements ChainAdapter {
   /** set_address_frozen(user, true, operator). Inbound-only/outbound-only is not expressible [U]. */
   planRestrict(req: AddressRequest & { inbound: boolean; outbound: boolean }): ChainActionPlan {
     const caveats = req.inbound && req.outbound ? [] : ["Whether a frozen address can still receive (inbound) is not stated in SEP-57; an outbound-only chill may not be exact."];
-    return this.plan("restrict", "set_address_frozen", [{ name: "user_address", arg: { kind: "address", v: req.address } }, { name: "freeze", arg: { kind: "bool", v: true } }, this.op(this.config.operator)], { caveats });
+    return this.plan("restrict", SEP57_FUNCTIONS.freeze, [address("user_address", req.address), { name: "freeze", arg: { kind: "bool", v: true } }, this.op()], { caveats, control: this.freeze("freeze", req.address) });
   }
 
   planUnrestrict(req: AddressRequest): ChainActionPlan {
-    return this.plan("unrestrict", "set_address_frozen", [{ name: "user_address", arg: { kind: "address", v: req.address } }, { name: "freeze", arg: { kind: "bool", v: false } }, this.op(this.config.operator)]);
+    return this.plan("unrestrict", SEP57_FUNCTIONS.unfreeze, [address("user_address", req.address), { name: "freeze", arg: { kind: "bool", v: false } }, this.op()], { control: this.freeze("unfreeze", req.address) });
   }
 
   planMint(req: AddressRequest & { tokens: Tokens }): ChainActionPlan {
-    return this.plan("mint", "mint", [{ name: "to", arg: { kind: "address", v: req.address } }, { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op(this.config.operator)], {
+    return this.plan("mint", "mint", [address("to", req.address), { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op()], {
       caveats: ["Amount is in base units; with decimals = 0 one unit is one share (DTC-022, not yet observed)."],
     });
   }
 
   planBurn(req: AddressRequest & { tokens: Tokens }): ChainActionPlan {
-    return this.plan("burn", "burn", [{ name: "user_address", arg: { kind: "address", v: req.address } }, { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op(this.config.operator)]);
+    return this.plan("burn", "burn", [address("user_address", req.address), { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op()]);
   }
 
   /** forced_transfer(from, to, amount, operator): one call, no holder signature. */
   planForceTransfer(req: TransferRequest): ChainActionPlan {
-    return this.plan(
-      "force-transfer",
-      "forced_transfer",
-      [{ name: "from", arg: { kind: "address", v: req.address } }, { name: "to", arg: { kind: "address", v: req.to } }, { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op(this.config.operator)],
-    );
+    return this.plan("force-transfer", SEP57_FUNCTIONS.forcedTransfer, [address("from", req.address), address("to", req.to), { name: "amount", arg: { kind: "i128", v: req.tokens } }, this.op()], {
+      control: { kind: "forced_transfer", token: this.config.tokenContractId, operator: this.config.operator, from: req.address, to: req.to, amount: req.tokens.toString() },
+    });
   }
 }

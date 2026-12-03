@@ -125,6 +125,8 @@ States (row `operations.conversion-order-status-taxonomy`): `Pending Approval`, 
 | Processing | `onchain-reverted` | Failed, `reasonCode: ONCHAIN_REVERTED` | classic movement reversed (`classic-position`, +n for to-token) (row `authorities.dtc-initiated-mint-burn`) |
 | Pending Approval, Processing | `outside-processing-hours` | unchanged | `audit` "held"; **[U]** DTCC behaviour outside the window is not recorded in the notes; the sandbox holds the order and re-checks every 15 min; the result is labelled `unknown` (it rests on the absent row `operations.out-of-hours-hold`) |
 
+In the sandbox, who may propose and approve is decided by maker-checker's policy engine (`evaluate`), with a conversion order evaluated as a `mint` (to-token) or `burn` (to-book-entry) call. The default policy (`SANDBOX_CONVERSION_POLICY`, fictional people) lets `ann` propose and `ben` or `cho` approve. A proposer the policy does not allow gets `POLICY_DENIED` and no order is created; an approver it does not name gets `CHECKER_NOT_PERMITTED`. The state machine's own rule (checker differs from maker) still holds underneath. A policy with cooldowns or rolling limits is refused, because the sandbox does not enforce them. The checker's name is taken on trust (`host-asserted`): the sandbox authenticates the participant, not the person.
+
 Submit-time declines, in this order: `WALLET_FAILED_COMPLIANCE`, `WALLET_NOT_COMPLETED`, fractional quantity (`DTC_AMOUNT_NOT_WHOLE_TOKENS`), not a positive whole number (`INVALID_QUANTITY`), `to-book-entry` with fewer tokens than requested (`INSUFFICIENT_TOKENS`). DTC initiates mint/burn; a participant has no issue operation.
 
 ### 2.4 Force transfer (DTC-008)

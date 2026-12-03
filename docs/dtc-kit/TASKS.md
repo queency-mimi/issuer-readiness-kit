@@ -200,7 +200,7 @@ Status: PARTIAL 2026-11-08. allowlist-add/remove, unrestrict, mint and force-tra
 - Accept: `fixtures/sep57-semantics/*` with provenance; a table in `packages/adapter-stellar-sep57/README.md`. Test: `node --test packages/adapter-stellar-sep57/test/semantics.fixture.test.ts`.
 
 ### DTC-025 SEP-57 adapter: offline plans
-Status: DONE 2026-11-08. invoke_contract envelopes for forced_transfer, set_address_frozen, mint, burn; allowlist depends on the identity registry (no envelope, caveat).
+Status: DONE 2026-11-08. invoke_contract envelopes for forced_transfer, set_address_frozen, mint, burn; allowlist depends on the identity registry (no envelope, caveat). Since 2026-12-03 (kit M14) the freeze, unfreeze and force-transfer function names and arguments come from maker-checker's `buildControlAction`.
 - Deps: 002, 024. Seven `plan*` methods, one `invoke_contract` step each with the SEP function name; `restrict` with `inbound:false, outbound:true` returns a plan with a caveat if inbound-only/outbound-only is inexpressible.
 - Accept: plans reference `forced_transfer`, `set_address_frozen`, `mint`, `burn`, `pause`. Test: `node --test packages/adapter-stellar-sep57/test/plans.test.ts`.
 

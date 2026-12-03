@@ -47,6 +47,9 @@ importers:
       '@sik/dtc-kit-profile-spec':
         specifier: workspace:*
         version: link:../dtc-kit-profile-spec
+      '@sik/maker-checker':
+        specifier: workspace:*
+        version: link:../maker-checker
       '@stellar/stellar-sdk':
         specifier: 17.4.0
         version: 17.4.0
@@ -116,6 +119,9 @@ importers:
       '@sik/dtc-kit-profile-spec':
         specifier: workspace:*
         version: link:../dtc-kit-profile-spec
+      '@sik/maker-checker':
+        specifier: workspace:*
+        version: link:../maker-checker
 
   packages/maker-checker:
     dependencies:

@@ -31,7 +31,10 @@ import type {
   WalletRecord,
 } from "@sik/dtc-kit-core";
 import type { ResolvedProfile } from "@sik/dtc-kit-profile-spec/pure";
+import { evaluate, insideWindows, policyHash } from "@sik/maker-checker/policy";
+import type { MergedRequirement, PolicyDoc } from "@sik/maker-checker/policy";
 import type { CreateConversionOrderRequest, ForceTransferRequest, PrecheckRequest, RegisterWalletRequest } from "./api.ts";
+import { SANDBOX_CONVERSION_POLICY, SANDBOX_TOKEN_CONTRACT } from "./conversion-policy.ts";
 import { CLIENTS, FAKE_ADDRESSES, FAKE_CUSIP, PARTICIPANTS } from "./institutions.ts";
 import { SandboxLedgerAdapter } from "./sandbox-adapter.ts";
 
@@ -69,6 +72,11 @@ export type Principal = { role: "participant"; participant: string; clientId: st
 
 export interface RegistryOptions {
   profile: ResolvedProfile;
+  /**
+   * maker-checker policy that maker/checker conversion orders are decided by. Default:
+   * SANDBOX_CONVERSION_POLICY. Cooldowns and rolling limits are refused: the sandbox does not enforce them.
+   */
+  conversionPolicy?: PolicyDoc;
   /** Chain adapter asked for a plan on every chain effect. Default: the in-memory SandboxLedgerAdapter. */
   adapter?: ChainAdapter;
 }
@@ -166,8 +174,14 @@ export class MockDtcRegistry {
   private auditLog: { at: string; message: string; data?: Record<string, string> }[] = [];
   private corporateActions = new Map<string, CorporateAction>();
 
+  private readonly policy: PolicyDoc;
+  private readonly approvals = new Map<string, { requirement: MergedRequirement; by: Set<string> }>();
+
   constructor(options: RegistryOptions) {
     this.options = options;
+    this.policy = options.conversionPolicy ?? SANDBOX_CONVERSION_POLICY;
+    const unenforced = this.policy.rules.find((r) => r.cooldownSeconds || r.limits?.rolling?.length);
+    if (unenforced) throw new Error(`conversion policy rule ${unenforced.id}: the sandbox does not enforce cooldowns or rolling limits`);
     this.profile = options.profile;
     this.adapter = options.adapter ?? new SandboxLedgerAdapter();
     this.reset("empty");
@@ -211,6 +225,7 @@ export class MockDtcRegistry {
   // ---------- fixtures ----------
 
   reset(fixture: "empty" | "two-wallets-funded"): Record<string, unknown> {
+    this.approvals.clear();
     this.now = Date.parse(SANDBOX_TIMING.clockStart);
     this.seq = new Map();
     this.jobs = [];
@@ -454,6 +469,7 @@ export class MockDtcRegistry {
       },
       this.profile,
     );
+    if (r.next.status === "Pending Approval") this.admitForApproval(r.next);
     this.orders.set(r.next.id, r.next);
     this.apply(r.effects, r.next.id);
     if (r.next.status === "Processing") this.scheduleCompletion(r.next.id, SANDBOX_TIMING.conversionSeconds);
@@ -461,6 +477,33 @@ export class MockDtcRegistry {
       this.activity(participant, { type: "Conversion To Token", walletId: w.id, address: w.address, quantity: r.next.tokens.toString(), counterparty: null, ref: r.next.id });
     }
     return { order: project(r.next, ORDER_COLUMNS), declined: r.next.status === "Declined", trust: r.trust };
+  }
+
+  /** Ask maker-checker's policy engine whether this maker may propose the mint or burn, and who must approve. */
+  private admitForApproval(order: ConversionOrder): void {
+    const hash = policyHash(this.policy);
+    const decision = evaluate({
+      policy: this.policy,
+      policyHash: hash,
+      maker: order.maker ?? "",
+      networkPassphrase: this.policy.network.passphrase,
+      nodes: [
+        {
+          depth: 0,
+          contract: SANDBOX_TOKEN_CONTRACT,
+          function: order.direction === "to-token" ? "mint" : "burn",
+          amount: order.tokens.toString(),
+          authorizer: SANDBOX_TOKEN_CONTRACT,
+        },
+      ],
+      nowUnix: Math.floor(Date.parse(this.nowIso()) / 1000),
+      priorSpend: [],
+    });
+    if (decision.outcome !== "allow" || !decision.requirement) {
+      throw new ApiFailure(403, "POLICY_DENIED", `conversion refused by policy: ${decision.reasons.join(", ")}`, { reasons: decision.reasons, policyHash: hash });
+    }
+    this.approvals.set(order.id, { requirement: decision.requirement, by: new Set() });
+    this.apply([{ kind: "audit", message: "conversion-policy-allowed", data: { order: order.id, policyHash: hash, rules: decision.matchedRuleIds.join(",") } }], order.id);
   }
 
   private ownOrder(participant: string, id: string): ConversionOrder {
@@ -479,7 +522,27 @@ export class MockDtcRegistry {
 
   approveOrder(participant: string, id: string, checker: unknown): Record<string, unknown> {
     if (typeof checker !== "string" || checker === "") throw new ApiFailure(422, "VALIDATION", "checker is required");
-    const r = this.applyOrder(this.ownOrder(participant, id), { type: "approve", checker });
+    const order = this.ownOrder(participant, id);
+    const pending = this.approvals.get(id);
+    // An order that is not waiting, or a maker approving their own order, is the state machine's refusal.
+    if (order.status === "Pending Approval" && checker !== order.maker) {
+      const req = pending?.requirement;
+      if (!pending || !req || !(req.checkersFrom.includes(checker) || req.adminsFrom.includes(checker))) {
+        throw new ApiFailure(403, "CHECKER_NOT_PERMITTED", `${checker} may not approve order ${id} under the policy`);
+      }
+      if (pending.by.has(checker)) throw new ApiFailure(409, "ALREADY_APPROVED", `${checker} has already approved order ${id}`);
+      const by = new Set(pending.by).add(checker);
+      const count = (from: string[]) => from.filter((x) => by.has(x)).length;
+      if (count(req.checkersFrom) < req.checkersMin || count(req.adminsFrom) < req.adminsMin) {
+        pending.by.add(checker);
+        return project(order, ORDER_COLUMNS);
+      }
+      if (!insideWindows(req.windows, Math.floor(Date.parse(this.nowIso()) / 1000))) {
+        throw new ApiFailure(409, "OUTSIDE_TIME_WINDOW", `order ${id} cannot be approved outside the policy's time windows`);
+      }
+      pending.by.add(checker);
+    }
+    const r = this.applyOrder(order, { type: "approve", checker });
     return project(r.next, ORDER_COLUMNS);
   }
 

@@ -6,7 +6,10 @@
   "description": "Headless policy and audit layer for multi-party Soroban authorisation. Not a signer, never holds long-lived keys. DEMO-ONLY, testnet only, unaudited (gates G-VALUE, G-CRYPTO).",
   "license": "Apache-2.0",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./policy": "./src/policy/index.ts",
+    "./control": "./src/control/sep57.ts",
+    "./auth/scval": "./src/auth/scval.ts"
   },
   "scripts": {
     "test": "node --test test/*.test.ts",

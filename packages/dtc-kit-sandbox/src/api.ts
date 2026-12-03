@@ -38,7 +38,7 @@ export const ROUTES: readonly RouteSpec[] = [
   { method: "GET", path: "/v1/conversion-orders", operationId: "listConversionOrders", role: "participant", summary: "List own conversion orders; text/csv supported", ticket: "DTC-016" },
   { method: "POST", path: "/v1/conversion-orders", operationId: "createConversionOrder", role: "participant", summary: "Create a conversion order (maker/checker optional)", ticket: "DTC-012" },
   { method: "GET", path: "/v1/conversion-orders/:id", operationId: "getConversionOrder", role: "participant", summary: "One order", ticket: "DTC-012" },
-  { method: "POST", path: "/v1/conversion-orders/:id/approve", operationId: "approveConversionOrder", role: "participant", summary: "Checker approves a Pending Approval order", ticket: "DTC-012" },
+  { method: "POST", path: "/v1/conversion-orders/:id/approve", operationId: "approveConversionOrder", role: "participant", summary: "A checker the policy names approves a Pending Approval order", ticket: "DTC-012" },
   { method: "POST", path: "/v1/transfers/precheck", operationId: "precheckTransfer", role: "participant", summary: "Would DTC rules allow this transfer? Returns reason codes and trust label", ticket: "DTC-012" },
   { method: "POST", path: "/v1/transfers", operationId: "transfer", role: "participant", summary: "Sandbox-ledger transfer; enforces registered-wallet rule", ticket: "DTC-012" },
   { method: "POST", path: "/v1/admin/force-transfers", operationId: "forceTransfer", role: "dtc-ops", summary: "DTC override: move tokens without holder signature", ticket: "DTC-013" },

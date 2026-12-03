@@ -5,6 +5,8 @@ import { MkrError } from "../errors.ts";
 import { bytesToHex, hexToBytes } from "../hash.ts";
 import type { ScValJson } from "../workflow/types.ts";
 
+export type { ScValJson };
+
 const unsupported = (t: string): never => {
   throw new MkrError("MKR_E_USAGE", `ScVal type ${t} is not mapped in v1 (spike MKR-018); refusing to approve what cannot be shown`);
 };
