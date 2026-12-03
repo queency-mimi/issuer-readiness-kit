@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import type { Answer, AssetReport, Level, Network, Power } from "../../../packages/irk/src/asset/inspect.ts";
 import { href } from "../route.ts";
 import { Button, EmptyState, PageHeader, ProvenanceChip, Skeleton, StatusLabel } from "../ui/kit";
+import { Feedback } from "./Feedback.tsx";
 
 // A third party's asset, offered only so the page can be tried. No affiliation.
 const EXAMPLE = "USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6";
@@ -171,6 +172,7 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
         )}
         {state.phase === "answered" && <Report report={state.report} />}
       </div>
+      <Feedback />
     </>
   );
 }
