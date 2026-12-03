@@ -74,7 +74,7 @@ Each requirement row carries a trust level: `published` (from a public DTC sourc
 
 ```sh
 pnpm pfh adapters             # the receive-check libraries compared side by side
-pnpm pfh run --out out/pfh    # replay the 29 recorded testnet cases through each library
+pnpm pfh run --out out/pfh    # replay the 33 recorded testnet cases through each library
 pnpm pfh dtc run              # DTC registered-wallet scenarios on the same cases
 ```
 

@@ -1,0 +1,78 @@
+{
+  "schema": "sik.state-snapshot/1",
+  "network": "testnet",
+  "ledger": 6047322,
+  "capturedAt": "2026-12-03T01:11:01.374Z",
+  "accounts": {
+    "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF": {
+      "balance": "99999785364",
+      "subentryCount": 0,
+      "numSponsoring": 0,
+      "numSponsored": 0,
+      "flags": {
+        "authRequired": false,
+        "authRevocable": false,
+        "authImmutable": false,
+        "clawbackEnabled": false
+      },
+      "data": {},
+      "trustlines": []
+    },
+    "GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y": {
+      "balance": "100000000000",
+      "subentryCount": 0,
+      "numSponsoring": 0,
+      "numSponsored": 0,
+      "flags": {
+        "authRequired": false,
+        "authRevocable": false,
+        "authImmutable": false,
+        "clawbackEnabled": false
+      },
+      "data": {},
+      "trustlines": []
+    }
+  },
+  "contracts": {
+    "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7": {
+      "exists": true,
+      "kind": "wasm",
+      "reads": {
+        "decimals()": 0,
+        "name()": "SIK Demo Security",
+        "symbol()": "SIKD",
+        "paused()": false,
+        "identity_verifier()": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+        "compliance()": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+        "is_frozen(GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y)": false,
+        "get_frozen_tokens(GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y)": "0",
+        "balance(GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y)": "600"
+      }
+    },
+    "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H": {
+      "exists": true,
+      "kind": "wasm"
+    }
+  },
+  "sacBalances": {},
+  "simulations": [
+    {
+      "call": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7.transfer(GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF, GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y, 10)",
+      "source": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "call": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H.verify_identity(GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y)",
+      "source": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+      "result": {
+        "ok": true
+      }
+    }
+  ],
+  "networkParams": {
+    "baseReserveStroops": "5000000",
+    "baseFeeStroops": "100"
+  }
+}

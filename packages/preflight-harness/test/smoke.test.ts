@@ -45,10 +45,10 @@ test("taxonomy: library inventories have the sizes recorded in PRIOR-ART (32, 25
   assert.equal(pfh.LIBRARY_INVENTORY["stellar-check"].codes.length, 18);
 });
 
-test("catalogue: 34 unique cases (32 from the scaffold + 2 DTC base cases added 2026-11-08), all expected codes exist, all tags are schema-legal", () => {
+test("catalogue: 36 unique cases (32 from the scaffold, 2 DTC base cases added 2026-11-08, 2 SEP-57 cases 2026-12-03), all expected codes exist, all tags are schema-legal", () => {
   const ids = new Set(pfh.CASE_CATALOGUE.map((c) => c.caseId));
   assert.equal(ids.size, pfh.CASE_CATALOGUE.length);
-  assert.equal(ids.size, 34);
+  assert.equal(ids.size, 36);
   const legalTags = new Set(json("../../schemas/preflight-harness/case.schema.json").properties.tags.items.enum as string[]);
   for (const c of pfh.CASE_CATALOGUE) {
     for (const code of [...c.expected.mustReport, ...(c.expected.mustNotReport ?? [])]) assert.ok(pfh.isReasonCode(code), `${c.caseId}: ${code}`);

@@ -1,0 +1,30 @@
+{
+  "schema": "sik.case/1",
+  "caseId": "sep57.ready",
+  "title": "SEP-57 destination that is verified and not frozen",
+  "tags": [
+    "@sep57",
+    "@testnet"
+  ],
+  "input": {
+    "network": "testnet",
+    "destination": "GBOF2AEF7CCRU5ENTTA5ZMRLANY2RYARSJ6DYYGAKK37CYMXOFQXCM6Y",
+    "asset": {
+      "kind": "contract",
+      "contractId": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7"
+    },
+    "amount": "10",
+    "sender": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF"
+  },
+  "expected": {
+    "mustReport": [],
+    "mustNotReport": [
+      "TOKEN_ADDRESS_FROZEN",
+      "TOKEN_PAUSED",
+      "TOKEN_IDENTITY_UNVERIFIED"
+    ],
+    "verdict": "can_receive",
+    "rationale": "[I] Control case for the three SEP-57 refusals. Added 2026-12-03."
+  },
+  "captured": true
+}

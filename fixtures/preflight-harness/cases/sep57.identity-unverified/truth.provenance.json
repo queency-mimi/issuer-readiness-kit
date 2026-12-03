@@ -1,0 +1,16 @@
+{
+  "fixture": "truth.json",
+  "capturedAt": "2026-12-03T01:11:20.418Z",
+  "script": "scripts/capture-demo-token.ts",
+  "network": "testnet",
+  "source": {
+    "kind": "captured",
+    "urls": [
+      "https://soroban-testnet.stellar.org simulateTransaction"
+    ]
+  },
+  "ledger": 6047326,
+  "readsAreAtomic": false,
+  "containsSecrets": false,
+  "notes": "The recorded simulateTransaction outcome in state.json is the ground truth for this contract transfer (unsigned, not submitted)."
+}

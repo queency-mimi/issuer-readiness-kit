@@ -1,0 +1,6 @@
+{
+  "kind": "simulation",
+  "outcome": "contract-error",
+  "contractErrorCode": 302,
+  "note": "simulateTransaction failed with Error(Contract, #302) at ledger 6047324."
+}

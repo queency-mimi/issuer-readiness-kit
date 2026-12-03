@@ -4,17 +4,20 @@
 import type { NetworkName, CaseTag, ExpectedOutcome, GroundTruth } from "../types.ts";
 import type { ReasonCode } from "../taxonomy/codes.ts";
 
+/** `demo-token`: captured from the kit's shared testnet demo token (scripts/capture-demo-token.ts). */
+export type Strategy = "seed-testnet" | "discover-mainnet" | "demo-token";
+
 export interface CatalogueEntry {
   caseId: string;
   title: string;
   tags: CaseTag[];
-  capture: { network: NetworkName; strategy: "seed-testnet" | "discover-mainnet"; recipe: string };
+  capture: { network: NetworkName; strategy: Strategy; recipe: string };
   expected: ExpectedOutcome;
   /** What kind of ground truth the capture must record, and the value expected (verified at capture, not assumed). */
   truth: { kind: GroundTruth["kind"]; expectedValue: string };
 }
 
-const c = (caseId: string, title: string, tags: string, network: NetworkName, strategy: "seed-testnet" | "discover-mainnet", recipe: string, mustReport: ReasonCode[], mustNotReport: ReasonCode[], verdict: ExpectedOutcome["verdict"], truthKind: GroundTruth["kind"], truthValue: string, rationale: string): CatalogueEntry => ({
+const c = (caseId: string, title: string, tags: string, network: NetworkName, strategy: Strategy, recipe: string, mustReport: ReasonCode[], mustNotReport: ReasonCode[], verdict: ExpectedOutcome["verdict"], truthKind: GroundTruth["kind"], truthValue: string, rationale: string): CatalogueEntry => ({
   caseId, title, tags: tags.split(" ") as CaseTag[], capture: { network, strategy, recipe },
   expected: { mustReport, mustNotReport, verdict, rationale },
   truth: { kind: truthKind, expectedValue: truthValue },
@@ -49,8 +52,10 @@ export const CASE_CATALOGUE: CatalogueEntry[] = [
   c("sac.c-address-needs-auth", "C address without a balance, issuer AUTH_REQUIRED", "@sac @testnet", "testnet", "seed-testnet", "AUTH_REQUIRED asset; contract has no balance entry yet.", ["SAC_BALANCE_NEEDS_AUTHORIZATION"], [], "cannot_receive", "simulation", "11", "[I] SDF SAC doc: the contract needs set_authorized first; U on exact error, PFH-030."),
   c("sep41.ready", "Custom SEP-41 token, destination allowed", "@sep41 @testnet", "testnet", "seed-testnet", "Use a minimal token contract built from soroban-examples or stellar-preflight's contracts/demo-token as a pinned WASM (MIT, copied only with attribution, or reimplemented).", [], ["SIMULATION_TRANSFER_FAILED"], "can_receive", "simulation", "ok", "[I] Only stellar-preflight simulates custom tokens."),
   c("sep41.allowlist-excluded", "Token with OZ allowlist, destination not allowed", "@sep41 @testnet", "testnet", "seed-testnet", "Deploy an OZ fungible token with the allowlist extension; destination not allowed.", ["TOKEN_ALLOWLIST_EXCLUDED"], [], "cannot_receive", "simulation", "contract-error", "[P] OZ stellar-contracts packages/tokens/src/fungible/extensions/allowlist exposes allowed(account) (screen_H_P054.md E). Non-standard read; generic libraries see only the simulation failure."),
-  c("sep57.address-frozen", "SEP-57 token, destination frozen", "@sep57 @testnet", "testnet", "seed-testnet", "Deploy an OZ rwa token; set_address_frozen(destination, true).", ["TOKEN_ADDRESS_FROZEN"], [], "cannot_receive", "simulation", "contract-error", "[P] SEP-57 v0.4.0 Draft is_frozen(user_address); frozen addresses cannot send or receive (sep-0057.md)."),
-  c("sep57.paused", "SEP-57 token paused", "@sep57 @testnet", "testnet", "seed-testnet", "As above, pause(caller).", ["TOKEN_PAUSED"], [], "cannot_receive", "simulation", "contract-error", "[P] SEP-57 pause/unpause."),
+  c("sep57.address-frozen", "SEP-57 token, destination frozen", "@sep57 @testnet", "testnet", "demo-token", "Kit demo token (OZ rwa); destination is the frozen holder carol.", ["TOKEN_ADDRESS_FROZEN"], [], "cannot_receive", "simulation", "contract-error", "[P] SEP-57 v0.4.0 Draft is_frozen(user_address); frozen addresses cannot send or receive (sep-0057.md)."),
+  c("sep57.paused", "SEP-57 token paused", "@sep57 @testnet", "testnet", "demo-token", "Kit demo token paused for the capture, then unpaused; destination is the verified holder bob.", ["TOKEN_PAUSED"], [], "cannot_receive", "simulation", "contract-error", "[P] SEP-57 pause/unpause."),
+  c("sep57.identity-unverified", "SEP-57 destination the identity verifier rejects", "@sep57 @testnet", "testnet", "demo-token", "Kit demo token; destination is mallory, funded but never verified.", ["TOKEN_IDENTITY_UNVERIFIED"], [], "cannot_receive", "simulation", "contract-error", "[P] SEP-57 v0.4.0 IdentityVerifier: transfers to an address failing verification fail. Added 2026-12-03 as the base case of dtc.sep57-identity-unverified."),
+  c("sep57.ready", "SEP-57 destination that is verified and not frozen", "@sep57 @testnet", "testnet", "demo-token", "Kit demo token; destination is the verified holder bob.", [], ["TOKEN_ADDRESS_FROZEN", "TOKEN_PAUSED", "TOKEN_IDENTITY_UNVERIFIED"], "can_receive", "simulation", "ok", "[I] Control case for the three SEP-57 refusals. Added 2026-12-03."),
   c("sep8.regulated-asset", "SEP-8 regulated asset", "@sep8 @classic @not-derivable", "mainnet", "discover-mainnet", "Find a regulated asset whose stellar.toml sets regulated=true with an approval_server (read-only; do not call the approval server).", ["REGULATED_ASSET_APPROVAL_REQUIRED"], [], "undetermined", "out-of-band", "approval server decides", "[P] SEP-8 v1.7.4 Active. Approval is a server decision with possible side effects (action_required); not derivable as a read (screen_H_P054.md row 21). No library covers it."),
   c("classic.ready-controlled-asset", "Distribution-controlled classic asset, authorised trustline", "@classic @testnet", "testnet", "seed-testnet", "Issuer sets AUTH_REQUIRED, AUTH_REVOCABLE and AUTH_CLAWBACK_ENABLED before any trustline; destination opens a trustline and the issuer authorises it; amount 10.", ["ASSET_CLAWBACK_ENABLED"], ["TRUSTLINE_MISSING", "TRUSTLINE_NOT_AUTHORIZED", "ACCOUNT_UNFUNDED"], "can_receive", "horizon-result", "success", "[I] Added 2026-11-08 as the base case of dtc.ready-classic-wallet (whose given text needs AUTH_REQUIRED and clawback). Stellar-Preflight reports clawback (it checks clawback before revocable)."),
   c("classic.reserve-short", "Wallet at its minimum balance, no trustline", "@classic @testnet", "testnet", "seed-testnet", "Destination created with exactly the 2-base-reserve minimum (1 XLM at a 0.5 XLM base reserve), no trustline; it cannot add one without more XLM.", ["TRUSTLINE_MISSING"], [], "cannot_receive", "horizon-result", "op_no_trust", "[I] Added 2026-11-08 as the base case of dtc.reserve-short. No library reports the reserve shortfall (RESERVE_INSUFFICIENT_FOR_TRUSTLINE is harness-derived in the DTC evaluator)."),
@@ -64,7 +69,8 @@ export const CASE_CATALOGUE: CatalogueEntry[] = [
 export const NOT_CAPTURED_REASON: Record<string, string> = {
   "sep41.ready": "Needs a custom SEP-41 token WASM deployed on testnet (licence step for OZ or the Stellar-Preflight demo token, G-LICENCE). PFH-021, PFH-033.",
   "sep41.allowlist-excluded": "Needs an OpenZeppelin allowlist token deployed on testnet (G-LICENCE step first). PFH-021, PFH-033.",
-  "sep57.address-frozen": "Needs an OpenZeppelin RWA (SEP-57) token deployed on testnet. PFH-021, PFH-033.",
-  "sep57.paused": "Needs an OpenZeppelin RWA (SEP-57) token deployed on testnet. PFH-021, PFH-033.",
-  "sep8.regulated-asset": "Mainnet read-only discovery of a SEP-8 asset from stellar.toml (no approval-server call) is a separate spike. PFH-023, PFH-034.",
+  "sep8.regulated-asset": "Discovery is implemented (pfh sep8, GET only). A scan on 2026-12-03 of the 1200 top-rated mainnet assets found no domain publishing regulated=true that could be taken as a genuine issuer: those that did use look-alikes of well-known firm names. SDF's SEP-8 test server no longer resolves. PFH-023, PFH-034.",
 };
+
+/** Cases captured from the shared demo token. */
+export const DEMO_TOKEN_CASES = CASE_CATALOGUE.filter((c) => c.capture.strategy === "demo-token").map((c) => c.caseId);

@@ -1,0 +1,82 @@
+{
+  "schema": "sik.state-snapshot/1",
+  "network": "testnet",
+  "ledger": 6047326,
+  "capturedAt": "2026-12-03T01:11:20.418Z",
+  "accounts": {
+    "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF": {
+      "balance": "99999785364",
+      "subentryCount": 0,
+      "numSponsoring": 0,
+      "numSponsored": 0,
+      "flags": {
+        "authRequired": false,
+        "authRevocable": false,
+        "authImmutable": false,
+        "clawbackEnabled": false
+      },
+      "data": {},
+      "trustlines": []
+    },
+    "GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6": {
+      "balance": "100000000000",
+      "subentryCount": 0,
+      "numSponsoring": 0,
+      "numSponsored": 0,
+      "flags": {
+        "authRequired": false,
+        "authRevocable": false,
+        "authImmutable": false,
+        "clawbackEnabled": false
+      },
+      "data": {},
+      "trustlines": []
+    }
+  },
+  "contracts": {
+    "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7": {
+      "exists": true,
+      "kind": "wasm",
+      "reads": {
+        "decimals()": 0,
+        "name()": "SIK Demo Security",
+        "symbol()": "SIKD",
+        "paused()": false,
+        "identity_verifier()": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+        "compliance()": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H",
+        "is_frozen(GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6)": false,
+        "get_frozen_tokens(GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6)": "0",
+        "balance(GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6)": "0"
+      }
+    },
+    "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H": {
+      "exists": true,
+      "kind": "wasm"
+    }
+  },
+  "sacBalances": {},
+  "simulations": [
+    {
+      "call": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7.transfer(GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF, GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6, 10)",
+      "source": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+      "result": {
+        "ok": false,
+        "error": "HostError: Error(Contract, #304)",
+        "contractErrorCode": 304
+      }
+    },
+    {
+      "call": "CDJVYQFAN2CWB5255S3DMDKU464GDXF5BU4XUAWAHOE3UGBQE4FORG4H.verify_identity(GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6)",
+      "source": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF",
+      "result": {
+        "ok": false,
+        "error": "HostError: Error(Contract, #304)",
+        "contractErrorCode": 304
+      }
+    }
+  ],
+  "networkParams": {
+    "baseReserveStroops": "5000000",
+    "baseFeeStroops": "100"
+  }
+}

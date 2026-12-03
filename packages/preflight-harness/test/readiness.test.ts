@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // PFH-026: DTC registered-wallet readiness evaluator on synthetic snapshots built per scenario by a helper.
+import { loadCaseDir } from "../src/fixtures/load.ts";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { evaluateDtcReadiness, DTC_REASON_ROWS } from "../src/dtc/readiness.ts";
@@ -74,4 +77,24 @@ test("readiness: a blocking receive verdict makes any scenario not-ready; reason
 test("readiness: every DTC reason rests on profile rows referenced by some scenario", () => {
   const referenced = new Set(DTC_SCENARIOS.flatMap((s) => s.requirementRefs.map((r) => r.rowId)));
   for (const [reason, rows] of Object.entries(DTC_REASON_ROWS)) assert.ok(rows.some((r) => referenced.has(r)), reason);
+});
+
+test("demo-token captures: each SEP-57 refusal gives its reason; the verified holder is ready", () => {
+  const root = fileURLToPath(new URL("../../../fixtures/preflight-harness/cases", import.meta.url));
+  const expected: Record<string, [readiness: string, reasons: string[]]> = {
+    "sep57.ready": ["ready", []],
+    "sep57.address-frozen": ["not-ready", ["DTC_DEST_RESTRICTED"]],
+    "sep57.identity-unverified": ["not-ready", ["DTC_IDENTITY_NOT_VERIFIED"]],
+    "sep57.paused": ["not-ready", ["DTC_DEST_RESTRICTED"]],
+  };
+  for (const [id, [readiness, reasons]] of Object.entries(expected)) {
+    const { testCase, state } = loadCaseDir(join(root, id));
+    const result = evaluateDtcReadiness(testCase.input, state!, []);
+    assert.deepEqual([result.readiness, result.dtcReasons], [readiness, reasons], id);
+  }
+  // A fraction is refused on a contract token too.
+  const ok = loadCaseDir(join(root, "sep57.ready"));
+  assert.deepEqual(evaluateDtcReadiness({ ...ok.testCase.input, amount: "10.5" }, ok.state!, []).dtcReasons, ["DTC_AMOUNT_NOT_WHOLE_TOKENS"]);
+  // A custom token with no successful transfer on record is never called ready.
+  assert.equal(evaluateDtcReadiness(ok.testCase.input, { ...ok.state!, simulations: [] }, []).readiness, "unknown");
 });

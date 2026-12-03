@@ -1,0 +1,28 @@
+{
+  "schema": "sik.case/1",
+  "caseId": "sep57.identity-unverified",
+  "title": "SEP-57 destination the identity verifier rejects",
+  "tags": [
+    "@sep57",
+    "@testnet"
+  ],
+  "input": {
+    "network": "testnet",
+    "destination": "GDJVBKIAMJQFE5Z3IDPM54LL7ZB3ES33NB4BJNU5QH6DOTILUIGRL5N6",
+    "asset": {
+      "kind": "contract",
+      "contractId": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7"
+    },
+    "amount": "10",
+    "sender": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF"
+  },
+  "expected": {
+    "mustReport": [
+      "TOKEN_IDENTITY_UNVERIFIED"
+    ],
+    "mustNotReport": [],
+    "verdict": "cannot_receive",
+    "rationale": "[P] SEP-57 v0.4.0 IdentityVerifier: transfers to an address failing verification fail. Added 2026-12-03 as the base case of dtc.sep57-identity-unverified."
+  },
+  "captured": true
+}

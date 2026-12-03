@@ -21,10 +21,12 @@ A differential test harness for the Stellar libraries that answer "can this dest
 | stellar-check adapter | Working | replays all 29 (classic scope; muxed/contract cases reported as not applicable) |
 | Stellar-Preflight adapter, `Chain` feeder, mapper | Written and unit-tested, **not executed** | clone present at `4599d9c77c66`; its dependency install did not complete (registry timeout, then the retry was refused by the agent permission system); needs the owner to run `scripts/fetch-competitors.sh` and set `PFH_ALLOW_COMPETITOR_CODE=1` |
 | Diff engine, markdown/JSON reports, `pfh run`, `pfh report --check` | Working | `pnpm report`: 5 disagreements, 14 gaps, 2 differ from authored expectation, 0 contradict recorded results, 1 note; deterministic |
-| DTC readiness evaluator, `pfh dtc run`, `pfh export-pack` | Working | 11 of 12 scenarios evaluated (WR-011 needs a SEP-57 token) |
+| DTC readiness evaluator, `pfh dtc run`, `pfh export-pack` | Working | all 12 scenarios evaluated (2026-12-03); contract tokens judged from recorded permission reads |
 | Web report (`web/`) | Working, static | `pnpm demo:data && cd web && pnpm build` |
 | Live mode (`pfh run --live`) | Not implemented | PFH-014 (throws `NotImplemented`) |
-| SEP-41 / allowlist / SEP-57 / SEP-8 cases | Not captured | PFH-021 (remaining), PFH-023, PFH-033, PFH-034 |
+| SEP-57 cases | Captured 2026-12-03 from the kit demo token | 4 cases (ready, frozen #302, unverified #304, paused #1000), `pnpm --filter @sik/preflight-harness run capture:demo-token`. No installed library covers custom contract tokens, so they are shown as not compared; Stellar-Preflight claims to and is still not executed |
+| SEP-8 discovery (`pfh sep8`) | Working, GET only | never calls an approval server; no genuine live regulated asset found to capture (see `NOT_CAPTURED_REASON`) |
+| SEP-41 and allowlist cases | Not captured | PFH-021 (remaining) |
 | Drift check, minimiser, upstream issue drafts | Not started | PFH-025, PFH-035, PFH-036 |
 
 Simulation facts the cases rest on are in `SPEC.md` section 8 with trust tags; the testnet run settled the maintain-liabilities-only result (`op_not_authorized`). Re-verification spikes: PFH-030 to PFH-034.

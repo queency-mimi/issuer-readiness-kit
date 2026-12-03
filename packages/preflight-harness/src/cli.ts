@@ -15,6 +15,7 @@ import type { ReceiveVerdict } from "./types.ts";
 import { runDtcScenarios } from "./dtc/run.ts";
 import { buildScenarioPack } from "./export/scenario-pack.ts";
 import { DTC_SCENARIOS } from "./dtc/scenarios.ts";
+import { discoverSep8 } from "./sep8/discover.ts";
 
 export const VERSION = "0.1.0";
 
@@ -30,6 +31,7 @@ export const COMMANDS: { name: string; usage: string; ticket: string | null }[] 
   { name: "run", usage: "pfh run [--fixtures fixtures/preflight-harness/cases] [--adapters a,b,c] [--cases id,...] [--out out/] [--allow-unmapped] [--fail-on-findings] [--generated-at ISO]", ticket: null },
   { name: "report", usage: "pfh report --in out/verdicts.json [--fixtures fixtures/preflight-harness/cases] [--format md|json|both] [--out out/] [--check out/report.json]", ticket: null },
   { name: "dtc run", usage: "pfh dtc run [--fixtures fixtures/preflight-harness/cases] [--out out/]", ticket: null },
+  { name: "sep8", usage: "pfh sep8 --asset CODE:G... --network mainnet|testnet (GET only; never calls the approval server)", ticket: null },
   { name: "export-pack", usage: "pfh export-pack --out out/dtc-wallet-readiness.pack.json [--pack-version YYYY-MM-DD]", ticket: null },
   { name: "capture", usage: "node scripts/capture.ts --accounts G...,G... --network testnet   |   node scripts/seed-testnet.ts [--case id,...]", ticket: null },
   { name: "run --live", usage: "pfh run --live (read-only live mode)", ticket: "PFH-014" },
@@ -57,7 +59,7 @@ export async function run(argv: string[]): Promise<number> {
     strict: false,
     options: {
       help: { type: "boolean" }, version: { type: "boolean" }, json: { type: "boolean" }, root: { type: "string" },
-      fixtures: { type: "string" }, adapters: { type: "string" }, cases: { type: "string" }, out: { type: "string" },
+      fixtures: { type: "string" }, adapters: { type: "string" }, cases: { type: "string" }, out: { type: "string" }, asset: { type: "string" }, network: { type: "string" },
       "allow-unmapped": { type: "boolean" }, "fail-on-findings": { type: "boolean" }, "generated-at": { type: "string" },
       "pack-version": { type: "string" }, in: { type: "string" }, format: { type: "string" }, check: { type: "string" }, live: { type: "boolean" },
     },
@@ -141,6 +143,13 @@ export async function run(argv: string[]): Promise<number> {
         writeFile(join(outDir, "dtc-readiness.json"), JSON.stringify(result, null, 2) + "\n");
         for (const r of result.scenarios) out(`${r.id.padEnd(36)} ${r.tag.padEnd(10)} ${r.status === "evaluated" ? `${r.readiness!.padEnd(9)} ${r.matchesExpectation ? "as expected" : "DIFFERS from expectation"}` : `not evaluated: ${r.reason}`}`);
         out(result.disclaimer);
+        return 0;
+      }
+      case "sep8": {
+        const [code, issuer] = (str(o.asset) ?? "").split(":");
+        const network = str(o.network);
+        if (!code || !issuer || (network !== "mainnet" && network !== "testnet")) throw new PfhError("PFH_E_USAGE", "sep8 needs --asset CODE:G... and --network mainnet|testnet");
+        out(JSON.stringify(await discoverSep8({ code, issuer }, { network }), null, 2));
         return 0;
       }
       case "export-pack": {

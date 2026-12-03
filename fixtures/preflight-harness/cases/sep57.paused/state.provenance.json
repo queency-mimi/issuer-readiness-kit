@@ -1,0 +1,25 @@
+{
+  "fixture": "state.json",
+  "capturedAt": "2026-12-03T01:11:44.761Z",
+  "script": "scripts/capture-demo-token.ts",
+  "network": "testnet",
+  "source": {
+    "kind": "captured",
+    "urls": [
+      "https://horizon-testnet.stellar.org/",
+      "https://horizon-testnet.stellar.org/accounts/{id}",
+      "https://horizon-testnet.stellar.org/ledgers?order=desc&limit=1",
+      "https://soroban-testnet.stellar.org getLatestLedger",
+      "https://soroban-testnet.stellar.org getLedgerEntries",
+      "https://soroban-testnet.stellar.org getVersionInfo",
+      "https://soroban-testnet.stellar.org simulateTransaction"
+    ],
+    "rpcVersion": "30.0.1-6b6ec60c8bde5a93984b6290065d3882d384b25d",
+    "protocolVersion": 30,
+    "horizonVersion": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd"
+  },
+  "ledger": 6047331,
+  "readsAreAtomic": false,
+  "containsSecrets": false,
+  "notes": "Read-only capture of the kit demo token (fixtures/testnet/demo-token.json): Horizon GET, RPC reads and unsigned simulations. The token was paused for this capture (tx 9bef68c6e21ff06ef477445888d797780027c60d7197da35a06ec2f5a2de1ec0) and unpaused right after."
+}

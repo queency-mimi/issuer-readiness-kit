@@ -13,3 +13,4 @@ export * from "./report/render.ts";
 export * from "./dtc/scenarios.ts";
 export * from "./dtc/readiness.ts";
 export * from "./export/scenario-pack.ts";
+export * from "./sep8/discover.ts";

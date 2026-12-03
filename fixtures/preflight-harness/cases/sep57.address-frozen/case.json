@@ -1,0 +1,28 @@
+{
+  "schema": "sik.case/1",
+  "caseId": "sep57.address-frozen",
+  "title": "SEP-57 token, destination frozen",
+  "tags": [
+    "@sep57",
+    "@testnet"
+  ],
+  "input": {
+    "network": "testnet",
+    "destination": "GBYUAWFGEKO5OQXXRTHDXXVEBD7HYOBHGXITSCLSGVXDGM4E5OFRBLXS",
+    "asset": {
+      "kind": "contract",
+      "contractId": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7"
+    },
+    "amount": "10",
+    "sender": "GBH65AM34PIEA7K6BPVIRJ5MYJHG7EBBL3DKZ334D6PXWKDHSIYVAVRF"
+  },
+  "expected": {
+    "mustReport": [
+      "TOKEN_ADDRESS_FROZEN"
+    ],
+    "mustNotReport": [],
+    "verdict": "cannot_receive",
+    "rationale": "[P] SEP-57 v0.4.0 Draft is_frozen(user_address); frozen addresses cannot send or receive (sep-0057.md)."
+  },
+  "captured": true
+}

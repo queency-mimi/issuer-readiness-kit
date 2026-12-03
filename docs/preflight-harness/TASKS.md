@@ -136,7 +136,7 @@ Safety reminders: read-only on mainnet; testnet writes only in PFH-021/022 with 
 ## Wave 4: DTC readiness pack
 
 ### PFH-026: DTC readiness evaluator
-- Status: DONE (2026-11-08): src/dtc/readiness.ts + src/dtc/run.ts, `pfh dtc run`; 11 of 12 scenarios evaluated on recorded fixtures (SC-011 needs sep57.address-frozen). Deps: PFH-003, PFH-002. Size [E]: 2 days.
+- Status: DONE (2026-11-08): src/dtc/readiness.ts + src/dtc/run.ts, `pfh dtc run`; 11 of 12 scenarios evaluated on recorded fixtures (SC-011 needs sep57.address-frozen). Deps: PFH-003, PFH-002. Size [E]: 2 days. Update 2026-12-03: all 12 evaluated; WR-011 now rests on the sep57.identity-unverified capture.
 - Files: `src/dtc/readiness.ts`, `test/readiness.test.ts`.
 - Acceptance: `evaluateDtcReadiness` implements SPEC 9.3; all 12 `DTC_SCENARIOS` produce their expected `readiness` and `dtcReasons` on synthetic snapshots built for them (a helper builds them; real captures replace them when available); `unknown` is returned whenever the decisive requirement row is `unknown`; output always carries the dtc-stellar disclaimer text; `node src/cli.ts dtc run --out out/` writes a JSON result.
 - Test: `pnpm test`.
@@ -180,13 +180,13 @@ Safety reminders: read-only on mainnet; testnet writes only in PFH-021/022 with 
 - Acceptance: results in SPEC 8 SIM-5; test fixtures for both directions.
 
 ### PFH-033: SPIKE: SEP-57 and OZ allowlist reads versus simulation outcome
-- Status: TODO. Deps: PFH-021. Size [E]: 1.5 days.
+- Status: DONE for SEP-57 (2026-12-03, kit M13): on the OZ rwa demo token `paused()`, `is_frozen(dest)` and `verify_identity(dest)` predict the recorded simulation (#1000, #302, #304). The OZ allowlist half is TODO. Deps: PFH-021. Size [E]: 1.5 days.
 - Question (SIM-9, SIM-11, SIM-12): for an OZ rwa token (deployed on testnet) and an OZ allowlist token, which of `is_frozen`, `allowed`, `blocked`, `verify_identity`, pause state predicts the simulation result, and which contract error codes appear?
 - Decision rule: reads that predict the outcome become derivation rules for `TOKEN_ADDRESS_FROZEN`, `TOKEN_ALLOWLIST_EXCLUDED`, `TOKEN_PAUSED`, `TOKEN_IDENTITY_UNVERIFIED`; anything only visible by simulation stays `SIMULATION_TRANSFER_FAILED` with the error code recorded.
 - Acceptance: SPEC 8 and `REASON_CODES[...].derivation` updated.
 
 ### PFH-034: SPIKE: SEP-8 regulated-asset discovery without calling the approval server
-- Status: TODO. Deps: PFH-020. Size [E]: 0.5 day.
+- Status: PARTLY DONE (2026-12-03): `src/sep8/discover.ts` and `pfh sep8` report what the issuer account and `stellar.toml` say (GET only). No fixture: a scan of the 1200 top-rated mainnet assets found `regulated = true` only on domains imitating well-known firm names, and SDF's test server no longer resolves. Deps: PFH-020. Size [E]: 0.5 day.
 - Question: what can be reported about a SEP-8 asset from `stellar.toml` and the issuer account flags alone?
 - Decision rule: if only "this asset is regulated and has an approval server" can be said, `REGULATED_ASSET_APPROVAL_REQUIRED` stays `out-of-band` and cases are `undetermined`.
 - Acceptance: `sep8.regulated-asset` fixture captured read-only; SPEC 9/8 updated; no POST made.

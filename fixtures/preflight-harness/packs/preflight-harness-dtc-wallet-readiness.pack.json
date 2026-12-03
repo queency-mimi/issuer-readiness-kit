@@ -2,7 +2,7 @@
   "packFormat": "2",
   "packId": "preflight-harness-dtc-wallet-readiness",
   "idPrefix": "WR",
-  "version": "2026-11-08.3",
+  "version": "2026-12-03.1",
   "title": "DTC registered-wallet readiness scenarios (preflight-harness)",
   "profile": "dtc-stellar",
   "disclaimer": "DTC-shaped, not DTC-certified. Every Stellar row in this profile is inferred or unknown: DTCC has published no Stellar wallet, token or API requirements. Do not describe any output built on these rows as DTC-compatible.",
@@ -274,12 +274,11 @@
       "onUnknown": "run-and-label",
       "given": [
         "SEP-57 token; destination has no verified identity.",
-        "fixture: preflight-harness case sep57.address-frozen"
+        "fixture: preflight-harness case sep57.identity-unverified"
       ],
       "when": "the wallet is checked for ability to receive the asset with preflight-harness (library verdicts plus the DTC readiness evaluator)",
       "then": [
         "readiness is not-ready",
-        "receive reasons include SIMULATION_TRANSFER_FAILED",
         "DTC readiness reasons include DTC_IDENTITY_NOT_VERIFIED"
       ],
       "status": "catalogue",

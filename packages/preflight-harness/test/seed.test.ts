@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { Keypair, StrKey } from "@stellar/stellar-sdk";
 import { assertTestnetWrite, planCases, SEEDED_CASES, TESTNET } from "../src/fixtures/seed.ts";
 import type { WorldAddresses } from "../src/fixtures/seed.ts";
-import { CASE_CATALOGUE, NOT_CAPTURED_REASON } from "../src/fixtures/catalogue.ts";
+import { CASE_CATALOGUE, DEMO_TOKEN_CASES, NOT_CAPTURED_REASON } from "../src/fixtures/catalogue.ts";
 import { assertNoSecrets } from "../src/fixtures/load.ts";
 import { PfhError } from "../src/errors.ts";
 
@@ -32,9 +32,13 @@ test("seed guard: only the public testnet endpoints and passphrase may be writte
   for (const cfg of bad) assert.throws(() => assertTestnetWrite(cfg), (e: unknown) => e instanceof PfhError && e.code === "PFH_E_CAPTURE_WRITE_ATTEMPT");
 });
 
-test("seed plan: every catalogue case is either seeded or listed as not captured with a reason", () => {
+test("seed plan: every catalogue case has exactly one of: seeded, from the demo token, not captured with a reason", () => {
   const seeded = new Set<string>(SEEDED_CASES);
-  for (const entry of CASE_CATALOGUE) assert.ok(seeded.has(entry.caseId) !== (entry.caseId in NOT_CAPTURED_REASON), entry.caseId);
+  const demo = new Set(DEMO_TOKEN_CASES);
+  for (const entry of CASE_CATALOGUE) {
+    const how = [seeded.has(entry.caseId), demo.has(entry.caseId), entry.caseId in NOT_CAPTURED_REASON];
+    assert.equal(how.filter(Boolean).length, 1, entry.caseId);
+  }
 });
 
 test("seed plan: inputs are schema-shaped, testnet, and contain no secret; truth kinds match the catalogue", () => {
