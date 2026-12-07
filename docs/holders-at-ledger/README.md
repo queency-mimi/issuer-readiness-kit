@@ -2,6 +2,18 @@
 
 > Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
+## Commands in this repository
+
+Run from the repository root. Further down, the commands are as written for the standalone project; read their paths as the [docs index](../README.md#reading-the-per-tool-documents) explains.
+
+```sh
+cargo run -p sik-holders-at-ledger-cli -- verify fixtures/holders-at-ledger/golden/robovac-65290900.json
+python3 -I scripts/holders-at-ledger/verify-snapshot.py fixtures/holders-at-ledger/golden/robovac-65290900.json
+bash scripts/holders-at-ledger/check.sh   # this tool's crates and the Python verifier only
+```
+
+The CLI and the Python script share no code, so the snapshot hash is checked by two implementations. Read-only mainnet: the lake and state index it builds live in `.cache/`, which is never committed.
+
 An open, ledger-exact, holder-complete, hash-verifiable record-date snapshot of a Stellar asset: classic trustlines, claimable balances, liquidity-pool reserves, and SAC / SEP-41 / SEP-57 contract-token balances, at ledger N or time T, reconciled to total supply, with a deterministic SHA-256 so a third party can re-run it and compare. Library plus CLI (Rust). Consumers: `dtc-kit/reconciliation` and Concord (`docs/ARCHITECTURE.md`). A time T is resolved only within the ledgers already indexed (`snapshot --index`); the standalone `resolve-time` command, which would look a time up from public sources, is not built.
 
 **Status: investor MVP (2026-11-08), first working version 2026-11-04.** Demo: [Demo walkthrough](#demo-walkthrough); launch checklist: [Deploy and publish checklist](#deploy-and-publish-checklist-later-phase). Two parts. (1) **State at any past ledger** (idea A1, stellar-rpc#375): a ledger-entry version index built from the public Galexie lake answers `getLedgerEntries(keys, ledger=N)` through a library, the CLI and a local JSON-RPC server, and exports state at N as a soroban-ledger-snapshot file. (2) The **record-date holder snapshot** now runs on top of that index. Prior-art re-check 2026-11-04: partial overlap, not a stop. SDF's draft rs-soroban-sdk PR #1657 reads past-ledger state per key for fork testing, so the fork export is kept thin (see [Prior art](#prior-art)). No novelty claim is made. Nothing here signs or sends a transaction, holds a key, or needs a login.
