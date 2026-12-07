@@ -1,0 +1,30 @@
+name: Feedback on the asset check
+description: You tried the readiness check on an asset and something was missing, wrong or unclear.
+title: "Feedback on the asset check"
+labels: [feedback]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options: [Issuer, Transfer agent, Auditor, Wallet or custody, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What did you need that the page did not show?
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong or hard to understand?
+  - type: input
+    id: asset
+    attributes:
+      label: Asset you checked (optional)
+      description: CODE:ISSUER and network, if you are happy to share it.
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not paste keys or anything private.
