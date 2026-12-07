@@ -1,0 +1,30 @@
+name: Bug
+description: Something in the kit or the web page is broken or gives a wrong answer.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The command or page, and the asset or address if it matters (CODE:ISSUER, network).
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release, commit, or "live page".
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      render: shell
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not paste keys, seeds or anything private. Report security problems through the Security tab instead.
