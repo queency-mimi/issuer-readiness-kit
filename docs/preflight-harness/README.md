@@ -4,7 +4,7 @@
 
 **MVP (2026-11-08). Read-only on mainnet. Never signs or submits on mainnet. Not a new receive-check library.**
 
-A differential test harness for the Stellar libraries that answer "can this destination receive this asset?", plus a DTC registered-wallet readiness scenario pack. Demo: `DEMO.md`. Investor brief: `PITCH.md`. Later-phase hosting/publishing: `DEPLOY.md`. Plan and scope: `MVP-PLAN.md`. First findings: `docs/FINDINGS-2026-11-08.md`.
+A differential test harness for the Stellar libraries that answer "can this destination receive this asset?", plus a DTC registered-wallet readiness scenario pack. Demo: `DEMO.md`. Later-phase hosting/publishing: `DEPLOY.md`. First findings: `docs/FINDINGS-2026-11-08.md`.
 
 - Replays recorded Stellar testnet states through **stellagate-core** and **stellar-check** (npm, pinned) and, with the owner's opt-in, **salkimos/Stellar-Preflight** (pinned git clone), each through its own injection point, offline.
 - Normalises every answer to a `ReceiveVerdict` with typed reason codes from a superset taxonomy (70 codes) and reports three kinds of finding: libraries disagree, a library is silent or abstains, a verdict differs from the case author's trust-tagged expectation, or a verdict contradicts a recorded ledger or simulation result (0 in the 2026-11-08 run).
@@ -35,13 +35,13 @@ Not verified: `pnpm audit` (root and web) timed out against registry.npmjs.org i
 
 ## Read order
 
-[`docs/GATES.md`](../GATES.md), then `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
+[`docs/GATES.md`](../GATES.md), then `SPEC.md` (normative), `ARCHITECTURE.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`.
 
 ## Layout
 
 ```
-SPEC.md ARCHITECTURE.md BUILD-PLAN.md TASKS.md TESTING.md RISKS.md PRIOR-ART.md SOURCES.md AGENTS.md
-MVP-PLAN.md DEMO.md PITCH.md DEPLOY.md docs/FINDINGS-2026-11-08.md
+SPEC.md ARCHITECTURE.md TASKS.md TESTING.md RISKS.md PRIOR-ART.md SOURCES.md
+DEMO.md DEPLOY.md docs/FINDINGS-2026-11-08.md
 src/taxonomy/    codes.ts (70 codes), library-maps.ts (inventories + mappings), inventory-check.ts
 src/adapters/    three adapters, feeders (Horizon-shaped JSON, Stellar-Preflight Chain), mappers, probe, registry
 src/fixtures/    catalogue.ts (34 cases), load.ts, validate.ts, capture.ts, seed.ts

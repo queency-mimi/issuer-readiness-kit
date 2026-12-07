@@ -19,6 +19,8 @@ Everything that signs or submits a transaction runs on **testnet only**. Mainnet
 | **G-NOVELTY** | Calling something "first", "novel" or "nobody has built" | A dated prior-art search is recorded in the tool's `PRIOR-ART.md` |
 | **G-OUTREACH** | Contacting anyone: issues, comments, emails, pull requests to other people's repositories | The owner does outreach. Drafts only |
 | **G-SECRETS** | Handling keys | No private keys in the repository, in fixtures or in logs |
+| **G-THIRD-PARTY-CODE** | Running downloaded third-party code (such as the clone in `.competitors/`) | The owner opts in. Until then it is read as text, never imported or executed |
+| **G-SEP8** | Calling a SEP-8 approval server (a POST can have side effects) | Never. Discovery of a regulated asset reads `stellar.toml` only |
 
 ## Status
 

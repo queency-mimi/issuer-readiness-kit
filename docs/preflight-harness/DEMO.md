@@ -33,7 +33,7 @@ pnpm preview                          # http://localhost:4173
 
 ### Optional: add the third library (your decision, network)
 
-Stellar-Preflight is not on npm. Executing it means running downloaded third-party code, which the project's rules (`AGENTS.md` rule 3) leave to you. On 2026-11-08 an agent session ran the fetch script, but the dependency install timed out (the npm registry was unreachable over IPv6). The retry was then refused by the permission system, so the column still reads "Not run".
+Stellar-Preflight is not on npm. Executing it means running downloaded third-party code, which the project's rules (`docs/GATES.md`, G-THIRD-PARTY-CODE) leave to you. On 2026-11-08 an agent session ran the fetch script, but the dependency install timed out (the npm registry was unreachable over IPv6). The retry was then refused by the permission system, so the column still reads "Not run".
 
 ```bash
 NODE_OPTIONS=--dns-result-order=ipv4first scripts/fetch-competitors.sh   # pinned commit 4599d9c77c66, pnpm install --ignore-scripts

@@ -53,17 +53,17 @@ Test count: 70 TypeScript tests in 10 files (`pnpm test`) plus 4 contract tests 
 
 ## Demo
 
-`DEMO.md` has the commands and a 3-5 minute script. In short: `pnpm install && pnpm --dir web install && pnpm --dir web build && pnpm --dir web preview`, then optionally `pnpm demo:serve` for the live tab. `PITCH.md` is the one-page brief; `DEPLOY.md` the launch checklist; `MVP-PLAN.md` what this run set out to do.
+`DEMO.md` has the commands and a 3-5 minute script. In short: `pnpm install && pnpm --dir web install && pnpm --dir web build && pnpm --dir web preview`, then optionally `pnpm demo:serve` for the live tab. `DEPLOY.md` is the launch checklist.
 
 ## Read order
 
-[`docs/GATES.md`](../GATES.md), then here: `SPEC.md` (normative), `ARCHITECTURE.md`, `BUILD-PLAN.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`, `AGENTS.md`.
+[`docs/GATES.md`](../GATES.md), then here: `SPEC.md` (normative), `ARCHITECTURE.md`, `TASKS.md`, `TESTING.md`, `RISKS.md`, `PRIOR-ART.md`, `SOURCES.md`.
 
 ## Layout
 
 ```
-SPEC.md ARCHITECTURE.md BUILD-PLAN.md TASKS.md TESTING.md RISKS.md PRIOR-ART.md SOURCES.md AGENTS.md
-MVP-PLAN.md DEMO.md PITCH.md DEPLOY.md
+SPEC.md ARCHITECTURE.md TASKS.md TESTING.md RISKS.md PRIOR-ART.md SOURCES.md
+DEMO.md DEPLOY.md
 src/            canonical, hash, errors; policy/ workflow/ auth/ audit/ control/ signer/ service/ api/ net/; cli.ts
 schemas/        JSON Schema 2020-12: policy-doc, action-request, audit-entry, auth-bundle, provenance
 openapi/        openapi.yaml (OpenAPI 3.1)

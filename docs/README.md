@@ -29,4 +29,6 @@ Each tool was written as a standalone project and its documents are kept as writ
 | `SPEC.md`, `TASKS.md` and the other project documents | `docs/<tool>/` |
 | `docs/GATES.md` | [`docs/GATES.md`](GATES.md) |
 
+The standalone planning documents (`AGENTS.md`, `BUILD-PLAN.md`, `MVP-PLAN.md`, `PITCH.md`) were removed from this repository later; git history keeps them. Mentions of them in dated notes are history too.
+
 Some documents also name files that were **never part of this repository**: the parent kit's programme documents (`AGENT_GUIDE.md`, `CONVENTIONS.md`, `ROADMAP.md`, `CHANGELOG.md`, `THIRD_PARTY.md`, a programme-wide `ARCHITECTURE.md` and `SOURCES.md`), research notes under `zero-to-one-discovery/`, and each project's old `web/` demo (replaced by the single console in milestone M19). Those references are history, not links.

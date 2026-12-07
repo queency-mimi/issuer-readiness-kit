@@ -8,7 +8,7 @@ Lets a DTC participant, a wallet vendor or a Stellar issuer test readiness **bef
 
 ## Status (2026-11-08)
 
-Working MVP, not deployed or published. Demo: [DEMO.md](DEMO.md). Brief: [PITCH.md](PITCH.md). Later phase: [DEPLOY.md](DEPLOY.md). Plan: [MVP-PLAN.md](MVP-PLAN.md).
+Working MVP, not deployed or published. Demo: [DEMO.md](DEMO.md). Later phase: [DEPLOY.md](DEPLOY.md).
 
 | Area | State | Evidence |
 |---|---|---|
@@ -44,7 +44,7 @@ Nothing here has been run against a real DTC environment. No mainnet reads or wr
 ## Read order (for agents)
 
 1. [`docs/GATES.md`](../GATES.md) and the [documentation index](../README.md)
-2. This README, [SPEC.md](SPEC.md) (normative), [ARCHITECTURE.md](ARCHITECTURE.md), [BUILD-PLAN.md](BUILD-PLAN.md), [TASKS.md](TASKS.md), [RISKS.md](RISKS.md), [PRIOR-ART.md](PRIOR-ART.md), [TESTING.md](TESTING.md), [SOURCES.md](SOURCES.md), [AGENTS.md](AGENTS.md)
+2. This README, [SPEC.md](SPEC.md) (normative), [ARCHITECTURE.md](ARCHITECTURE.md), [TASKS.md](TASKS.md), [RISKS.md](RISKS.md), [PRIOR-ART.md](PRIOR-ART.md), [TESTING.md](TESTING.md), [SOURCES.md](SOURCES.md)
 3. Take the lowest-numbered `TODO` ticket whose dependencies are `DONE`. Open next (2026-11-08): DTC-006 (re-verify published rows), DTC-024/026 (SEP-57 on testnet), DTC-029, DTC-038, DTC-041/042 (publication).
 
 ## Commands

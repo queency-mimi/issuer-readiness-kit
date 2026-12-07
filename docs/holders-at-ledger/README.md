@@ -4,11 +4,11 @@
 
 An open, ledger-exact, holder-complete, hash-verifiable record-date snapshot of a Stellar asset: classic trustlines, claimable balances, liquidity-pool reserves, and SAC / SEP-41 / SEP-57 contract-token balances, at ledger N or time T, reconciled to total supply, with a deterministic SHA-256 so a third party can re-run it and compare. Library plus CLI (Rust). Consumers: `dtc-kit/reconciliation` and Concord (`docs/ARCHITECTURE.md`).
 
-**Status: investor MVP (2026-11-08), first working version 2026-11-04.** Demo: `DEMO.md`; brief: `PITCH.md`; launch checklist: `DEPLOY.md`; plan: `MVP-PLAN.md`. Two parts. (1) **State at any past ledger** (idea A1, stellar-rpc#375): a ledger-entry version index built from the public Galexie lake answers `getLedgerEntries(keys, ledger=N)` through a library, the CLI and a local JSON-RPC server, and exports state at N as a soroban-ledger-snapshot file. (2) The **record-date holder snapshot** now runs on top of that index. Prior-art re-check 2026-11-04: partial overlap, not a stop. SDF's draft rs-soroban-sdk PR #1657 reads past-ledger state per key for fork testing, so the fork export is kept thin (see `PRIOR-ART.md`). No novelty claim is made. Nothing here signs or sends a transaction, holds a key, or needs a login.
+**Status: investor MVP (2026-11-08), first working version 2026-11-04.** Demo: `DEMO.md`; launch checklist: `DEPLOY.md`. Two parts. (1) **State at any past ledger** (idea A1, stellar-rpc#375): a ledger-entry version index built from the public Galexie lake answers `getLedgerEntries(keys, ledger=N)` through a library, the CLI and a local JSON-RPC server, and exports state at N as a soroban-ledger-snapshot file. (2) The **record-date holder snapshot** now runs on top of that index. Prior-art re-check 2026-11-04: partial overlap, not a stop. SDF's draft rs-soroban-sdk PR #1657 reads past-ledger state per key for fork testing, so the fork export is kept thin (see `PRIOR-ART.md`). No novelty claim is made. Nothing here signs or sends a transaction, holds a key, or needs a login.
 
 ## Read in this order
 
-`MVP-PLAN.md` -> `DEMO.md` -> `SPEC.md` (normative; section 14 = state at ledger) -> `ARCHITECTURE.md` -> `TASKS.md` (HAL-001..047) -> `BUILD-PLAN.md` -> `TESTING.md` -> `RISKS.md` -> `PRIOR-ART.md` -> `SOURCES.md` -> `AGENTS.md`.
+`DEMO.md` -> `SPEC.md` (normative; section 14 = state at ledger) -> `ARCHITECTURE.md` -> `TASKS.md` (HAL-001..047) -> `TESTING.md` -> `RISKS.md` -> `PRIOR-ART.md` -> `SOURCES.md`.
 
 ## Commands
 

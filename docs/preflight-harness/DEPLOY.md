@@ -46,7 +46,7 @@ The web build takes no environment variables. Nothing needs a secret.
 
 - No signing or submission on mainnet, ever (G-VALUE). The capture code allow-lists Horizon GET and the RPC methods `getLatestLedger`, `getLedgerEntries`, `simulateTransaction` (unsigned), `getHealth`, `getVersionInfo` and `getNetwork` (`src/fixtures/capture.ts`). `seedTestnetCase` throws `PFH_E_CAPTURE_WRITE_ATTEMPT` for any non-testnet passphrase. Keep both guards.
 - No keys in the repo or the dist (G-SECRETS). Seeding uses `Keypair.random()` in memory only.
-- Never call a SEP-8 approval server (`AGENTS.md` rule 2).
+- Never call a SEP-8 approval server (`docs/GATES.md`, G-SEP8).
 - Nothing posted to library authors' repos (G-OUTREACH). Findings become `drafts/` for the owner.
 
 ## 5. Licences to carry
