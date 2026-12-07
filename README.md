@@ -50,10 +50,10 @@ The evidence pack covers four built-in tokens: the testnet demo token and read-o
 
 | Tool | Language | Location | Status |
 |---|---|---|---|
-| dtc-kit | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 260 tests passing |
-| preflight-harness | TypeScript | `packages/preflight-harness` | In repo: 87 tests (1 opt-in skip), read-only |
+| dtc-kit | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 272 tests passing |
+| preflight-harness | TypeScript | `packages/preflight-harness` | In repo: 92 tests (1 opt-in skip), read-only |
 | maker-checker | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
-| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 69 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
+| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 71 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
 | token-invariants | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
 
 What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTONES.md).

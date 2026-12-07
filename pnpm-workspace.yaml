@@ -1,3 +1,7 @@
 packages:
   - "packages/*"
   - "web"
+
+# axios below 1.20.0 has published advisories; it arrives through stellar-check's own SDK.
+overrides:
+  "axios@<1.20.0": ">=1.20.0 <2"
