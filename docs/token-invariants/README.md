@@ -4,7 +4,7 @@
 
 Property/invariant packs for Stellar tokens, run with `proptest` against `soroban-sdk` testutils, and exportable as JSON packs for `dtc-kit/conformance`. Target standards: **SEP-41** (token interface and events), **SEP-57** (T-REX / RWA tokens) and the **OpenZeppelin** `stellar-contracts` fungible **allowlist/blocklist** extensions. Catalogue: **61 invariants, all checked by the harness** (2026-11-08). It also runs a **SEP-41 token behaviour census** over mainnet (read-only; `SPEC.md` section 11): which tokens' events replay to their storage, what event shapes they emit, how their declared interface deviates from SEP-41/SEP-57.
 
-**Status: MVP (2026-11-08).** Property testing, not an audit, not a certification. Test subjects are **DEMO-ONLY**. No novelty claim: prior art in `PRIOR-ART.md`. Demo: `web/` (see `DEMO.md`); investor brief `PITCH.md`; publishing checklist `DEPLOY.md`; plan `MVP-PLAN.md`.
+**Status: MVP (2026-11-08).** Property testing, not an audit, not a certification. Test subjects are **DEMO-ONLY**. No novelty claim: prior art in `PRIOR-ART.md`. Demo: `web/` (see `DEMO.md`); publishing checklist `DEPLOY.md`.
 
 | Area | State (2026-11-08) |
 |---|---|
@@ -24,7 +24,7 @@ Rust 1.97.1; Stellar CLI 25.2.0; `soroban-sdk` **25** (resolved 25.3.2) because 
 
 ## Read in this order
 
-`SPEC.md` (normative, includes the catalogue; section 11 = census) -> `ARCHITECTURE.md` -> `TASKS.md` (INV-001..031 + TIN-001..010) -> `BUILD-PLAN.md` -> `TESTING.md` -> `RISKS.md` -> `PRIOR-ART.md` -> `SOURCES.md` -> `AGENTS.md`.
+`SPEC.md` (normative, includes the catalogue; section 11 = census) -> `ARCHITECTURE.md` -> `TASKS.md` (INV-001..031 + TIN-001..010) -> `TESTING.md` -> `RISKS.md` -> `PRIOR-ART.md` -> `SOURCES.md`.
 
 ## Commands
 

@@ -25,7 +25,13 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 **[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, which wallets can receive it, how it behaves and who holds it now; then save the report. No account or wallet.
 
-**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [Why this exists](PITCH.md) · [What works and what does not](docs/releases/0.2.0.md)
+**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
+
+## Who it is for
+
+Issuers preparing a token, transfer agents who must keep records about it, and auditors who want to re-derive a result instead of trusting it. No customer or partner uses the kit yet.
+
+**Looking for:** one issuer or platform, one wallet or custody vendor, and one transfer agent or auditor willing to say what their file would need to contain.
 
 ## Try it
 
@@ -203,7 +209,7 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 
 ## Documentation
 
-- [`DEMO.md`](DEMO.md) and [`PITCH.md`](PITCH.md)
+- [`DEMO.md`](DEMO.md): demo script
 - [`docs/releases/`](docs/releases/): release notes
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/README.md`](docs/README.md): documentation index

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Stellar-Preflight adapter (PFH-010). The library is not on npm; scripts/fetch-competitors.sh clones it into
-// .competitors/. Executing downloaded third-party code needs the user's say-so (AGENTS.md rule 3), so the clone is
+// .competitors/. Executing downloaded third-party code needs the user's say-so (docs/GATES.md, G-THIRD-PARTY-CODE), so the clone is
 // imported ONLY when it exists AND the user set PFH_ALLOW_COMPETITOR_CODE=1. Otherwise every verdict carries
 // error.kind "adapter_unavailable" with the reason, and reports show the column as "not run", never as a gap.
 import { MuxedAccount } from "@stellar/stellar-sdk";
