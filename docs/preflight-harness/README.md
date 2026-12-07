@@ -2,6 +2,18 @@
 
 > Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
+## Commands in this repository
+
+Run from the repository root. Further down, the commands are as written for the standalone project; read their paths as the [docs index](../README.md#reading-the-per-tool-documents) explains.
+
+```sh
+pnpm pfh adapters             # the receive-check libraries compared side by side
+pnpm pfh run --out out/pfh    # replay the 33 recorded testnet cases through each library
+pnpm pfh dtc run              # DTC registered-wallet scenarios on the same cases
+```
+
+Read-only: nothing is signed or submitted. Stellar-Preflight is compared only after you clone it yourself with `packages/preflight-harness/scripts/fetch-competitors.sh`.
+
 **MVP (2026-11-08). Read-only on mainnet. Never signs or submits on mainnet. Not a new receive-check library.**
 
 A differential test harness for the Stellar libraries that answer "can this destination receive this asset?", plus a DTC registered-wallet readiness scenario pack. Demo: [Demo walkthrough](#demo-walkthrough). Later-phase hosting/publishing: [Deploy and publish checklist](#deploy-and-publish-checklist-later-phase). First findings: `docs/FINDINGS-2026-11-08.md`.

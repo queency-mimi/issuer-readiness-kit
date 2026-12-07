@@ -2,6 +2,18 @@
 
 > Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
+## Commands in this repository
+
+Run from the repository root. Further down, the commands are as written for the standalone project; read their paths as the [docs index](../README.md#reading-the-per-tool-documents) explains.
+
+```sh
+pnpm mkr policy validate fixtures/maker-checker/policies/example-treasury.policy.json
+pnpm mkr audit verify fixtures/maker-checker/testnet/e2e-audit.jsonl
+pnpm mkr:contract:test        # the demo SEP-57 token (contracts/rwa-demo)
+```
+
+Demo only: testnet, unaudited, never holds keys.
+
 **DEMO-ONLY. Testnet only. Not audited. Holds no long-lived keys. Not a signer, not a wallet, not a custodian.**
 
 A headless **policy and audit layer for multi-party Soroban authorisation**. It sits on top of existing signers (wallets, KMS/HSM, custody APIs, or a UI such as `tupui/stellar-stratum` through XDR hand-off) through an adapter interface, and provides:

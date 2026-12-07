@@ -2,6 +2,19 @@
 
 > Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
+## Commands in this repository
+
+Run from the repository root. Further down, the commands are as written for the standalone project; read their paths as the [docs index](../README.md#reading-the-per-tool-documents) explains.
+
+```sh
+cargo run -p sik-token-invariants-cli -- list --pack sep41-core
+pnpm dtc:conformance run --pack fixtures/token-invariants/packs/token-invariants.pack.json
+bash scripts/token-invariants/mutants.sh   # 56 planted bugs, each must trip its named invariant
+bash scripts/token-invariants/census.sh --offline   # re-derive the mainnet census from fixtures
+```
+
+Property tests against `soroban-sdk` testutils, not an audit. Running them against the deployed demo token: see [`fixtures/testnet/`](../../fixtures/testnet/README.md).
+
 Property/invariant packs for Stellar tokens, run with `proptest` against `soroban-sdk` testutils, and exportable as JSON packs for `dtc-kit/conformance`. Target standards: **SEP-41** (token interface and events), **SEP-57** (T-REX / RWA tokens) and the **OpenZeppelin** `stellar-contracts` fungible **allowlist/blocklist** extensions. Catalogue: **61 invariants, all checked by the harness** (2026-11-08). It also runs a **SEP-41 token behaviour census** over mainnet (read-only; [Specification](#specification-normative) section 11): which tokens' events replay to their storage, what event shapes they emit, how their declared interface deviates from SEP-41/SEP-57.
 
 **Status: MVP (2026-11-08).** Property testing, not an audit, not a certification. Test subjects are **DEMO-ONLY**. No novelty claim: prior art in [Prior art](#prior-art). Demo: `web/` (see [Demo walkthrough](#demo-walkthrough)); publishing checklist [Deploy and publish checklist](#deploy-and-publish-checklist-later-phase).

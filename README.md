@@ -27,11 +27,36 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 **[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
 
+**Contents:** [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
+
 ## Who it is for
 
 Issuers preparing a token, transfer agents who must keep records about it, and auditors who want to re-derive a result instead of trusting it. No customer or partner uses the kit yet.
 
 **Looking for:** one issuer or platform, one wallet or custody vendor, and one transfer agent or auditor willing to say what their file would need to contain.
+
+## How it works
+
+```mermaid
+flowchart LR
+  net[("Public Stellar data<br/>Horizon, Soroban RPC,<br/>issuer's stellar.toml")]
+  check["Asset check<br/>web page or irk asset"]
+  report["Asset report<br/>identity, issuer powers, wallets,<br/>behaviour, holders now"]
+  net --> check --> report
+
+  runs[("Recorded runs<br/>testnet demo token,<br/>read-only mainnet tokens")]
+  tools["Five tools<br/>wallets, behaviour, approvals,<br/>record-date holders, DTC-shaped rows"]
+  fixtures[("fixtures/<br/>evidence with provenance")]
+  readiness["irk readiness"]
+  pack["Evidence pack<br/>pass, fail or not checked"]
+  runs --> tools --> fixtures --> readiness --> pack
+
+  verify{{"irk verify<br/>re-checks the SHA-256 seal"}}
+  report --> verify
+  pack --> verify
+```
+
+There are two ways in. The **asset check** works on any classic asset: it reads public data live and answers what that data can show. The **evidence pack** answers all five questions, but only for the four built-in tokens, from runs recorded in `fixtures/`. Both are sealed with SHA-256, and `irk verify` confirms that nothing in them was changed.
 
 ## Try it
 
@@ -41,7 +66,7 @@ Node.js 22.18 or later and pnpm. No keys, no accounts, no Rust needed for this p
 pnpm install
 pnpm irk readiness   # writes out/readiness/demo/pack.{json,html}; exit 1 means it found failures
 pnpm web             # the console
-pnpm irk asset USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 --network testnet
+pnpm irk asset USDY:GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6   # a live, read-only mainnet check
 ```
 
 The evidence pack covers four built-in tokens: the testnet demo token and read-only observations of BENJI, USDY and CETES. For your own classic asset, use the web page or `pnpm irk asset CODE:ISSUER`; it answers what public data can ([scope](docs/PRODUCT.md)). **The five-question evidence pack does not cover your own token.**
@@ -50,13 +75,13 @@ The evidence pack covers four built-in tokens: the testnet demo token and read-o
 
 | Tool | Language | Location | Status |
 |---|---|---|---|
-| dtc-kit | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 272 tests passing |
-| preflight-harness | TypeScript | `packages/preflight-harness` | In repo: 92 tests (1 opt-in skip), read-only |
-| maker-checker | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
-| holders-at-ledger | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 71 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
-| token-invariants | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
+| [dtc-kit](docs/dtc-kit/README.md#commands-in-this-repository) | TypeScript | `packages/dtc-kit-*` | In repo: 7 packages, 272 tests passing |
+| [preflight-harness](docs/preflight-harness/README.md#commands-in-this-repository) | TypeScript | `packages/preflight-harness` | In repo: 92 tests (1 opt-in skip), read-only |
+| [maker-checker](docs/maker-checker/README.md#commands-in-this-repository) | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
+| [holders-at-ledger](docs/holders-at-ledger/README.md#commands-in-this-repository) | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 71 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
+| [token-invariants](docs/token-invariants/README.md#commands-in-this-repository) | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
 
-What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTONES.md).
+Each tool name links to its document: commands, specification, tests and limits. What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTONES.md).
 
 ## Working on the kit
 
@@ -69,72 +94,14 @@ What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTON
 
 ### Install and verify
 
+The rules a pull request has to meet are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ```sh
 pnpm install
 pnpm check              # lint, typecheck and tests for all TypeScript packages
 bash scripts/check.sh   # every check in the repository, TypeScript and Rust
 SKIP_MUTANTS=1 bash scripts/check.sh   # same, without the slow planted-bug matrix
 ```
-
-## Usage
-
-### DTC readiness (dtc-kit)
-
-```sh
-pnpm dtc:profiles check       # requirement profiles and the trust level of each row
-pnpm dtc:conformance run      # 36 scenarios against the mock DTC sandbox
-pnpm dtc:sandbox              # mock DTC registry API on 127.0.0.1:8080
-pnpm dtc:export-pack          # regenerate the ScenarioPack JSON
-```
-
-Replay the recorded testnet run through the Stellar Asset Contract adapter:
-
-```sh
-pnpm dtc:conformance run --target testnet-recorded --adapter stellar-sac
-```
-
-Each requirement row carries a trust level: `published` (from a public DTC source), `inferred` (derived from published material) or `unknown`. Every result reports the weakest level behind it, so a pass is never stronger than the requirement it was checked against.
-
-### Wallet receive checks (preflight-harness)
-
-```sh
-pnpm pfh adapters             # the receive-check libraries compared side by side
-pnpm pfh run --out out/pfh    # replay the 33 recorded testnet cases through each library
-pnpm pfh dtc run              # DTC registered-wallet scenarios on the same cases
-```
-
-Read-only: nothing is signed or submitted. Stellar-Preflight is compared only after you clone it yourself with `packages/preflight-harness/scripts/fetch-competitors.sh`.
-
-### Control-action approvals (maker-checker)
-
-```sh
-pnpm mkr policy validate fixtures/maker-checker/policies/example-treasury.policy.json
-pnpm mkr audit verify fixtures/maker-checker/testnet/e2e-audit.jsonl
-pnpm mkr:contract:test        # the demo SEP-57 token (contracts/rwa-demo)
-```
-
-Demo only: testnet, unaudited, never holds keys.
-
-### Token behaviour (token-invariants)
-
-```sh
-cargo run -p sik-token-invariants-cli -- list --pack sep41-core
-pnpm dtc:conformance run --pack fixtures/token-invariants/packs/token-invariants.pack.json
-bash scripts/token-invariants/mutants.sh   # 56 planted bugs, each must trip its named invariant
-bash scripts/token-invariants/census.sh --offline   # re-derive the mainnet census from fixtures
-```
-
-Property tests against `soroban-sdk` testutils, not an audit. Running them against the deployed demo token is below, under the shared demo token.
-
-### Record-date holders (holders-at-ledger)
-
-```sh
-cargo run -p sik-holders-at-ledger-cli -- verify fixtures/holders-at-ledger/golden/robovac-65290900.json
-python3 -I scripts/holders-at-ledger/verify-snapshot.py fixtures/holders-at-ledger/golden/robovac-65290900.json
-bash scripts/holders-at-ledger/check.sh   # this tool's crates and the Python verifier only
-```
-
-The CLI and the Python script share no code, so the snapshot hash is checked by two implementations. Read-only mainnet: the lake and state index it builds live in `.cache/`, which is never committed.
 
 ## One command, one evidence pack
 
@@ -159,37 +126,10 @@ the asset check and the live tab is built from the committed packs and works off
 Horizon, Soroban RPC and the issuer's `stellar.toml` from the browser. The live tab only simulates against testnet: no key, no
 wallet, nothing sent. See [web/README.md](web/README.md).
 
-## Shared demo token (testnet)
+## Recorded tokens
 
-All five checks are meant to run against one token. It is a SEP-57 token (OpenZeppelin `stellar-tokens` 0.7.1) with 0 decimals and a deliberately minimal identity and compliance registry, recorded in [`fixtures/testnet/demo-token.json`](fixtures/testnet/demo-token.json): holders, one frozen address, one never-verified account.
-
-```sh
-pnpm demo-token:deploy --force   # new keys and contracts, e.g. after a testnet reset
-```
-
-Keys are generated at run time and kept only in the git-ignored `.cache/`. Demo only: not audited, not for value.
-
-```sh
-bash scripts/token-invariants/live-demo.sh   # SEP-41 and SEP-57 invariants against the deployed token
-```
-
-```sh
-pnpm demo-token:controls   # maker-checker approvals, adapter plans, override behaviour; undoes every change
-```
-
-The record date: who held the token at 20:00 New York time on 2026-12-02, 900 + 600 + 250 adding up to the token's own supply of 1750, reconciled against a (synthetic) cash credit with no breaks. Recorded, with the commands to reproduce it, in [`fixtures/testnet/record-date/`](fixtures/testnet/record-date/).
-
-Recorded 2026-12-03 in [`fixtures/testnet/controls/`](fixtures/testnet/controls/): freeze, forced transfer and unfreeze approved by three people and executed, with the audit log; the DTC adapter's own plans submitted; and one thing to know: on this token the forced transfer also works **to an unverified address**, so that rule has to be enforced before the call.
-
-Last recorded invariant run ([report](fixtures/testnet/token-invariants-run.json)): 36 pass, 1 fail, 9 not checked, each with its reason. The failure is real: OpenZeppelin 0.7.1 drops the muxed id from the transfer event (IV-S41-21).
-
-## Real tokens, read-only (mainnet)
-
-```sh
-pnpm --filter @sik/irk run mainnet
-```
-
-Recorded 2026-12-03 against BENJI, USDY and CETES with no key and nothing sent: the receive libraries agree with what a simulated transfer says, and the invariants that can be observed without writing pass. The record-date run does **not** produce a holder list for them: they are older than the indexed window and no baseline is available, and the result says so. Details and limits in [`fixtures/mainnet/`](fixtures/mainnet/). These are observations of public ledger state, not assessments of any issuer, and imply no affiliation.
+- **Testnet demo token**: a SEP-57 token with holders, a frozen address and an unverified account, deployed so all five checks can run against one token. How to redeploy it, the controls run and the record date: [`fixtures/testnet/`](fixtures/testnet/README.md).
+- **BENJI, USDY and CETES on mainnet**: read-only, with no key and nothing sent. The receive libraries agree with a simulated transfer, and the behaviour checks that need no transaction pass; there is no record-date holder list, because these assets are older than the indexed window. Observations of public data, not assessments of any issuer, and no affiliation. Details and how to rerun: [`fixtures/mainnet/`](fixtures/mainnet/README.md).
 
 ## Repository layout
 
@@ -217,6 +157,14 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 - [`docs/adr/ADR-0001-monorepo.md`](docs/adr/ADR-0001-monorepo.md): why the five tools share one repository
 - [`docs/MIGRATION.md`](docs/MIGRATION.md): where each source file lands, and its move status
 - [`docs/dtc-kit/`](docs/dtc-kit/), [`docs/preflight-harness/`](docs/preflight-harness/), [`docs/maker-checker/`](docs/maker-checker/), [`docs/holders-at-ledger/`](docs/holders-at-ledger/), [`docs/token-invariants/`](docs/token-invariants/): each tool's specification, architecture, risks and testing
+
+## Contributing
+
+Issues and pull requests are welcome; start with [`CONTRIBUTING.md`](CONTRIBUTING.md). If you tried the asset check and something was missing, [say what you needed](https://github.com/queency-mimi/issuer-readiness-kit/issues/new?template=feedback.yml). Maintained by [@queency-mimi](https://github.com/queency-mimi).
+
+## Security
+
+Report security problems privately through the repository's Security tab, not in a public issue. See [`SECURITY.md`](SECURITY.md).
 
 ## License
 

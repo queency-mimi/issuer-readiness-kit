@@ -2,6 +2,25 @@
 
 > Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
+## Commands in this repository
+
+Run from the repository root. Further down, the commands are as written for the standalone project; read their paths as the [docs index](../README.md#reading-the-per-tool-documents) explains.
+
+```sh
+pnpm dtc:profiles check       # requirement profiles and the trust level of each row
+pnpm dtc:conformance run      # 36 scenarios against the mock DTC sandbox
+pnpm dtc:sandbox              # mock DTC registry API on 127.0.0.1:8080
+pnpm dtc:export-pack          # regenerate the ScenarioPack JSON
+```
+
+Replay the recorded testnet run through the Stellar Asset Contract adapter:
+
+```sh
+pnpm dtc:conformance run --target testnet-recorded --adapter stellar-sac
+```
+
+Each requirement row carries a trust level: `published` (from a public DTC source), `inferred` (derived from published material) or `unknown`. Every result reports the weakest level behind it, so a pass is never stronger than the requirement it was checked against.
+
 Lets a DTC participant, a wallet vendor or a Stellar issuer test readiness **before DTCC publishes its Stellar requirements**. Gate G-DTCC: the DTCC Stellar spec is unpublished, so every dependency on it is a row in a requirements profile with a status `published | inferred | unknown`, a source URL, a date and a confidence. When DTCC publishes, the data changes, not the code.
 
 > **DTC-shaped, not DTC-certified.** This kit models public DTCC and SEC material (no-action letter, FAQ, Learning Center help pages, product page). It does not implement DTCC's API, does not use login-gated documents, and its outputs must never be described as "DTC-compatible". Fictional institutions only. Not legal advice.
