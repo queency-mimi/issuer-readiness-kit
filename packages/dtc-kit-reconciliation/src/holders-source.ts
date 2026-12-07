@@ -9,7 +9,7 @@ import type { CapturedPosition, LedgerId, PositionSource } from "@sik/dtc-kit-co
 
 /**
  * CONTRACT: the HoldersSnapshot JSON shape is owned by the holders-at-ledger project
- * (docs/holders-at-ledger/SPEC.md section 3; schema schemas/holders-at-ledger/holders-snapshot.schema.json, $id
+ * (docs/holders-at-ledger/README.md, Specification section 3; schema schemas/holders-at-ledger/holders-snapshot.schema.json, $id
  * urn:sik:holders-at-ledger:schema:holders-snapshot:1.0.0). This package does NOT redefine it: the input is
  * `unknown` and is validated against that project's published schema, read from disk (DTC_HAL_SCHEMA, or the
  * in-repo copy under schemas/holders-at-ledger/). Only the members needed here are read after validation.

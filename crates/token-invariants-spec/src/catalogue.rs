@@ -184,10 +184,14 @@ mod tests {
 
     #[test]
     fn spec_md_lists_exactly_the_catalogue() {
-        let spec = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/token-invariants/SPEC.md")).unwrap();
+        // The specification is one section of the tool's document; other sections also have `| IV-` rows.
+        let doc = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/token-invariants/README.md")).unwrap();
+        let spec: Vec<&str> =
+            doc.lines().skip_while(|l| *l != "## Specification (normative)").skip(1).take_while(|l| !l.starts_with("## ")).collect();
+        assert!(!spec.is_empty(), "no \"## Specification (normative)\" section in docs/token-invariants/README.md");
         let in_spec: BTreeSet<String> =
-            spec.lines().filter(|l| l.starts_with("| IV-")).filter_map(|l| l.split('|').nth(1)).map(|s| s.trim().to_string()).collect();
+            spec.iter().filter(|l| l.starts_with("| IV-")).filter_map(|l| l.split('|').nth(1)).map(|s| s.trim().to_string()).collect();
         let in_code: BTreeSet<String> = CATALOGUE.iter().map(|i| i.id.to_string()).collect();
-        assert_eq!(in_spec, in_code, "SPEC.md catalogue table and code differ");
+        assert_eq!(in_spec, in_code, "specification catalogue table and code differ");
     }
 }

@@ -10,13 +10,15 @@
 
 ## Per tool
 
-| Tool | Start with | Rules and limits |
+Each tool has one document: an overview, then sections for the demo, specification, architecture, tasks, testing, risks, prior art, sources and deploy checklist.
+
+| Tool | Document | Also |
 |---|---|---|
-| dtc-kit | [README](dtc-kit/README.md), [SPEC](dtc-kit/SPEC.md) | [ARCHITECTURE](dtc-kit/ARCHITECTURE.md), [RISKS](dtc-kit/RISKS.md), [TESTING](dtc-kit/TESTING.md), [PRIOR-ART](dtc-kit/PRIOR-ART.md), [SOURCES](dtc-kit/SOURCES.md) |
-| preflight-harness | [README](preflight-harness/README.md), [SPEC](preflight-harness/SPEC.md) | [ARCHITECTURE](preflight-harness/ARCHITECTURE.md), [RISKS](preflight-harness/RISKS.md), [TESTING](preflight-harness/TESTING.md), [PRIOR-ART](preflight-harness/PRIOR-ART.md), [SOURCES](preflight-harness/SOURCES.md) |
-| maker-checker | [README](maker-checker/README.md), [SPEC](maker-checker/SPEC.md) | [ARCHITECTURE](maker-checker/ARCHITECTURE.md), [RISKS](maker-checker/RISKS.md), [TESTING](maker-checker/TESTING.md), [PRIOR-ART](maker-checker/PRIOR-ART.md), [SOURCES](maker-checker/SOURCES.md) |
-| holders-at-ledger | [README](holders-at-ledger/README.md), [SPEC](holders-at-ledger/SPEC.md) | [ARCHITECTURE](holders-at-ledger/ARCHITECTURE.md), [RISKS](holders-at-ledger/RISKS.md), [TESTING](holders-at-ledger/TESTING.md), [PRIOR-ART](holders-at-ledger/PRIOR-ART.md), [SOURCES](holders-at-ledger/SOURCES.md) |
-| token-invariants | [README](token-invariants/README.md), [SPEC](token-invariants/SPEC.md) | [ARCHITECTURE](token-invariants/ARCHITECTURE.md), [RISKS](token-invariants/RISKS.md), [TESTING](token-invariants/TESTING.md), [PRIOR-ART](token-invariants/PRIOR-ART.md), [SOURCES](token-invariants/SOURCES.md) |
+| dtc-kit | [dtc-kit/README.md](dtc-kit/README.md) ([specification](dtc-kit/README.md#specification-normative)) | [readiness pack](dtc-kit/readiness-pack/README.md) |
+| preflight-harness | [preflight-harness/README.md](preflight-harness/README.md) ([specification](preflight-harness/README.md#specification-normative)) | [findings 2026-11-08](preflight-harness/FINDINGS-2026-11-08.md) |
+| maker-checker | [maker-checker/README.md](maker-checker/README.md) ([specification](maker-checker/README.md#specification-normative)) | - |
+| holders-at-ledger | [holders-at-ledger/README.md](holders-at-ledger/README.md) ([specification](holders-at-ledger/README.md#specification-normative)) | - |
+| token-invariants | [token-invariants/README.md](token-invariants/README.md) ([specification](token-invariants/README.md#specification-normative)) | - |
 
 ## Reading the per-tool documents
 
@@ -26,7 +28,7 @@ Each tool was written as a standalone project and its documents are kept as writ
 |---|---|
 | `crates/<x>`, `packages/<x>` | `crates/<tool>-<x>`, `packages/dtc-kit-<x>` (preflight-harness and maker-checker are one package each, `packages/<tool>/`) |
 | `fixtures/`, `schemas/`, `scripts/` | `fixtures/<tool>/`, `schemas/<tool>/`, `scripts/<tool>/` (preflight-harness and maker-checker scripts are in their package) |
-| `SPEC.md`, `TASKS.md` and the other project documents | `docs/<tool>/` |
+| `SPEC.md`, `TASKS.md`, `RISKS.md` and the other project documents | sections of `docs/<tool>/README.md` (Specification, Tasks, Risks, ...); they were separate files until 2026-12-07 |
 | `docs/GATES.md` | [`docs/GATES.md`](GATES.md) |
 
 The standalone planning documents (`AGENTS.md`, `BUILD-PLAN.md`, `MVP-PLAN.md`, `PITCH.md`) were removed from this repository later; git history keeps them. Mentions of them in dated notes are history too.

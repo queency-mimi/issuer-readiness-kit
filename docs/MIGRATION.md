@@ -13,7 +13,7 @@ Code goes in `packages/` (TypeScript) or `crates/` (Rust), prefixed with the too
 | fixtures and recorded runs | `fixtures/<tool>/` |
 | published JSON Schemas | `schemas/<tool>/` |
 | tool-level scripts | `scripts/<tool>/` |
-| SPEC, ARCHITECTURE, TASKS and the other project docs | `docs/<tool>/` |
+| SPEC, ARCHITECTURE, TASKS and the other project docs | `docs/<tool>/`; merged into one `docs/<tool>/README.md` per tool on 2026-12-07 |
 
 Each move keeps the tool's recorded evidence byte-identical. Provenance files keep the script path that was true at capture time.
 
@@ -90,7 +90,7 @@ Each move keeps the tool's recorded evidence byte-identical. Provenance files ke
 | `crates/holders-at-ledger-state/tests/{slice,batch}.rs` | `fixtures/lake/slice-001` | `fixtures/holders-at-ledger/lake/slice-001` | done (M4) |
 | `fork-test/tests/load_fork.rs` | `../fixtures/fork` | `../fixtures/holders-at-ledger/fork` | done (M4) |
 | `scripts/holders-at-ledger/*` | `cd "$(dirname "$0")/.."`, `fixtures/<x>`, `schemas/`, `examples/` | `cd "$(dirname "$0")/../.."`, `fixtures/holders-at-ledger/<x>`, `schemas/holders-at-ledger/`; provenance these scripts write now names `scripts/holders-at-ledger/...` (provenance already committed keeps the old path). `gen-baseline-fixtures.py` still regenerates the committed baseline fixtures byte for byte | done (M4) |
-| `crates/token-invariants-spec/src/catalogue.rs` | `../../SPEC.md` | `../../docs/token-invariants/SPEC.md` | done (M5) |
+| `crates/token-invariants-spec/src/catalogue.rs` | `../../SPEC.md` | `../../docs/token-invariants/SPEC.md`; since 2026-12-07 the Specification section of `docs/token-invariants/README.md` | done (M5) |
 | `crates/token-invariants-cli/src/main.rs` | `include_str!("../../../schemas/invariant-pack.schema.json")` | `../../../schemas/token-invariants/invariant-pack.schema.json` | done (M5) |
 | `crates/token-invariants-census` | `fixtures/census/`, `census/census.{json,md}`, `scripts/census.sh` | `fixtures/token-invariants/census/`, `fixtures/token-invariants/report/`, `scripts/token-invariants/census.sh`. `census.json` is byte-identical; `census.md` differs only in the paths its header names | done (M5) |
 | `scripts/token-invariants/*` | `cd "$(dirname "$0")/.."`; wasm built with `--release` | `cd "$(dirname "$0")/../.."`; the root release profile is for host binaries, so wasm builds use `--profile release-wasm`; `check.sh` and `record-tests.sh` are scoped to the six crates | done (M5) |

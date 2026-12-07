@@ -202,7 +202,7 @@ web/         web console for the five checks
 fixtures/    recorded testnet and mainnet evidence, each file with provenance
 schemas/     published JSON Schemas
 scripts/     repository-wide and per-tool scripts
-docs/        architecture decisions, per-tool specifications, migration map
+docs/        architecture decisions, one document per tool, migration map
 ```
 
 Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything else a tool owns sits under a folder named after it (`fixtures/<tool>/`, `schemas/<tool>/`, `scripts/<tool>/`, `docs/<tool>/`), so no two tools share a path.

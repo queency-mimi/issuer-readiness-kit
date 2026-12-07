@@ -46,7 +46,7 @@ ureq = { version = "2", default-features = false, features = ["tls", "json"] }
 redb = "2.6"
 base64 = "0.22"
 # token-invariants: the Stellar CLI 25.2.0 contract template pins soroban-sdk 25
-# (docs/token-invariants/SPEC.md section 1). Its soroban stack uses stellar-xdr 25, which
+# (docs/token-invariants/README.md, Specification section 1). Its soroban stack uses stellar-xdr 25, which
 # coexists with the 30.0.0 above (different semver-major).
 soroban-sdk = "25"
 proptest = "1"
