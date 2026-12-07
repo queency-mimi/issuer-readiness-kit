@@ -90,7 +90,11 @@ pub fn bisect_at_or_before(lo: u32, hi: u32, target: u64, closed_at: &mut dyn Fn
     Ok(LedgerRef { sequence: a, closed_at_unix: a_t })
 }
 
-/// Stellar Expert public API (primary resolver). TODO HAL-004.
+fn not_built<T>(task: &str) -> Result<T> {
+    Err(HalError::new(ErrorCode::NotImplemented, format!("ledger resolver not built yet ({task})")))
+}
+
+/// Stellar Expert public API (primary resolver). Not built yet (HAL-004): calls return `E_NOT_IMPLEMENTED`.
 #[derive(Debug, Clone)]
 pub struct StellarExpertResolver {
     /// e.g. `https://api.stellar.expert/explorer/public`
@@ -102,15 +106,16 @@ impl LedgerResolver for StellarExpertResolver {
         "stellar-expert"
     }
     fn ledger_at_or_before(&self, _unix: u64) -> Result<LedgerRef> {
-        todo!("HAL-004")
+        not_built("HAL-004")
     }
     fn ledger(&self, _sequence: u32) -> Result<LedgerRef> {
-        todo!("HAL-004")
+        not_built("HAL-004")
     }
 }
 
 /// Bisection over HEAD requests to the Galexie lake; reads the
-/// `x-amz-meta-start-ledger-close-time` header, no body download. TODO HAL-005.
+/// `x-amz-meta-start-ledger-close-time` header, no body download.
+/// Not built yet (HAL-005): calls return `E_NOT_IMPLEMENTED`.
 #[derive(Debug, Clone)]
 pub struct LakeBisectResolver {
     pub bucket_url: String,
@@ -121,15 +126,16 @@ impl LedgerResolver for LakeBisectResolver {
         "lake-bisect"
     }
     fn ledger_at_or_before(&self, _unix: u64) -> Result<LedgerRef> {
-        todo!("HAL-005")
+        not_built("HAL-005")
     }
     fn ledger(&self, _sequence: u32) -> Result<LedgerRef> {
-        todo!("HAL-005")
+        not_built("HAL-005")
     }
 }
 
 /// Try `primary`; on `E_RESOLVER_UNAVAILABLE` use `fallback`. If both answer and
-/// differ, fail with `E_RESOLVER_DISAGREE` when cross-checking is on. TODO HAL-006.
+/// differ, fail with `E_RESOLVER_DISAGREE` when cross-checking is on.
+/// Not built yet (HAL-006): calls return `E_NOT_IMPLEMENTED`.
 pub struct FallbackResolver<A: LedgerResolver, B: LedgerResolver> {
     pub primary: A,
     pub fallback: B,
@@ -141,16 +147,28 @@ impl<A: LedgerResolver, B: LedgerResolver> LedgerResolver for FallbackResolver<A
         "fallback"
     }
     fn ledger_at_or_before(&self, _unix: u64) -> Result<LedgerRef> {
-        todo!("HAL-006")
+        not_built("HAL-006")
     }
     fn ledger(&self, _sequence: u32) -> Result<LedgerRef> {
-        todo!("HAL-006")
+        not_built("HAL-006")
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unbuilt_resolvers_return_an_error_instead_of_panicking() {
+        let expert = || StellarExpertResolver { base_url: String::new() };
+        let lake = || LakeBisectResolver { bucket_url: String::new() };
+        let both = FallbackResolver { primary: expert(), fallback: lake(), cross_check: false };
+        let resolvers: [&dyn LedgerResolver; 3] = [&expert(), &lake(), &both];
+        for r in resolvers {
+            assert_eq!(r.ledger_at_or_before(1).unwrap_err().code, ErrorCode::NotImplemented, "{}", r.name());
+            assert_eq!(r.ledger(2).unwrap_err().code, ErrorCode::NotImplemented, "{}", r.name());
+        }
+    }
 
     /// Synthetic monotone chain: ledger s closes at 1_000 + 5*s + (s % 3 == 0) as jitter.
     fn close(s: u32) -> u64 {

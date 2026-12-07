@@ -88,7 +88,7 @@ impl BaselineSource for BigQueryBaseline {
         &self.meta
     }
     fn rows(&self, _asset: &str) -> Result<Vec<BaselineRow>> {
-        todo!("HAL-010")
+        Err(HalError::new(ErrorCode::NotImplemented, "BigQuery baseline not built yet (HAL-010); use a CSV baseline"))
     }
 }
 
@@ -171,6 +171,13 @@ impl LedgerLake for HttpLake {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unbuilt_bigquery_baseline_returns_an_error_instead_of_panicking() {
+        let baseline =
+            BigQueryBaseline { project: String::new(), meta: BaselineMeta { as_of_ledger: 1, source: "hubble-bigquery".into() } };
+        assert_eq!(baseline.rows("native").unwrap_err().code, ErrorCode::NotImplemented);
+    }
 
     #[test]
     fn baseline_class_parses() {
