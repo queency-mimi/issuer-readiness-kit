@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { nativeToScVal } from "@stellar/stellar-sdk";
-import { TESTNET_RPC, askToken } from "../src/live.ts";
+import { TESTNET_RPC, askCertificate, askToken } from "../src/live.ts";
 import { href, parseRoute } from "../src/route.ts";
 import { readFileSync } from "node:fs";
 
@@ -58,5 +58,26 @@ describe("routes", () => {
     assert.deepEqual(parseRoute(link, tokens), { token: "demo", view: "check", network: "testnet", asset: "ACME:GABC" });
     assert.equal(href(parseRoute(link, tokens)), link);
     assert.equal(parseRoute("#/check/mainnet/%E0%A4%A", tokens).asset, "%E0%A4%A");
+  });
+});
+
+describe("signed certificate", () => {
+  const record = JSON.parse(readFileSync(new URL("../../fixtures/testnet/readiness-certificate.json", import.meta.url), "utf8"));
+  const answers = (...results: object[]) =>
+    (async () => new Response(JSON.stringify({ result: { latestLedger: 9, ...results.shift() } }))) as unknown as typeof fetch;
+  const certificate = nativeToScVal(
+    { expires_at: 1_900_000_000n, failed: 6, issued_at: 1n, not_checked: 52, report: Buffer.alloc(32, 7), revoked: false },
+    { type: { expires_at: ["symbol", "u64"], failed: ["symbol", "u32"], issued_at: ["symbol", "u64"], not_checked: ["symbol", "u32"], report: ["symbol", "bytes"], revoked: ["symbol"] } },
+  ).toXDR("base64");
+
+  it("reads the certificate and says in words why a market refuses", async () => {
+    const a = await askCertificate(record, answers({ results: [{ xdr: certificate }] }, { error: "HostError: Error(Contract, #4)\nlog" }, { results: [] }));
+    assert.deepEqual([a.certificate.report, a.certificate.failed, a.certificate.notChecked], [`sha256:${"07".repeat(32)}`, 6, 52]);
+    assert.match(a.strictMarket ?? "", /more failures/);
+    assert.equal(a.testMarket, null);
+  });
+
+  it("says so when testnet has no certificate", async () => {
+    await assert.rejects(() => askCertificate(record, answers({ results: [] })), /may have been reset/);
   });
 });

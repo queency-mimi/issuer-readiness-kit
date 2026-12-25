@@ -152,6 +152,13 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
   return (
     <>
       <PageHeader title="Check an asset" lede="See who an asset's issuer says they are, and what they can do to the people holding it." />
+      <p className="mb-4 max-w-[70ch] text-sm text-ink-2">
+        New: a reviewer can sign a report, and a market can turn away a token without one.{" "}
+        <a href="#/demo/certificate" className="text-accent underline-offset-2 hover:underline">
+          See it refuse a token on testnet
+        </a>
+        .
+      </p>
       <form onSubmit={submit} className="rounded-md border border-line bg-surface p-4">
         <label htmlFor="asset" className="block text-sm font-medium text-ink">
           Asset code and issuer address

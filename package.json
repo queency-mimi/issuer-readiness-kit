@@ -30,6 +30,8 @@
     "mkr:contract:build": "pnpm --filter @sik/maker-checker contract:build",
     "demo-token:controls": "pnpm --filter @sik/demo-token run controls",
     "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy",
+    "demo:certificate": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 packages/irk/scripts/certificate-demo.ts",
+    "certificate:record": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 packages/irk/scripts/certificate-record.ts",
     "web": "pnpm --filter @sik/web run dev",
     "web:build": "pnpm --filter @sik/web run build"
   },
