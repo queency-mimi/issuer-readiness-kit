@@ -53,6 +53,7 @@ jobs:
             .
             fork-test
             contracts/rwa-demo
+            contracts/readiness-certificate
 
       - run: pnpm install --frozen-lockfile
 

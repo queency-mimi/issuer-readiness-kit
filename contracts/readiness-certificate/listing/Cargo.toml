@@ -1,0 +1,19 @@
+[package]
+name = "sik-demo-listing"
+description = "DEMO-ONLY market listing that refuses a token without a valid readiness certificate. Not audited, not for value."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.91"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "25"
+
+[dev-dependencies]
+soroban-sdk = { version = "25", features = ["testutils"] }
+sik-readiness-certificate = { path = ".." }

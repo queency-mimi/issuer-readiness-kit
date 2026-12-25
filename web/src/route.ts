@@ -2,7 +2,7 @@
 // Hash routes so the built console works from any static host or a folder:
 // #/check/<network>/<CODE:ISSUER> for any asset, #/<token>/<view> for the sample tokens.
 
-export const VIEWS = ["check", "overview", "receive", "invariants", "controls", "record-date", "dtc", "pack", "live"] as const;
+export const VIEWS = ["check", "overview", "receive", "invariants", "controls", "record-date", "dtc", "pack", "certificate", "live"] as const;
 export type View = (typeof VIEWS)[number];
 
 export interface Route {

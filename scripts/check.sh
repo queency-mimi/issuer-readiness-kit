@@ -26,7 +26,7 @@ else
   EXTRAS_ONLY=1 bash scripts/token-invariants/check.sh
 fi
 
-for ws in fork-test contracts/rwa-demo; do
+for ws in fork-test contracts/rwa-demo contracts/readiness-certificate; do
   if [ -f "$ws/Cargo.toml" ]; then
     echo "== Rust ($ws, separate workspace)"
     (cd "$ws" && cargo test --workspace)

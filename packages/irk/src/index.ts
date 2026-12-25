@@ -8,3 +8,4 @@ export * from "./pack/types.ts";
 export * from "./pack/build.ts";
 export * from "./pack/html.ts";
 export * from "./pack/operations.ts";
+export * from "./certificate/index.ts";
