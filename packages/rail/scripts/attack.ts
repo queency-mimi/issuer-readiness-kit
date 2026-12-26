@@ -7,13 +7,13 @@ import { testnetServer, TESTNET_PASSPHRASE } from "@sik/demo-token/chain";
 import type { Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { bytesVal, decode, digest, encode, signaturesVal, type Message } from "../src/index.ts";
-import { keys, record, signers } from "./env.ts";
+import { keys, record, localSigners } from "./env.ts";
 
 const d = record();
 const k = keys();
 const server = testnetServer();
 const stolen = [k.evm.signer1, k.evm.signer2, k.evm.signer3].map((x) => privateKeyToAccount(x)).sort((a, b) => (a.address.toLowerCase() < b.address.toLowerCase() ? -1 : 1));
-const real = (await signers(d)[0]!.attest("evm", 0n)).message;
+const real = (await localSigners(d).map((x) => x.signer)[0]!.attest("evm", 0n)).message;
 const forged = (change: Partial<Message>): Hex => encode({ ...decode(real), nonce: 1_000_000n, ...change });
 
 async function attempt(message: Hex, by: typeof stolen): Promise<string> {

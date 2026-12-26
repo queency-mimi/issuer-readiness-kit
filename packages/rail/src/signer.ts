@@ -71,8 +71,15 @@ export function makeSigner({ key, deployment, sources }: SignerOptions) {
 
 export type Signer = ReturnType<typeof makeSigner>;
 
-/** `GET /attest/{stellar|evm}/{nonce}`. The caller chooses which burn to ask about and nothing else. */
-export function serve(signer: Signer, port: number, log: (line: string) => void = console.log): Server {
+const MAX_BUSY = 8;
+
+/**
+ * `GET /attest/{stellar|evm}/{nonce}`. The caller chooses which burn to ask about and nothing else. A signed burn never
+ * changes, so its answer is kept, and only a few lookups run at once: a stranger cannot use up the operator's providers.
+ */
+export function serve(signer: Signer, port: number, log: (line: string) => void = console.log, host = "127.0.0.1"): Server {
+  const signed = new Map<string, Attestation>();
+  let busy = 0;
   const server = createServer(async (req, res) => {
     const reply = (status: number, body: unknown) => {
       res.writeHead(status, { "content-type": "application/json" });
@@ -80,8 +87,16 @@ export function serve(signer: Signer, port: number, log: (line: string) => void 
     };
     const match = /^\/attest\/(stellar|evm)\/(\d{1,20})$/.exec(req.url ?? "");
     if (req.method !== "GET" || !match || BigInt(match[2]!) >= 2n ** 64n) return reply(404, { error: "GET /attest/{stellar|evm}/{nonce}" });
+    const id = `${match[1]}/${BigInt(match[2]!)}`;
+    const known = signed.get(id);
+    if (known) return reply(200, known);
+    if (busy >= MAX_BUSY) return reply(429, { error: "busy, ask again" });
+    busy++;
     try {
-      reply(200, await signer.attest(match[1] as Side, BigInt(match[2]!)));
+      const answer = await signer.attest(match[1] as Side, BigInt(match[2]!));
+      if (signed.size >= 1_000) signed.delete(signed.keys().next().value!);
+      signed.set(id, answer);
+      reply(200, answer);
     } catch (e) {
       if (e instanceof NotYet) return reply(425, { error: e.message });
       if (e instanceof Refused) {
@@ -90,8 +105,10 @@ export function serve(signer: Signer, port: number, log: (line: string) => void 
       }
       log(`source error on ${match[1]} burn ${match[2]}: ${(e as Error).message}`);
       reply(503, { error: "a source did not answer; nothing was signed" });
+    } finally {
+      busy--;
     }
   });
-  server.listen(port, "127.0.0.1");
+  server.listen(port, host);
   return server;
 }

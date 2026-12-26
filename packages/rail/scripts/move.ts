@@ -4,9 +4,8 @@ import { Contract, Keypair, nativeToScVal, rpc, scValToNative, TransactionBuilde
 import { address, i128, testnetServer, TESTNET_PASSPHRASE } from "@sik/demo-token/chain";
 import { parseEventLogs, parseUnits, type Hex } from "viem";
 import { bytesVal, chainWord, collect, digest, evmWord, httpSigner, RAIL_ABI, signaturesVal, stellarParts, type Direction, type StepInfo } from "../src/index.ts";
-import { evmClient, evmWallet, keys, record } from "./env.ts";
+import { evmClient, evmWallet, keys, record, signerUrls } from "./env.ts";
 
-export const SIGNER_PORTS = [7101, 7102, 7103];
 const server = testnetServer();
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,7 +49,7 @@ async function mintedDigest(direction: Direction, nonce: bigint): Promise<Hex | 
 export async function deliver(direction: Direction, nonce: bigint, step: (s: StepInfo) => void): Promise<void> {
   const d = record();
   const k = keys();
-  const ok = await collect(SIGNER_PORTS.map((p) => httpSigner(`http://127.0.0.1:${p}`)), direction === "to-evm" ? "stellar" : "evm", nonce, { signers: d.signers, threshold: d.threshold, pollMs: 250 });
+  const ok = await collect(signerUrls().map(httpSigner), direction === "to-evm" ? "stellar" : "evm", nonce, { signers: d.signers, threshold: d.threshold, pollMs: 250 });
   step({ name: "approved", signers: ok.signers });
   if (direction === "to-evm") {
     const hash = await evmWallet(k.evm.deployer).writeContract({ address: d.evm.rail, abi: RAIL_ABI, functionName: "mint", args: [ok.message, ok.signatures] });

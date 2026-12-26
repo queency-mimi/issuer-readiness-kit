@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// The whole demo in one process: three signers, the watcher, and the web page with its transfer button.
+// The whole demo in one process: the signers whose keys are here, the watcher, and the web page with its transfer button.
 // Without the deployment's keys it still serves the page, which then shows the recorded evidence only.
 import { appendFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { deskServer, makeDesk, RAIL_ABI, serve, type Desk } from "../src/index.ts";
-import { evmClient, hasKeys, record, signers } from "./env.ts";
+import { evmClient, hasKeys, localSigners, record } from "./env.ts";
 import { guard } from "./guard.ts";
-import { move, SIGNER_PORTS } from "./move.ts";
+import { move } from "./move.ts";
 
 const DIST = fileURLToPath(new URL("../../../web/dist", import.meta.url));
 const DONE = fileURLToPath(new URL("../../../.cache/rail/demo-transfers.jsonl", import.meta.url));
@@ -20,7 +20,7 @@ const d = record();
 if (hasKeys(d)) {
   const open = makeDesk({ move, amount: "5", perHour: 60, log, onDone: (t) => appendFileSync(DONE, `${JSON.stringify({ at: new Date().toISOString(), ...t })}\n`) });
   desk = open;
-  signers(d).forEach((s, i) => serve(s, SIGNER_PORTS[i]!, (l) => log(`[signer ${i + 1}] ${l}`)));
+  for (const { signer, port } of localSigners(d)) serve(signer, port, (l) => log(`[signer ${port - 7100}] ${l}`));
   if (await evmClient.readContract({ address: d.evm.rail, abi: RAIL_ABI, functionName: "paused" })) open.pause("The bridge is paused.");
   guard(d, (l) => log(`[watcher] ${l}`), () => log("[watcher] watching both chains")).then(
     (why) => open.pause(`The watcher paused the bridge: ${why}.`),

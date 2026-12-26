@@ -31,6 +31,7 @@
     "demo-token:controls": "pnpm --filter @sik/demo-token run controls",
     "demo-token:deploy": "pnpm --filter @sik/demo-token run deploy",
     "demo": "pnpm web:build && pnpm --filter @sik/rail run demo",
+    "signer": "pnpm --silent --filter @sik/rail run operator",
     "web": "pnpm --filter @sik/web run dev",
     "web:build": "pnpm --filter @sik/web run build"
   },

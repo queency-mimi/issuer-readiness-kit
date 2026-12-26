@@ -11,7 +11,7 @@ import { Keypair } from "@stellar/stellar-sdk";
 import { TESTNET_PASSPHRASE, TESTNET_RPC } from "@sik/demo-token/chain";
 import { createPublicClient, createWalletClient, defineChain, http, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-import { evmBurns, makeSigner, stellarBurns, type Deployment, type Signer } from "../src/index.ts";
+import { evmBurns, makeSigner, stellarBurns, type Deployment, type Signer, type SignerCard } from "../src/index.ts";
 
 const path = (p: string): string => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 export const PROFILE = process.env.RAIL_PROFILE ?? "testnet";
@@ -19,6 +19,11 @@ if (!["testnet", "drill", "local"].includes(PROFILE)) throw new Error(`unknown R
 export const LOCAL = PROFILE === "local";
 const KEYS_PATH = path(PROFILE === "testnet" ? ".cache/rail/keys.json" : `.cache/rail/keys.${PROFILE}.json`);
 export const RECORD_PATH = path(LOCAL ? ".cache/rail/deployment.local.json" : `fixtures/rail/deployment.${PROFILE}.json`);
+
+export const ROTATION_PATH = path(`.cache/rail/rotation.${PROFILE}.json`);
+/** Cards of the signers in use, once they are not simply the three keys made here. */
+export const SIGNERS_PATH = path(LOCAL ? ".cache/rail/signers.local.json" : `fixtures/rail/signers.${PROFILE}.json`);
+const FIRST_PORT = 7101;
 
 export const STELLAR_ROLES = ["issuer", "owner", "guardian", "relayer", "alice"] as const;
 export const EVM_ROLES = ["deployer", "guardian", "alice", "signer1", "signer2", "signer3"] as const;
@@ -82,30 +87,36 @@ export const record = (): Record_ => {
 };
 
 /**
- * Three signers with separate keys. With two Stellar providers, every signer needs both to agree, so one false
- * provider gets no signature at all. With three EVM providers, each signer uses its own: one false provider
- * fools one signer, which is below the threshold, and one that is down does not stop transfers.
+ * The signers whose keys are on this machine and that the deployment still trusts, each with its port. With two Stellar
+ * providers, every signer needs both to agree, so one false provider gets no signature at all. With three EVM
+ * providers, each signer uses its own: one false provider fools one signer, which is below the threshold, and one
+ * that is down does not stop transfers.
  */
-export function signers(d: Deployment): Signer[] {
+export function localSigners(d: Record_): { signer: Signer; port: number }[] {
   const k = keys();
-  return ([k.evm.signer1, k.evm.signer2, k.evm.signer3] as const).map((key, i) =>
-    makeSigner({
-      key,
-      deployment: d,
-      sources: {
-        stellar: STELLAR_RPCS.map((url) => stellarBurns(url, TESTNET_PASSPHRASE, d.stellar.rail)),
-        evm: [evmBurns(EVM_RPCS[i % EVM_RPCS.length]!, d.evm.chainId, d.evm.rail)],
-      },
-    }),
-  );
+  const trusted = new Set(d.signers.map((s) => s.toLowerCase()));
+  return ([k.evm.signer1, k.evm.signer2, k.evm.signer3] as const)
+    .map((key, i) => ({
+      port: FIRST_PORT + i,
+      signer: makeSigner({
+        key,
+        deployment: d,
+        sources: {
+          stellar: STELLAR_RPCS.map((url) => stellarBurns(url, TESTNET_PASSPHRASE, d.stellar.rail)),
+          evm: [evmBurns(EVM_RPCS[i % EVM_RPCS.length]!, d.evm.chainId, d.evm.rail)],
+        },
+      }),
+    }))
+    .filter(({ signer }) => trusted.has(signer.address.toLowerCase()));
+}
+
+/** Where to ask each signer. */
+export function signerUrls(): string[] {
+  if (existsSync(SIGNERS_PATH)) return (JSON.parse(readFileSync(SIGNERS_PATH, "utf8")) as SignerCard[]).map((c) => c.url);
+  return [0, 1, 2].map((i) => `http://127.0.0.1:${FIRST_PORT + i}`);
 }
 
 export const evmAddress = (key: Hex): Address => privateKeyToAccount(key).address;
 
-/** Whether the local keys are the ones this deployment trusts. Never creates any. The record lists signers by address. */
-export function hasKeys(d: Record_): boolean {
-  if (!existsSync(KEYS_PATH)) return false;
-  const { signer1, signer2, signer3 } = keys().evm;
-  const mine = [signer1, signer2, signer3].map((k) => evmAddress(k).toLowerCase()).sort();
-  return mine.join() === d.signers.map((s) => s.toLowerCase()).sort().join();
-}
+/** Whether this machine holds the demo accounts of the deployment. Never creates any key. */
+export const hasKeys = (d: Record_): boolean => existsSync(KEYS_PATH) && evmAddress(keys().evm.deployer).toLowerCase() === d.accounts.evmOwner.toLowerCase();

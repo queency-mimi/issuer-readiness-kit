@@ -25,7 +25,7 @@ pnpm demo        # http://127.0.0.1:7100
 
 Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CDYM5N4GVY6AVCVIFRTHDDZ7JVPWB6KMOX64FFMRMJIEVZMEMOT367RT) · [Monad testnet](https://testnet.monadscan.com/address/0x247cb7e567cdb938eebc520c416fbce4904c8450) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
 
-**What is not real yet:** test tokens on test networks, one person running all three signers on one machine, and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
+**What is not real yet:** test tokens on test networks, one person running all three signers on one machine ([you can run one](docs/rail/OPERATOR.md)), and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
 
 **When it was built:** the checks below are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
 

@@ -15,7 +15,8 @@ const UNIT = 10_000_000n;
 const THRESHOLD = 2;
 const CAP = 10_000n * UNIT;
 const WINDOW = 3_600n;
-const DELAY = 3_600n; // demo value; a real issuer would use days
+// Demo value; a real issuer would use days. Shorter only on a throwaway copy, to test changing the signers.
+const DELAY = PROFILE === "testnet" ? 3_600n : BigInt(process.env.RAIL_DELAY ?? 3_600);
 
 if (existsSync(RECORD_PATH) && !process.argv.includes("--force")) throw new Error(`${RECORD_PATH} exists; pass --force to replace it`);
 const root = new URL("../../../", import.meta.url);
