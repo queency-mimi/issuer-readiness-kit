@@ -1,0 +1,7 @@
+{
+  "about": "Two burns on the stage 2 testnet copy (deployment.proof.json), 26 December 2026. Both were proven on Monad with the signatures of Stellar's validators. No signer was running for the second one.",
+  "burns": [
+    { "nonce": 0, "amount": "20", "burn": "2df525f3d6f13e030715bba2811e6c638e718bfa1bc7bf3c4840a8acef7c9112", "mintedBy": "signers", "mint": "0xb3bc6ed8ac6e624765d7b140c12407d5d9286ed6be306d7bce5f8ab96fdad9d3", "proof": "0x9ed6c61e8c8dc6f3bc8ee163a118c79dc8d3026025234a5a24c92fa78f207036", "gas": 1834822, "secondsAfterBurn": 120 },
+    { "nonce": 1, "amount": "30", "burn": "1fca65c43c5bfdd17bf19e1562c71eb6a54c54222d2885d72d90121fbe857cb9", "mintedBy": "proof", "proof": "0xe1d3592623aee532ab0ea49949d91bb647b1429d6feab18370395fb6dca93ecf", "gas": 1770004, "secondsAfterBurn": 104 }
+  ]
+}

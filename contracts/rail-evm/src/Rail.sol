@@ -4,8 +4,12 @@ pragma solidity 0.8.28;
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {Message, RailMessage} from "./RailMessage.sol";
 import {RailToken} from "./RailToken.sol";
+import {EventProof, StellarVerifier} from "./stellar/StellarVerifier.sol";
 
 /// The EVM side of a burn-and-mint rail for one Stellar asset. TESTNET ONLY, NOT AUDITED.
+///
+/// Two ways in. `mint` is fast: signers vouch for a burn, and what they vouched for may not exceed `cap` in total until
+/// it is proven. `prove` checks the signatures of Stellar's own validators and needs no signer at all.
 /// Same rules as contracts/rail/src/lib.rs. No upgrade function, no external calls except to its own token.
 contract Rail {
     /// Settings that can change, and only after the waiting period.
@@ -44,10 +48,14 @@ contract Rail {
     uint64 public nextNonce;
     uint128 private _bucketUsed;
     uint64 private _bucketAt;
+    /// Minted on the signers' word alone. Time never lowers it; only proofs do.
+    uint128 public unproven;
+    StellarVerifier public verifier;
 
     mapping(uint64 nonce => BurnRecord) public burned;
     /// Digest of the message minted for a source nonce.
     mapping(uint64 nonce => bytes32) public minted;
+    mapping(uint64 nonce => bool) public proven;
 
     event Burned(uint64 indexed nonce, address indexed from, bytes message);
     event Minted(uint64 indexed nonce, address indexed to, uint256 amount, bytes32 digest);
@@ -58,6 +66,11 @@ contract Rail {
     event MinterProposed(address minter, uint64 readyAt);
     event MinterApplied(address minter);
     event Cancelled();
+    event Proven(uint64 indexed nonce, bytes32 digest);
+    /// The signers approved something else than what Stellar recorded.
+    event FalseMint(uint64 indexed nonce, bytes32 mintedDigest, bytes32 provenDigest);
+    event VerifierProposed(address verifier, uint64 readyAt);
+    event VerifierApplied(address verifier);
 
     error IsPaused();
     error BadAmount();
@@ -70,6 +83,8 @@ contract Rail {
     error UntrustedSource();
     error WrongToken();
     error AlreadyMinted();
+    error AlreadyProven();
+    error TooMuchUnproven();
     error BadSignatures();
     error CapExceeded();
     error BadConfig();
@@ -92,9 +107,11 @@ contract Rail {
         _;
     }
 
-    constructor(string memory name, string memory symbol, address owner_, address guardian_, uint64 delay_, Config memory config_) {
+    constructor(string memory name, string memory symbol, address owner_, address guardian_, uint64 delay_, Config memory config_, StellarVerifier verifier_) {
         if (owner_ == guardian_ || owner_ == address(0) || guardian_ == address(0)) revert BadConfig();
         _check(config_);
+        _checkVerifier(verifier_);
+        verifier = verifier_;
         owner = owner_;
         guardian = guardian_;
         delay = delay_;
@@ -139,7 +156,41 @@ contract Rail {
     /// Mints what a Stellar burn paid for. Anyone may submit it; only the signatures matter.
     /// `signatures` holds exactly `threshold` 65-byte signatures, ordered by signer address.
     function mint(bytes calldata message, bytes[] calldata signatures) external live {
-        Message memory m = RailMessage.decode(message);
+        (Message memory m, address to) = _accept(message);
+        if (minted[m.nonce] != 0) revert AlreadyMinted();
+        bytes32 digest = keccak256(message);
+        _checkSignatures(digest, signatures);
+        if (uint256(unproven) + m.amount > _config.cap) revert TooMuchUnproven();
+        unproven += m.amount;
+        _release(m, to, digest);
+    }
+
+    /// Proves a Stellar burn with the signatures of Stellar's validators. Anyone may submit it. If the signers already
+    /// minted it, this only confirms it. If they did not, it mints. If they minted something else under this number,
+    /// they lied: the rail pauses itself, and the true burn can be proven again once the owner has unpaused.
+    function prove(bytes calldata message, EventProof calldata proof) external live {
+        (Message memory m, address to) = _accept(message);
+        if (proven[m.nonce]) revert AlreadyProven();
+        verifier.check(proof, RailMessage.burnedEventHash(m, message));
+        bytes32 digest = keccak256(message);
+        bytes32 before = minted[m.nonce];
+        if (before != 0 && before != digest) {
+            // `unproven` stays as it is, so what they made up counts against the signers for good.
+            delete minted[m.nonce];
+            paused = true;
+            emit FalseMint(m.nonce, before, digest);
+            emit PausedSet(true);
+            return;
+        }
+        proven[m.nonce] = true;
+        if (before == digest) unproven -= m.amount;
+        else _release(m, to, digest);
+        emit Proven(m.nonce, digest);
+    }
+
+    /// Everything a message must be, whoever vouches for it.
+    function _accept(bytes calldata message) private view returns (Message memory m, address to) {
+        m = RailMessage.decode(message);
         if (m.destNetwork != bytes32(block.chainid) || m.destRail != RailMessage.fromAddress(address(this))) {
             revert WrongDestination();
         }
@@ -147,18 +198,16 @@ contract Rail {
         if (m.sourceRail != peerRail) revert UntrustedSource();
         if (m.burnToken != peerToken || m.mintToken != RailMessage.fromAddress(address(token))) revert WrongToken();
         if (m.senderKind > RailMessage.KIND_STELLAR_CONTRACT) revert BadMessage();
-        address to = address(uint160(uint256(m.recipient)));
+        to = address(uint160(uint256(m.recipient)));
         if (
             m.recipientKind != RailMessage.KIND_EVM || m.recipient != RailMessage.fromAddress(to) || to == address(0)
                 || to == address(this) || to == address(token)
         ) revert BadRecipient();
         if (m.amount == 0) revert BadAmount();
-        if (minted[m.nonce] != 0) revert AlreadyMinted();
+    }
 
-        bytes32 digest = keccak256(message);
-        _checkSignatures(digest, signatures);
+    function _release(Message memory m, address to, bytes32 digest) private {
         _takeFromBucket(m.amount);
-
         // Recorded before the token is touched. A failed mint (frozen holder) reverts all of it, so the
         // same message can be submitted again once that is fixed.
         minted[m.nonce] = digest;
@@ -214,6 +263,19 @@ contract Rail {
         emit ConfigApplied(c);
     }
 
+    /// Follows a change of Stellar's validators or protocol. Whoever controls the verifier controls minting, so it waits
+    /// like every other change.
+    function proposeVerifier(StellarVerifier next) external onlyOwner {
+        _checkVerifier(next);
+        emit VerifierProposed(address(next), _propose(keccak256(abi.encode("verifier", next))));
+    }
+
+    function applyVerifier(StellarVerifier next) external onlyOwner {
+        _consume(keccak256(abi.encode("verifier", next)));
+        verifier = next;
+        emit VerifierApplied(address(next));
+    }
+
     function applyMinter(address next) external onlyOwner {
         _consume(keccak256(abi.encode("minter", next)));
         token.setMinter(next);
@@ -260,6 +322,10 @@ contract Rail {
             if (c.signers[i] <= last) revert BadConfig();
             last = c.signers[i];
         }
+    }
+
+    function _checkVerifier(StellarVerifier v) private view {
+        if (address(v).code.length == 0) revert BadConfig();
     }
 
     function _checkSignatures(bytes32 digest, bytes[] calldata signatures) private view {

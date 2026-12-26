@@ -6,9 +6,15 @@ import { createPublicClient, http, parseAbi, type Address, type Hex } from "viem
 import { digest } from "./message.ts";
 
 export const RAIL_ABI = parseAbi([
+  "struct Vote { uint256 validator; bytes statement; bytes32 r; bytes32 s; }",
+  "struct EventProof { Vote[] votes; bytes txSet; bytes[] headers; bytes results; uint256 resultIndex; bytes outcome; uint256 eventIndex; }",
   "struct Config { address[] signers; uint32 threshold; uint128 cap; uint64 window; }",
   "function burn(uint8 recipientKind, bytes32 recipient, uint128 amount) returns (uint64)",
   "function mint(bytes message, bytes[] signatures)",
+  "function prove(bytes message, EventProof proof)",
+  "function proven(uint64 nonce) view returns (bool)",
+  "function unproven() view returns (uint128)",
+  "function verifier() view returns (address)",
   "function setPeer(bytes32 network, bytes32 rail, bytes32 token)",
   "function pause()",
   "function proposeConfig(Config c)",
@@ -34,6 +40,16 @@ export const RAIL_ABI = parseAbi([
   "error UntrustedSource()",
   "error WrongToken()",
   "error AlreadyMinted()",
+  "error AlreadyProven()",
+  "error TooMuchUnproven()",
+  "error BadVotes()",
+  "error BadTransactionSet()",
+  "error BadHeader()",
+  "error UnknownProtocol()",
+  "error BadResults()",
+  "error BadOutcome()",
+  "error WrongEvent()",
+  "error BadXdr()",
   "error BadSignatures()",
   "error CapExceeded()",
   "error BadConfig()",
@@ -43,6 +59,8 @@ export const RAIL_ABI = parseAbi([
   "error Frozen(address holder)",
   "event Burned(uint64 indexed nonce, address indexed from, bytes message)",
   "event Minted(uint64 indexed nonce, address indexed to, uint256 amount, bytes32 digest)",
+  "event Proven(uint64 indexed nonce, bytes32 digest)",
+  "event FalseMint(uint64 indexed nonce, bytes32 mintedDigest, bytes32 provenDigest)",
 ]);
 
 export type ReadBurn = (nonce: bigint) => Promise<Hex | null>;

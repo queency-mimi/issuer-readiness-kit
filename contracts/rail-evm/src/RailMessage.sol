@@ -54,6 +54,21 @@ library RailMessage {
         m.recipient = bytes32(b[258:290]);
     }
 
+    /// keccak256 of the `Burned` event that the Stellar rail emits for this message, in Stellar's own encoding:
+    /// topics "burned", nonce and sender, and a map holding the message. Only that contract can emit it.
+    function burnedEventHash(Message memory m, bytes calldata message) internal pure returns (bytes32) {
+        bytes memory topics = abi.encodePacked(
+            uint32(3), uint32(15), uint32(6), bytes8("burned"), uint32(5), m.nonce, uint32(18), uint32(m.senderKind),
+            // an account is written with its key type in front
+            m.senderKind == KIND_STELLAR_ACCOUNT ? abi.encodePacked(uint32(0), m.sender) : abi.encodePacked(m.sender)
+        );
+        bytes memory data = abi.encodePacked(
+            uint32(17), uint32(1), uint32(1), uint32(15), uint32(7), bytes8("message"), uint32(13), uint32(LEN), message, bytes2(0)
+        );
+        // extension 0, contract present, its id, type contract, version 0
+        return keccak256(abi.encodePacked(uint32(0), uint32(1), m.sourceRail, uint32(1), uint32(0), topics, data));
+    }
+
     function fromAddress(address a) internal pure returns (bytes32) {
         return bytes32(uint256(uint160(a)));
     }

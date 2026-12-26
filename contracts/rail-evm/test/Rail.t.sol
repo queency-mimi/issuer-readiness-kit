@@ -5,8 +5,16 @@ import {Test} from "forge-std/Test.sol";
 import {Rail} from "../src/Rail.sol";
 import {RailToken} from "../src/RailToken.sol";
 import {Message, RailMessage} from "../src/RailMessage.sol";
+import {EventProof, StellarVerifier} from "../src/stellar/StellarVerifier.sol";
+
+/// Accepts every proof, so these tests can look at the rail alone. The real one is tested in StellarVerifier.t.sol.
+contract YesVerifier {
+    function check(EventProof calldata, bytes32) external pure {}
+}
 
 contract RailTest is Test {
+    StellarVerifier verifier = StellarVerifier(address(new YesVerifier()));
+
     bytes32 constant STELLAR = keccak256("stellar network");
     bytes32 constant S_RAIL = keccak256("stellar rail");
     bytes32 constant S_TOKEN = keccak256("stellar token");
@@ -24,7 +32,7 @@ contract RailTest is Test {
 
     function setUp() public {
         keys = _sorted(1);
-        rail = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys));
+        rail = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys), verifier);
         token = rail.token();
         vm.prank(owner);
         rail.setPeer(STELLAR, S_RAIL, S_TOKEN);
@@ -78,6 +86,13 @@ contract RailTest is Test {
     function _mint(Message memory m) internal {
         bytes memory b = RailMessage.encode(m);
         rail.mint(b, _pair(b, keys[0], keys[1]));
+    }
+
+    /// Fast mint, then its proof, so that only the hourly bucket is left to limit the next one.
+    function _mintProven(Message memory m) internal {
+        _mint(m);
+        EventProof memory p;
+        rail.prove(RailMessage.encode(m), p);
     }
 
     function _refused(Message memory m, bytes4 err) internal {
@@ -135,7 +150,7 @@ contract RailTest is Test {
         _refused(_msg(1, address(rail), 10), Rail.BadRecipient.selector);
         _refused(_msg(1, address(token), 10), Rail.BadRecipient.selector);
         _refused(_msg(1, alice, 0), Rail.BadAmount.selector);
-        _refused(_msg(1, alice, type(uint128).max), Rail.CapExceeded.selector);
+        _refused(_msg(1, alice, type(uint128).max), Rail.TooMuchUnproven.selector);
         _mint(_msg(1, alice, 10));
     }
 
@@ -190,7 +205,7 @@ contract RailTest is Test {
     }
 
     function test_splitting_a_transfer_does_not_get_around_the_cap() public {
-        for (uint64 i; i < 4; i++) _mint(_msg(i, alice, 250));
+        for (uint64 i; i < 4; i++) _mintProven(_msg(i, alice, 250));
         _refused(_msg(4, alice, 1), Rail.CapExceeded.selector);
         vm.warp(block.timestamp + WINDOW / 2);
         assertEq(rail.available(), CAP / 2);
@@ -259,7 +274,7 @@ contract RailTest is Test {
         _burnRefused(1, S_TOKEN, 1, Rail.BadRecipient.selector);
         vm.expectRevert(); // no balance
         rail.burn(0, ALICE_S, 1);
-        Rail fresh = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys));
+        Rail fresh = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys), verifier);
         vm.expectRevert(Rail.UnknownNetwork.selector);
         fresh.burn(0, ALICE_S, 1);
     }
@@ -287,7 +302,7 @@ contract RailTest is Test {
         vm.startPrank(owner);
         vm.expectRevert(Rail.PeerAlreadySet.selector);
         rail.setPeer(STELLAR, S_TOKEN, S_RAIL);
-        Rail fresh = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys));
+        Rail fresh = new Rail("Demo", "DEMO", owner, guardian, DELAY, _config(keys), verifier);
         bytes32 self = bytes32(block.chainid);
         bytes32[3][5] memory bad =
             [[bytes32(0), S_RAIL, S_TOKEN], [self, S_RAIL, S_TOKEN], [STELLAR, 0, S_TOKEN], [STELLAR, S_RAIL, 0], [STELLAR, S_RAIL, S_RAIL]];
@@ -445,7 +460,7 @@ contract RailTest is Test {
             vm.warp(block.timestamp + gaps[i] % 400);
             if (block.timestamp > end) break;
             uint128 amount = uint128(amounts[i]) % CAP + 1;
-            if (amount <= rail.available()) _mint(_msg(i, alice, amount));
+            if (amount <= rail.available()) _mintProven(_msg(i, alice, amount));
             else _refused(_msg(i, alice, amount), Rail.CapExceeded.selector);
         }
         assertLe(token.totalSupply(), 2 * uint256(CAP));

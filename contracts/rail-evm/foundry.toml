@@ -6,6 +6,7 @@ libs = ["node_modules"]
 remappings = [
   "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
   "forge-std/=node_modules/forge-std/src/",
+  "@solidity/=vendor/scl/src/",
 ]
 solc = "0.8.28"
 evm_version = "cancun"

@@ -3,6 +3,7 @@
 // RAIL_PROFILE picks the deployment:
 //   testnet (default)  the public demo, Stellar testnet and Monad testnet
 //   drill              a throwaway copy on the same networks, where the theft drill runs
+//   proof              the version whose Monad side also checks Stellar's validators, on the same networks
 //   local              Stellar testnet with a local anvil node in place of Monad
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -15,7 +16,7 @@ import { evmBurns, makeSigner, stellarBurns, type Deployment, type Signer, type 
 
 const path = (p: string): string => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 export const PROFILE = process.env.RAIL_PROFILE ?? "testnet";
-if (!["testnet", "drill", "local"].includes(PROFILE)) throw new Error(`unknown RAIL_PROFILE ${PROFILE}`);
+if (!["testnet", "drill", "proof", "local"].includes(PROFILE)) throw new Error(`unknown RAIL_PROFILE ${PROFILE}`);
 export const LOCAL = PROFILE === "local";
 const KEYS_PATH = path(PROFILE === "testnet" ? ".cache/rail/keys.json" : `.cache/rail/keys.${PROFILE}.json`);
 export const RECORD_PATH = path(LOCAL ? ".cache/rail/deployment.local.json" : `fixtures/rail/deployment.${PROFILE}.json`);
@@ -77,6 +78,8 @@ export interface Record_ extends Deployment {
   createdAt: string;
   threshold: number;
   signers: Address[];
+  /** Light client of Stellar that the EVM rail asks. Older deployments have none. */
+  verifier?: Address;
   accounts: { issuer: string; owner: string; alice: string; evmOwner: Address; evmAlice: Address };
   transactions: { purpose: string; chain: "stellar" | "evm"; hash: string }[];
 }

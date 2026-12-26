@@ -55,7 +55,7 @@ The last row was tried for real, on a throwaway testnet deployment, with our own
 - One operator runs all three signers, the relayer and the watcher, on one machine. Separate keys do not help if that machine is taken. A real deployment needs independent operators. The software for that is ready, [`OPERATOR.md`](OPERATOR.md), and the change of signers was rehearsed on a local copy, but nobody outside runs one yet.
 - One person also holds the owner key, which can replace the signers after an hour's wait.
 - The Monad contract has no limit tied to what left Stellar; only the hourly cap and the watcher protect it. The Stellar contract has both.
-- Signers trust RPC providers. They do not check Stellar validator signatures or Monad consensus themselves.
+- Signers trust RPC providers. They do not check Stellar validator signatures or Monad consensus themselves. A newer testnet copy does check Stellar's validators on Monad, see [`PROOF.md`](PROOF.md); the demo page does not use it yet.
 - If either Stellar provider is down, transfers from Stellar stop.
 - No external audit.
 

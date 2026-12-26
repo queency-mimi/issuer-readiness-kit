@@ -6,8 +6,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { Address as StellarAddress, Asset, AuthClawbackEnabledFlag, AuthRevocableFlag, Contract, Keypair, nativeToScVal, Operation, TransactionBuilder, type xdr } from "@stellar/stellar-sdk";
 import { address, fund, invoke, send, testnetServer, TESTNET_PASSPHRASE } from "@sik/demo-token/chain";
-import { formatEther, parseEther, type Address, type Hex } from "viem";
-import { bytesVal, configVal, RAIL_ABI, route, type Deployment } from "../src/index.ts";
+import { formatEther, parseEther, toHex, type Address, type Hex } from "viem";
+import { bytesVal, configVal, edX, RAIL_ABI, route, testnetTrust, type Deployment } from "../src/index.ts";
 import { chain, evmAddress, evmClient, evmWallet, freshIssuer, keys, PROFILE, RECORD_PATH, STELLAR_ROLES, type Record_ } from "./env.ts";
 
 const CODE = "RAIL";
@@ -21,7 +21,10 @@ const DELAY = PROFILE === "testnet" ? 3_600n : BigInt(process.env.RAIL_DELAY ?? 
 if (existsSync(RECORD_PATH) && !process.argv.includes("--force")) throw new Error(`${RECORD_PATH} exists; pass --force to replace it`);
 const root = new URL("../../../", import.meta.url);
 const wasm = readFileSync(new URL("contracts/rail/target/wasm32v1-none/release/irk_rail.wasm", root));
-const artifact = JSON.parse(readFileSync(new URL("contracts/rail-evm/out/Rail.sol/Rail.json", root), "utf8"));
+const evmArtifact = (name: string) => JSON.parse(readFileSync(new URL(`contracts/rail-evm/out/${name}.sol/${name}.json`, root), "utf8"));
+const artifact = evmArtifact("Rail");
+const verifierArtifact = evmArtifact("StellarVerifier");
+const PROTOCOL = 30; // the Stellar protocol whose layouts the verifier was written for
 
 freshIssuer();
 const k = keys();
@@ -102,12 +105,24 @@ const created = await send(
 note("deploy the rail", "stellar", created.hash);
 const stellarRail = String(created.returnValue);
 
+const trust = testnetTrust(TESTNET_PASSPHRASE);
+const verifier = (
+  await mined(
+    "deploy the light client of Stellar",
+    await deployer.deployContract({
+      abi: verifierArtifact.abi,
+      bytecode: verifierArtifact.bytecode.object,
+      args: [toHex(trust.networkId), trust.validators.map((v) => toHex(v)), trust.validators.map(edX), BigInt(trust.threshold), PROTOCOL],
+    }),
+  )
+).contractAddress as Address;
+
 const receipt = await mined(
   "deploy the rail and its token",
   await deployer.deployContract({
     abi: artifact.abi,
     bytecode: artifact.bytecode.object,
-    args: [`${CODE} (testnet demo)`, CODE, deployer.account.address, evmAddress(k.evm.guardian), DELAY, config],
+    args: [`${CODE} (testnet demo)`, CODE, deployer.account.address, evmAddress(k.evm.guardian), DELAY, config, verifier],
   }),
 );
 const evmRail = receipt.contractAddress as Address;
@@ -130,6 +145,7 @@ const record: Record_ = {
   ...d,
   threshold: THRESHOLD,
   signers,
+  verifier,
   accounts: { issuer: s.issuer.publicKey(), owner: s.owner.publicKey(), alice: s.alice.publicKey(), evmOwner: deployer.account.address, evmAlice: evmAddress(k.evm.alice) },
   transactions,
 };
