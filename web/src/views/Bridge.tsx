@@ -70,13 +70,13 @@ function Track({ direction, at, amount }: { direction: Direction; at: number; am
 
 function StepLine({ n, word, detail, step, active }: { n: number; word: string; detail: string; step: Step | undefined; active: boolean }) {
   return (
-    <li className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-line py-2.5 text-sm">
+    <li className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-x-3 border-t border-line py-2.5 text-sm">
       <span className={step ? "font-semibold text-ink tabular" : "text-ink-3"}>{step ? `${seconds(step.ms)} s` : active ? "Now" : `Step ${n}`}</span>
       <span className="min-w-0">
         <span className={step || active ? "font-medium text-ink" : "text-ink-3"}>{word}</span>
         <span className="block text-ink-3">{detail}</span>
+        {step?.hash && <Hash value={step.hash} href={link(step.hash)} />}
       </span>
-      {step?.hash && <Hash value={step.hash} href={link(step.hash)} head={6} tail={4} />}
     </li>
   );
 }

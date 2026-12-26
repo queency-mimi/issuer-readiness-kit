@@ -1,0 +1,38 @@
+{
+  "schema": "irk.rail-page-transfer/1",
+  "note": "The first transfer sent from the web page, as the demo server reported it. preparingMs was measured in the page. The demo film replays it at its real speed.",
+  "at": "2026-12-26T15:07:13.018Z",
+  "preparingMs": 757,
+  "transfer": {
+    "id": 1,
+    "direction": "to-evm",
+    "amount": "5",
+    "state": "done",
+    "ms": 6902,
+    "steps": [
+      {
+        "name": "burned",
+        "hash": "ab0cb3180a831073b94298c0d5a16e8698f17e46bf43f6fb6e522ca5a4173853",
+        "nonce": "5",
+        "ms": 5417
+      },
+      {
+        "name": "approved",
+        "signers": [
+          "0x0b2715073ce58d23cd26139efcfaf8a752cee54a",
+          "0xabf1a0440e134b717298ff6dc44a5ab51871e1a3"
+        ],
+        "ms": 6217
+      },
+      {
+        "name": "arrived",
+        "hash": "0x4bf88c6222f2f8164836224efacef7cd8c31da2f6d0220bad09782f7e2611cad",
+        "ms": 6902
+      },
+      {
+        "name": "final",
+        "ms": 7518
+      }
+    ]
+  }
+}

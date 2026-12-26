@@ -19,7 +19,7 @@ pnpm install
 pnpm demo        # http://127.0.0.1:7100
 ```
 
-- **Fast.** 6.3 to 8.5 s from Stellar to Monad and usually 5 to 12 s back, over 12 recorded testnet transfers. The slowest took 18.8 s.
+- **Fast.** Usually 6 to 9 s from Stellar to Monad and 5 to 12 s back. Over 14 recorded testnet transfers, two were slower: 17.4 s and 18.8 s.
 - **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
 - **Stops itself.** We robbed a throwaway copy with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
 

@@ -14,10 +14,10 @@ Every transfer in [`fixtures/rail/transfers.testnet.json`](../../fixtures/rail/t
 
 | Direction | Transfers | Seconds |
 |---|---|---|
-| Stellar to Monad | 6 | 6.3 to 8.5 |
+| Stellar to Monad | 8 | 6.3 to 8.5, and one of 17.4 |
 | Monad to Stellar | 6 | 5.3 to 11.8, and one of 18.8 |
 
-The 18.8 s transfer waited for a signer whose request hung; signers are now polled independently, with a regression test. The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
+The 17.4 s transfer ran while the laptop was overloaded and two signers' lookups timed out. The 18.8 s transfer waited for a signer whose request hung; signers are now polled independently, with a regression test. The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
 
 ## How it works
 
