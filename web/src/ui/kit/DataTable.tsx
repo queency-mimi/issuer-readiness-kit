@@ -179,11 +179,11 @@ export function Hash({ value, head = 8, tail = 6, href }: { value: string; head?
     </>
   );
   return href ? (
-    <a href={href} title={value} className="font-mono text-accent underline-offset-2 hover:underline">
+    <a href={href} title={value} className="whitespace-nowrap font-mono text-accent underline-offset-2 hover:underline">
       {inner}
     </a>
   ) : (
-    <span title={value} className="font-mono">
+    <span title={value} className="whitespace-nowrap font-mono">
       {inner}
     </span>
   );

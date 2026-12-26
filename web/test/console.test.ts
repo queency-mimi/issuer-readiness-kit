@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { nativeToScVal } from "@stellar/stellar-sdk";
+import { nativeToScVal, xdr } from "@stellar/stellar-sdk";
 import { TESTNET_RPC, askToken } from "../src/live.ts";
+import { deskStatus, readSupply } from "../src/rail.ts";
 import { href, parseRoute } from "../src/route.ts";
 import { readFileSync } from "node:fs";
 
@@ -50,13 +51,47 @@ describe("routes", () => {
     assert.equal(href(parseRoute("#/demo/check", tokens)), "#/demo/overview");
   });
 
-  it("starts on the asset check, and a link to a checked asset survives a round trip", () => {
+  it("starts on the bridge", () => {
+    assert.deepEqual(parseRoute("", ["demo"]), { token: "demo", view: "bridge" });
+    assert.equal(href(parseRoute("#/bridge", ["demo"])), "#/bridge");
+    assert.equal(parseRoute("#/demo/bridge", ["demo"]).view, "overview");
+  });
+
+  it("a link to a checked asset survives a round trip", () => {
     const tokens = ["demo"];
-    assert.deepEqual(parseRoute("", tokens), { token: "demo", view: "check", network: "mainnet" });
-    assert.equal(href(parseRoute("", tokens)), "#/check");
+    assert.deepEqual(parseRoute("#/check", tokens), { token: "demo", view: "check", network: "mainnet" });
+    assert.equal(href(parseRoute("#/check", tokens)), "#/check");
     const link = "#/check/testnet/ACME:GABC";
     assert.deepEqual(parseRoute(link, tokens), { token: "demo", view: "check", network: "testnet", asset: "ACME:GABC" });
     assert.equal(href(parseRoute(link, tokens)), link);
     assert.equal(parseRoute("#/check/mainnet/%E0%A4%A", tokens).asset, "%E0%A4%A");
+  });
+});
+
+describe("bridge", () => {
+  const rail = JSON.parse(readFileSync(new URL("../../fixtures/rail/deployment.testnet.json", import.meta.url), "utf8"));
+  const d = { stellarRail: rail.stellar.rail, evmToken: rail.evm.token, evmChainId: rail.evm.chainId };
+
+  it("reads both supplies with read-only calls, Monad first", async () => {
+    const seen: string[] = [];
+    const entry = (key: string) => {
+      const k = xdr.LedgerKey.fromXdr(key, "base64");
+      if (k.type !== "contractData") throw new Error("wrong key");
+      const { contract, durability } = k.contractData;
+      const val = nativeToScVal(2_700_000_000n, { type: "i128" });
+      return xdr.LedgerEntryData.contractData(new xdr.ContractDataEntry({ ext: xdr.ExtensionPoint.v0(), contract, key: k.contractData.key, durability, val })).toXdr("base64");
+    };
+    const fake = (async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body)) as { method: string; params: { keys: string[] } };
+      seen.push(body.method);
+      return new Response(JSON.stringify({ result: body.method === "eth_call" ? "0xa0eebb00" : { entries: [{ xdr: entry(body.params.keys[0]!) }] } }));
+    }) as typeof fetch;
+    assert.deepEqual(await readSupply(d, fake), { left: 2_700_000_000n, there: 2_700_000_000n });
+    assert.deepEqual(seen, ["eth_call", "getLedgerEntries"]);
+  });
+
+  it("treats a static host's HTML answer as no demo server", async () => {
+    const html = (async () => new Response("<html>", { headers: { "content-type": "text/html" } })) as typeof fetch;
+    assert.equal(await deskStatus(html), null);
   });
 });
