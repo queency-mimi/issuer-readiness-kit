@@ -8,6 +8,10 @@
 - [Migration map](MIGRATION.md): where each source file landed
 - [ADR-0001](adr/ADR-0001-monorepo.md): why one repository
 
+## Bridge
+
+- [rail](rail/README.md): burn-and-mint between Stellar and Monad testnet
+
 ## Per tool
 
 Each tool has one document: an overview, then sections for the demo, specification, architecture, tasks, testing, risks, prior art, sources and deploy checklist.

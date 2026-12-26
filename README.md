@@ -1,6 +1,6 @@
 # Issuer Readiness Kit
 
-**Verifiable evidence that a tokenized asset on Stellar is ready to issue.**
+**Move your token between Stellar and Monad in seconds, and prove it is ready to issue.**
 
 [![check](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml/badge.svg)](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -8,7 +8,30 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
 ![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
-The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and auditors of tokenized assets on Stellar. It walks one token through five questions and records the answer to each as evidence that can be re-checked:
+Open-source tooling for issuers of tokenized assets on Stellar, in two parts: a **bridge** that burns a token on one chain and mints it on the other, and **checks** that record whether the token is ready to issue.
+
+## The bridge
+
+![A transfer from Monad to Stellar that arrived in 5.3 seconds](docs/media/bridge.png)
+
+```sh
+pnpm install
+pnpm demo        # http://127.0.0.1:7100
+```
+
+- **Fast.** 6.3 to 8.5 s from Stellar to Monad and usually 5 to 12 s back, over 12 recorded testnet transfers. The slowest took 18.8 s.
+- **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
+- **Stops itself.** We robbed a throwaway copy with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
+
+Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CDYM5N4GVY6AVCVIFRTHDDZ7JVPWB6KMOX64FFMRMJIEVZMEMOT367RT) · [Monad testnet](https://testnet.monadscan.com/address/0x247cb7e567cdb938eebc520c416fbce4904c8450) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
+
+**What is not real yet:** test tokens on test networks, one person running all three signers on one machine, and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
+
+**When it was built:** the checks below are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
+
+## The checks
+
+The checks are for issuers, transfer agents and auditors. The kit walks one token through five questions and records the answer to each as evidence that can be re-checked:
 
 | # | Question | Tool |
 |---|---|---|
@@ -27,7 +50,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 **[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
 
-**Contents:** [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
+**Contents:** [The bridge](#the-bridge) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 
 ## Who it is for
 
@@ -136,9 +159,9 @@ wallet, nothing sent. See [web/README.md](web/README.md).
 ```
 packages/    TypeScript packages (one pnpm workspace); canonical/ is the shared hash format
 crates/      Rust crates (one Cargo workspace)
-contracts/   Soroban contracts (separate Cargo workspace; soroban-sdk pins differ)
+contracts/   Soroban contracts (separate Cargo workspaces; soroban-sdk pins differ) and the EVM side of the bridge
 fork-test/   fork tests (separate Cargo workspace; soroban-sdk 29)
-web/         web console for the five checks
+web/         web page for the bridge and the five checks
 fixtures/    recorded testnet and mainnet evidence, each file with provenance
 schemas/     published JSON Schemas
 scripts/     repository-wide and per-tool scripts
@@ -149,7 +172,8 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 
 ## Documentation
 
-- [`DEMO.md`](DEMO.md): demo script
+- [`docs/rail/README.md`](docs/rail/README.md): the bridge, its design, attacks tried and weak points
+- [`DEMO.md`](DEMO.md): demo script for the checks
 - [`docs/releases/`](docs/releases/): release notes
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/README.md`](docs/README.md): documentation index

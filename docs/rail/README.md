@@ -1,0 +1,81 @@
+# rail: the burn-and-mint bridge
+
+Moves an issuer's own token between Stellar and an EVM chain (Monad testnet today). The token is burned on one chain and minted on the other, so there is no pool of locked tokens to steal and no wrapped copy.
+
+**Testnet only, unaudited, DEMO-ONLY** (gates G-VALUE and G-CRYPTO in [`docs/GATES.md`](../GATES.md)).
+
+## Why
+
+A USDT0 transfer from Stellar to Monad took its sender about 30 minutes, because that route is configured to wait for 320 Stellar confirmations. A closed Stellar ledger is already final, so this bridge acts on the first one. It is not the only fast route: other issuers run burn-and-mint on Stellar today, some with short waits. What is here is a small, readable version an issuer can run and test, with the failure cases shown.
+
+## Measured
+
+Every transfer in [`fixtures/rail/transfers.testnet.json`](../../fixtures/rail/transfers.testnet.json), from submitting the burn to seeing the mint, with everything on one laptop on 26 December 2026:
+
+| Direction | Transfers | Seconds |
+|---|---|---|
+| Stellar to Monad | 6 | 6.3 to 8.5 |
+| Monad to Stellar | 6 | 5.3 to 11.8, and one of 18.8 |
+
+The 18.8 s transfer waited for a signer whose request hung; signers are now polled independently, with a regression test. The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
+
+## How it works
+
+1. **Burn.** The holder calls `burn` on the source chain. The contract stores the full message under the next number.
+2. **Approve.** Three signers are asked "did burn N happen?", never "sign this". Each looks it up itself, in final state only, checks every field against what it was configured with, and signs. Two signatures are enough.
+3. **Mint.** Anyone can deliver the message and signatures. The destination checks the signers, source contract, token, destination and cap, records the number, and mints. A number mints once.
+
+| Part | Where |
+|---|---|
+| Stellar contract | [`contracts/rail/`](../../contracts/rail/) |
+| EVM contracts | [`contracts/rail-evm/`](../../contracts/rail-evm/) |
+| Message format, signers, relayer, watcher | [`packages/rail/`](../../packages/rail/) |
+| Shared test vectors, deployment record, transfers, drill | [`fixtures/rail/`](../../fixtures/rail/) |
+| Web page | [`web/src/views/Bridge.tsx`](../../web/src/views/Bridge.tsx) |
+
+The message is 290 bytes, fixed width, hashed with keccak256. Rust, Solidity and TypeScript are tested against the same vectors.
+
+## What stops a theft
+
+| Attack | What happens |
+|---|---|
+| Replay a transfer | Refused: the number is already minted |
+| One signer, or the same signer twice | Refused: two different signers are needed |
+| A copycat contract on the other chain | Refused: only the linked contract is accepted, and the link cannot be changed |
+| One false Stellar data provider | No signature: every signer needs two providers to agree |
+| One false Monad data provider | One signer fooled, which is below the threshold |
+| Two stolen signer keys | **Works, up to the cap (10,000 tokens per hour), until the watcher pauses both chains** |
+
+The first three, and stolen keys returning more to Stellar than ever left it, are simulated against the live Stellar contract by `pnpm --filter @sik/rail run attack`. The same rules are covered by unit tests on the EVM contract, but the attack script has not been run against the live one.
+
+The last row was tried for real, on a throwaway testnet deployment, with our own signer keys: [`fixtures/rail/drill.testnet.json`](../../fixtures/rail/drill.testnet.json). 500 unbacked tokens were minted at 0.6 s, the watcher raised the alarm at 6.6 s, Monad was paused at 9.3 s and Stellar at 13.8 s. One run, not a guarantee.
+
+## What is still weak
+
+- One operator runs all three signers, the relayer and the watcher, on one machine. Separate keys do not help if that machine is taken. A real deployment needs independent operators.
+- The Monad contract has no limit tied to what left Stellar; only the hourly cap and the watcher protect it. The Stellar contract has both.
+- Signers trust RPC providers. They do not check Stellar validator signatures or Monad consensus themselves.
+- If either Stellar provider is down, transfers from Stellar stop.
+- No external audit.
+
+## Run it
+
+```sh
+pnpm install
+pnpm demo        # http://127.0.0.1:7100
+```
+
+With the deployment's keys in `.cache/rail/`, this starts the signers, the watcher and the page, and the page can send. Without them it shows the recorded transfers and reads both supplies live, and sending is off. The keys are never in the repository.
+
+To run your own deployment, with Foundry, the Stellar CLI and some Monad testnet MON:
+
+```sh
+export RAIL_PROFILE=drill                      # a separate copy with its own key file
+pnpm --filter @sik/rail run keys               # creates testnet keys, prints the address to fund
+(cd contracts/rail && stellar contract build)
+(cd contracts/rail-evm && forge build)
+pnpm --filter @sik/rail run deploy --force     # replaces the drill record with yours
+pnpm --filter @sik/rail run drill              # the theft drill; leaves that copy paused
+```
+
+If a transfer stops after the burn, the tokens are not lost: `pnpm --filter @sik/rail run transfer deliver to-evm N` delivers burn `N`.
