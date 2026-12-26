@@ -33,7 +33,7 @@ export async function fund(server: rpc.Server, account: string): Promise<void> {
     const r = await fetch(`https://friendbot.stellar.org?addr=${encodeURIComponent(account)}`, { signal: AbortSignal.timeout(60_000) });
     if (!r.ok) {
       const body = await r.text();
-      if (!body.includes("createAccountAlreadyExist")) throw new Error(`friendbot ${r.status}: ${body.slice(0, 200)}`);
+      if (!/createAccountAlreadyExist|already funded/.test(body)) throw new Error(`friendbot ${r.status}: ${body.slice(0, 200)}`);
     }
   });
   await retry(() => server.getAccount(account), 8);
