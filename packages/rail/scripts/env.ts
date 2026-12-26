@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Shared by the scripts: testnet keys, endpoints and the deployment record. `RAIL_LOCAL=1` swaps the
-// EVM testnet for a local anvil node; Stellar is always testnet (G-VALUE).
+// Shared by the scripts: testnet keys, endpoints and the deployment record. Stellar is always testnet (G-VALUE).
+// RAIL_PROFILE picks the deployment:
+//   testnet (default)  the public demo, Stellar testnet and Monad testnet
+//   drill              a throwaway copy on the same networks, where the theft drill runs
+//   local              Stellar testnet with a local anvil node in place of Monad
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,9 +14,11 @@ import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { evmBurns, makeSigner, stellarBurns, type Deployment, type Signer } from "../src/index.ts";
 
 const path = (p: string): string => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
-export const LOCAL = process.env.RAIL_LOCAL === "1";
-const KEYS_PATH = path(LOCAL ? ".cache/rail/keys.local.json" : ".cache/rail/keys.json");
-export const RECORD_PATH = path(LOCAL ? ".cache/rail/deployment.local.json" : "fixtures/rail/deployment.testnet.json");
+export const PROFILE = process.env.RAIL_PROFILE ?? "testnet";
+if (!["testnet", "drill", "local"].includes(PROFILE)) throw new Error(`unknown RAIL_PROFILE ${PROFILE}`);
+export const LOCAL = PROFILE === "local";
+const KEYS_PATH = path(PROFILE === "testnet" ? ".cache/rail/keys.json" : `.cache/rail/keys.${PROFILE}.json`);
+export const RECORD_PATH = path(LOCAL ? ".cache/rail/deployment.local.json" : `fixtures/rail/deployment.${PROFILE}.json`);
 
 export const STELLAR_ROLES = ["issuer", "owner", "guardian", "relayer", "alice"] as const;
 export const EVM_ROLES = ["deployer", "guardian", "alice", "signer1", "signer2", "signer3"] as const;
@@ -46,7 +51,7 @@ export function freshIssuer(): Keypair {
 
 const EVM_CHAIN_ID = 10143; // Monad testnet; the local node is started with the same id
 const urls = (name: string, fallback: string[]): string[] => process.env[name]?.split(",") ?? fallback;
-export const STELLAR_RPCS = urls("RAIL_STELLAR_RPCS", [TESTNET_RPC]);
+export const STELLAR_RPCS = urls("RAIL_STELLAR_RPCS", [TESTNET_RPC, "https://soroban-rpc.testnet.stellar.gateway.fm"]);
 export const EVM_RPCS = LOCAL
   ? ["http://127.0.0.1:8545"]
   : urls("RAIL_EVM_RPCS", ["https://testnet-rpc.monad.xyz", "https://rpc.ankr.com/monad_testnet", "https://monad-testnet.drpc.org"]);
@@ -76,7 +81,11 @@ export const record = (): Record_ => {
   return JSON.parse(readFileSync(RECORD_PATH, "utf8"));
 };
 
-/** Three signers with separate keys. Where there are enough providers, each reads the EVM chain through a different one. */
+/**
+ * Three signers with separate keys. With two Stellar providers, every signer needs both to agree, so one false
+ * provider gets no signature at all. With three EVM providers, each signer uses its own: one false provider
+ * fools one signer, which is below the threshold, and one that is down does not stop transfers.
+ */
 export function signers(d: Deployment): Signer[] {
   const k = keys();
   return ([k.evm.signer1, k.evm.signer2, k.evm.signer3] as const).map((key, i) =>
@@ -84,7 +93,7 @@ export function signers(d: Deployment): Signer[] {
       key,
       deployment: d,
       sources: {
-        stellar: [stellarBurns(STELLAR_RPCS[i % STELLAR_RPCS.length]!, TESTNET_PASSPHRASE, d.stellar.rail)],
+        stellar: STELLAR_RPCS.map((url) => stellarBurns(url, TESTNET_PASSPHRASE, d.stellar.rail)),
         evm: [evmBurns(EVM_RPCS[i % EVM_RPCS.length]!, d.evm.chainId, d.evm.rail)],
       },
     }),

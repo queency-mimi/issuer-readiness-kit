@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Issues a demo asset on Stellar TESTNET, deploys the rail on both chains and links them.
-//   pnpm --filter @sik/rail run deploy [--force]      (RAIL_LOCAL=1 uses a local anvil node for the EVM side)
+//   pnpm --filter @sik/rail run deploy [--force]      (RAIL_PROFILE: see env.ts)
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -8,7 +8,7 @@ import { Address as StellarAddress, Asset, AuthClawbackEnabledFlag, AuthRevocabl
 import { address, fund, invoke, send, testnetServer, TESTNET_PASSPHRASE } from "@sik/demo-token/chain";
 import { formatEther, parseEther, type Address, type Hex } from "viem";
 import { bytesVal, configVal, RAIL_ABI, route, type Deployment } from "../src/index.ts";
-import { chain, evmAddress, evmClient, evmWallet, freshIssuer, keys, LOCAL, RECORD_PATH, STELLAR_ROLES, type Record_ } from "./env.ts";
+import { chain, evmAddress, evmClient, evmWallet, freshIssuer, keys, PROFILE, RECORD_PATH, STELLAR_ROLES, type Record_ } from "./env.ts";
 
 const CODE = "RAIL";
 const UNIT = 10_000_000n;
@@ -46,9 +46,11 @@ const mined = async (purpose: string, hash: Hex) => {
 };
 
 // First, while the deployer has nothing else in flight: Monad limits how far a small balance may drop then.
-const aliceEvm = evmAddress(k.evm.alice);
-if ((await evmClient.getBalance({ address: aliceEvm })) < parseEther("0.5")) {
-  await mined("gas money for alice", await deployer.sendTransaction({ to: aliceEvm, value: parseEther("1") }));
+for (const [who, amount] of [["alice", "0.5"], ["guardian", "0.3"]] as const) {
+  const to = evmAddress(k.evm[who]);
+  if ((await evmClient.getBalance({ address: to })) < parseEther(amount) / 2n) {
+    await mined(`gas money for ${who}`, await deployer.sendTransaction({ to, value: parseEther(amount) }));
+  }
 }
 
 const server = testnetServer();
@@ -132,4 +134,4 @@ const record: Record_ = {
 };
 mkdirSync(dirname(RECORD_PATH), { recursive: true });
 writeFileSync(RECORD_PATH, `${JSON.stringify(record, null, 2)}\n`);
-console.log(`${LOCAL ? "local" : "testnet"} deployment written to ${RECORD_PATH}`);
+console.log(`${PROFILE} deployment written to ${RECORD_PATH}`);

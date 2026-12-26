@@ -9,6 +9,8 @@
     { "direction": "stellar-to-monad", "nonce": 2, "amount": "10", "seconds": 7.4, "burn": "f1953944478402f70a9003a7fdbf2d1dafb76bffe23d28deb6d7312c67008366", "mint": "0x1b224b9ea201b32cfb74569895706bfdf4a9c935bd9272a2990cf560d5cd2f11" },
     { "direction": "monad-to-stellar", "nonce": 2, "amount": "20", "seconds": 8.8, "burn": "0x301944d84771dc4e17e63d0081c40573b5d96f9fa360fe203fb3b94a7a0b02bf", "mint": "9e0f8b9a9bc8f6197444869785c9fd43bc8208f8d5548c17963223d3a1ad2832" },
     { "direction": "stellar-to-monad", "nonce": 3, "amount": "10", "seconds": 6.4, "burn": "d36654f1ed5b284cbb18c08119fc3522d8fbab0bda1fa9984a08b243f7ddad21", "mint": "0x4f696f0d61eec500d105753b78d28a7540f1ff3952113a535d28154853bcb435" },
-    { "direction": "monad-to-stellar", "nonce": 3, "amount": "20", "seconds": 6.3, "burn": "0x97ce9e6307761199b61cc846815599aafc7bfd148910f25f8c27686b0a1da15c", "mint": "81fa275fea40f36a88d98eb20a07232a1516cb0e1116cf4c72e6a0c6be83ed5c" }
+    { "direction": "monad-to-stellar", "nonce": 3, "amount": "20", "seconds": 6.3, "burn": "0x97ce9e6307761199b61cc846815599aafc7bfd148910f25f8c27686b0a1da15c", "mint": "81fa275fea40f36a88d98eb20a07232a1516cb0e1116cf4c72e6a0c6be83ed5c" },
+    { "direction": "stellar-to-monad", "nonce": 4, "amount": "15", "seconds": 6.3, "note": "From here on, every signer needs two Stellar providers to agree, and the watcher is running.", "burn": "74add909bf8c30b17e5bb8852f7974859cf3b0f6fa59dc74659d38b997f427a0", "mint": "0x3c4c221c7c547f3d2a8a9450f16d8e6e7175c4d729106025744eb99670beb066" },
+    { "direction": "monad-to-stellar", "nonce": 4, "amount": "15", "seconds": 11.8, "burn": "0xe594044d2a4956667ee04583672ec7876eb8f138802543b321e3bc23fa0d23bf", "mint": "fe0a3c0e2d4ff2843d7448a2766b4e9a2dd0d2ba9496880fe940b0ab89df76b2" }
   ]
 }

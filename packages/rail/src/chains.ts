@@ -19,6 +19,24 @@ export const RAIL_ABI = parseAbi([
   "function available() view returns (uint256)",
   "function paused() view returns (bool)",
   "function config() view returns (Config)",
+  "error IsPaused()",
+  "error BadAmount()",
+  "error BadRecipient()",
+  "error UnknownNetwork()",
+  "error PeerAlreadySet()",
+  "error BadPeer()",
+  "error BadMessage()",
+  "error WrongDestination()",
+  "error UntrustedSource()",
+  "error WrongToken()",
+  "error AlreadyMinted()",
+  "error BadSignatures()",
+  "error CapExceeded()",
+  "error BadConfig()",
+  "error NothingPending()",
+  "error TooEarly()",
+  "error NotAllowed()",
+  "error Frozen(address holder)",
   "event Burned(uint64 indexed nonce, address indexed from, bytes message)",
   "event Minted(uint64 indexed nonce, address indexed to, uint256 amount, bytes32 digest)",
 ]);
@@ -28,15 +46,23 @@ export type ReadBurn = (nonce: bigint) => Promise<Hex | null>;
 // Healthy providers answer in under a second. A hung request is dropped early so the signer can be asked again.
 const TIMEOUT = 3_000;
 
-/** Storage key of `Burned(nonce)` in contracts/rail. */
-export function burnedKey(rail: string, nonce: bigint): xdr.LedgerKey {
+/** Key of a persistent entry in contracts/rail: an enum variant and its fields. */
+export function railKey(rail: string, variant: string, ...fields: xdr.ScVal[]): xdr.LedgerKey {
   return xdr.LedgerKey.contractData(
     new xdr.LedgerKeyContractData({
       contract: new StellarAddress(rail).toScAddress(),
-      key: xdr.ScVal.scvVec([xdr.ScVal.scvSymbol("Burned"), nativeToScVal(nonce, { type: "u64" })]),
+      key: xdr.ScVal.scvVec([xdr.ScVal.scvSymbol(variant), ...fields]),
       durability: xdr.ContractDataDurability.persistent,
     }),
   );
+}
+
+export async function readRail(server: rpc.Server, key: xdr.LedgerKey): Promise<unknown> {
+  const { entries } = await server.getLedgerEntries(key);
+  const entry = entries[0];
+  if (!entry) return null;
+  if (entry.val.type !== "contractData") throw new Error("unexpected ledger entry");
+  return scValToNative(entry.val.contractData.val);
 }
 
 /** A closed Stellar ledger is final, and RPC serves only closed ledgers. */
@@ -49,11 +75,8 @@ export function stellarBurns(url: string, passphrase: string, rail: string): Rea
       if (network.passphrase !== passphrase) throw new Error("Stellar RPC serves another network");
       checked = true;
     }
-    const { entries } = await server.getLedgerEntries(burnedKey(rail, nonce));
-    const entry = entries[0];
-    if (!entry) return null;
-    if (entry.val.type !== "contractData") throw new Error("unexpected ledger entry");
-    return `0x${Buffer.from(scValToNative(entry.val.contractData.val) as Uint8Array).toString("hex")}`;
+    const message = await readRail(server, railKey(rail, "Burned", nativeToScVal(nonce, { type: "u64" })));
+    return message === null ? null : `0x${Buffer.from(message as Uint8Array).toString("hex")}`;
   };
 }
 

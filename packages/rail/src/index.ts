@@ -5,3 +5,5 @@ export * from "./chains.ts";
 export * from "./signer.ts";
 export * from "./collect.ts";
 export * from "./submit.ts";
+export * from "./watch.ts";
+export * from "./view.ts";
