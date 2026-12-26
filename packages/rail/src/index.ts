@@ -7,3 +7,5 @@ export * from "./collect.ts";
 export * from "./submit.ts";
 export * from "./watch.ts";
 export * from "./view.ts";
+export * from "./desk.ts";
+export * from "./desk-http.ts";

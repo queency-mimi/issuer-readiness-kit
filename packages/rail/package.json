@@ -17,7 +17,8 @@
     "transfer": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/transfer.ts",
     "attack": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/attack.ts",
     "watch": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/watch.ts",
-    "drill": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/drill.ts"
+    "drill": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/drill.ts",
+    "demo": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/demo.ts"
   },
   "dependencies": {
     "@sik/demo-token": "workspace:*",

@@ -101,3 +101,11 @@ export function signers(d: Deployment): Signer[] {
 }
 
 export const evmAddress = (key: Hex): Address => privateKeyToAccount(key).address;
+
+/** Whether the local keys are the ones this deployment trusts. Never creates any. The record lists signers by address. */
+export function hasKeys(d: Record_): boolean {
+  if (!existsSync(KEYS_PATH)) return false;
+  const { signer1, signer2, signer3 } = keys().evm;
+  const mine = [signer1, signer2, signer3].map((k) => evmAddress(k).toLowerCase()).sort();
+  return mine.join() === d.signers.map((s) => s.toLowerCase()).sort().join();
+}
