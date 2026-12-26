@@ -27,7 +27,7 @@ It makes a key on your machine, starts listening on `127.0.0.1:7104`, and writes
 | `SIGNER_DIR` | `.cache/rail/operator` | Where the key and the card are kept |
 | `PORT`, `HOST` | `7104`, `127.0.0.1` | Where it listens |
 
-Signers that share providers can be fooled together, so your own providers matter as much as your own key.
+Signers that share providers can be fooled together, so your own providers matter as much as your own key. If all three signers keep the defaults, one slow provider also delays every transfer.
 
 ## What your signer accepts
 

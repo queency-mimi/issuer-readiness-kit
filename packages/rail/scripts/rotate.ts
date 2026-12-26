@@ -43,9 +43,9 @@ async function check(cards: SignerCard[]): Promise<void> {
   if (new Set(cards.map((c) => c.address.toLowerCase())).size !== cards.length) throw new Error("the same signer twice");
   const next = await evmClient.readContract({ ...evmRail, functionName: "nextNonce" });
   if (next === 0n) throw new Error("make one transfer in each direction first, so the signers have something to be checked against");
+  for (const c of cards) await checkCard(c, d);
+  await Promise.all(cards.map((c) => rehearse(httpSigner(c.url), c.address, d, { stellar: 0n, evm: 0n })));
   for (const c of cards) {
-    await checkCard(c, d);
-    await rehearse(httpSigner(c.url), c.address, d, { stellar: 0n, evm: 0n });
     console.log(`ok      ${c.address} run by ${c.operator} at ${c.url}`);
   }
   const { alone, most } = control(cards, current.threshold);

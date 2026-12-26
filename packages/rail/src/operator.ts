@@ -34,11 +34,19 @@ export async function checkCard(c: SignerCard, d: Deployment): Promise<void> {
   if (by.toLowerCase() !== c.address.toLowerCase()) throw new Error(`${c.operator}: the proof was not made by ${c.address} for this rail`);
 }
 
-/** Asks a signer about a burn that really happened on each chain and checks the answer completely. */
-export async function rehearse(ask: Ask, address: Address, d: Deployment, burns: Record<Side, bigint>): Promise<void> {
+/**
+ * Asks a signer about a burn that really happened on each chain and checks the answer completely. No answer is asked
+ * for again, as in a real transfer, because public providers are slow at times. A wrong answer fails at once.
+ */
+export async function rehearse(ask: Ask, address: Address, d: Deployment, burns: Record<Side, bigint>, tries = 6, waitMs = 1_000): Promise<void> {
   for (const side of ["stellar", "evm"] as const) {
-    const a = await ask(side, burns[side]);
-    if (!a) throw new Error(`${address} cannot see ${side} burn ${burns[side]}, which is final`);
+    let a: Awaited<ReturnType<Ask>> = null;
+    let why = "it says the burn is not there";
+    for (let i = 0; i < tries && !a; i++) {
+      if (i > 0) await new Promise((r) => setTimeout(r, waitMs));
+      a = await ask(side, burns[side]).catch((e: Error) => ((why = e.message), null));
+    }
+    if (!a) throw new Error(`${address} gave no answer about ${side} burn ${burns[side]}, which is final: ${why}`);
     checkMessage(d, side, burns[side], a.message);
     const by = await recoverAddress({ hash: digest(a.message), signature: a.signature });
     if (by.toLowerCase() !== address.toLowerCase()) throw new Error(`the signer at this URL is ${by}, not ${address}`);

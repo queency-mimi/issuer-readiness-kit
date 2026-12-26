@@ -35,8 +35,21 @@ test("a rehearsal passes only for the signer that was named, with sight of both 
   const burns = { stellar: 0n, evm: 0n };
   await rehearse(good.attest, good.address, D, burns);
   await assert.rejects(rehearse(good.attest, privateKeyToAddress(key(2)), D, burns), /not/);
-  await assert.rejects(rehearse(async (side, n) => (side === "evm" ? null : good.attest(side, n)), good.address, D, burns), /cannot see evm/);
+  await assert.rejects(rehearse(async (side, n) => (side === "evm" ? null : good.attest(side, n)), good.address, D, burns, 2, 1), /no answer about evm/);
   await assert.rejects(rehearse((side) => good.attest(side, 1n), good.address, D, burns), /another burn/);
+});
+
+test("a rehearsal asks again when there is no answer, but never after a wrong one", async () => {
+  const good = makeSigner({ key: key(1), deployment: D, sources: { stellar: [reads("stellar")], evm: [reads("evm")] } });
+  let asked = 0;
+  await rehearse(async (side, n) => {
+    if (++asked % 2) throw new Error("a source did not answer");
+    return good.attest(side, n);
+  }, good.address, D, { stellar: 0n, evm: 0n }, 2, 1);
+  assert.equal(asked, 4);
+  asked = 0;
+  await assert.rejects(rehearse((side) => (asked++, good.attest(side, 1n)), good.address, D, { stellar: 0n, evm: 0n }, 5, 1), /another burn/);
+  assert.equal(asked, 1);
 });
 
 test("one operator under several spellings is still one operator", () => {
