@@ -12,18 +12,20 @@ A USDT0 transfer from Stellar to Monad took its sender about 30 minutes, because
 
 Every transfer in [`fixtures/rail/transfers.testnet.json`](../../fixtures/rail/transfers.testnet.json), from submitting the burn to seeing the mint, with everything on one laptop on 26 December 2026:
 
-| Direction | Transfers | Seconds |
-|---|---|---|
-| Stellar to Monad | 8 | 6.3 to 8.5, and one of 17.4 |
-| Monad to Stellar | 6 | 5.3 to 11.8, and one of 18.8 |
+| Direction | Transfers | Seconds to arrive | Confirmed by Stellar's validators |
+|---|---|---|---|
+| Stellar to Monad | 7 | 3.5 to 5.7, and two of 12.7 and 13.7 | after 38 to 334 s |
+| Stellar to Monad, signers switched off | 1 | 104 | the same moment |
+| Monad to Stellar | 4 | 5.3 to 7.1 | no, signers only |
 
-The 17.4 s transfer ran while the laptop was overloaded and two signers' lookups timed out. The 18.8 s transfer waited for a signer whose request hung; signers are now polled independently, with a regression test. The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
+In the 12.7 s transfer a Stellar provider did not answer the signers within three seconds. How long the confirmation takes depends on when the validators next publish, about every five minutes. The 14 transfers of the bridge before this, up to 18.8 s, are in [`transfers.v1.json`](../../fixtures/rail/transfers.v1.json). The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
 
 ## How it works
 
 1. **Burn.** The holder calls `burn` on the source chain. The contract stores the full message under the next number.
 2. **Approve.** Three signers are asked "did burn N happen?", never "sign this". Each looks it up itself, in final state only, checks every field against what it was configured with, and signs. Two signatures are enough.
 3. **Mint.** Anyone can deliver the message and signatures. The destination checks the signers, source contract, token, destination and cap, records the number, and mints. A number mints once.
+4. **Confirm, Stellar to Monad only.** Minutes later the Monad contract checks the signatures of Stellar's own validators over the same burn. Until then the amount counts against the cap. See [`PROOF.md`](PROOF.md).
 
 | Part | Where |
 |---|---|
@@ -44,18 +46,19 @@ The message is 290 bytes, fixed width, hashed with keccak256. Rust, Solidity and
 | A copycat contract on the other chain | Refused: only the linked contract is accepted, and the link cannot be changed |
 | One false Stellar data provider | No signature: every signer needs two providers to agree |
 | One false Monad data provider | One signer fooled, which is below the threshold |
-| Two stolen signer keys | **Works, up to the cap (10,000 tokens per hour), until the watcher pauses both chains** |
+| Two stolen signer keys | **Works, up to the cap (10,000 tokens on Monad in total, not per hour), until the watcher pauses both chains** |
 
 The first three, and stolen keys returning more to Stellar than ever left it, are simulated against the live Stellar contract by `pnpm --filter @sik/rail run attack`. The same rules are covered by unit tests on the EVM contract, but the attack script has not been run against the live one.
 
-The last row was tried for real, on a throwaway testnet deployment, with our own signer keys: [`fixtures/rail/drill.testnet.json`](../../fixtures/rail/drill.testnet.json). 500 unbacked tokens were minted at 0.6 s, the watcher raised the alarm at 6.6 s, Monad was paused at 9.3 s and Stellar at 13.8 s. One run, not a guarantee.
+The last row was tried for real, on a throwaway testnet deployment of the earlier contracts, with our own signer keys: [`fixtures/rail/drill.testnet.json`](../../fixtures/rail/drill.testnet.json). 500 unbacked tokens were minted at 0.6 s, the watcher raised the alarm at 6.6 s, Monad was paused at 9.3 s and Stellar at 13.8 s. One run, not a guarantee.
 
 ## What is still weak
 
 - One operator runs all three signers, the relayer and the watcher, on one machine. Separate keys do not help if that machine is taken. A real deployment needs independent operators. The software for that is ready, [`OPERATOR.md`](OPERATOR.md), and the change of signers was rehearsed on a local copy, but nobody outside runs one yet.
 - One person also holds the owner key, which can replace the signers after an hour's wait.
-- The Monad contract has no limit tied to what left Stellar; only the hourly cap and the watcher protect it. The Stellar contract has both.
-- Signers trust RPC providers. They do not check Stellar validator signatures or Monad consensus themselves. A newer testnet copy does check Stellar's validators on Monad, see [`PROOF.md`](PROOF.md); the demo page does not use it yet.
+- The Monad contract cannot see what left Stellar at the moment it mints. Until the validators confirm, only the cap and the watcher protect it. The Stellar contract has a limit of its own: it never releases more than left.
+- Signers trust RPC providers. From Stellar to Monad, the validators' signatures check them afterwards. From Monad to Stellar, nothing does.
+- The Stellar Development Foundation runs all three testnet validators.
 - If either Stellar provider is down, transfers from Stellar stop.
 - No external audit.
 
@@ -68,7 +71,7 @@ pnpm install
 pnpm demo        # http://127.0.0.1:7100
 ```
 
-With the deployment's keys in `.cache/rail/`, this starts the signers, the watcher and the page, and the page can send. Without them it shows the recorded transfers and reads both supplies live, and sending is off. The keys are never in the repository.
+With the deployment's keys in `.cache/rail/`, this starts the signers, the watcher, the prover and the page, and the page can send. Without them it shows the recorded transfers and reads both supplies live, and sending is off. The keys are never in the repository.
 
 To run your own deployment, with Foundry, the Stellar CLI and some Monad testnet MON:
 

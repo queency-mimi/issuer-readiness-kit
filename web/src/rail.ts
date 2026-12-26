@@ -37,13 +37,15 @@ export interface Supply {
   left: bigint;
   /** Exists on Monad. */
   there: bigint;
+  /** Minted on the signers' word and not yet confirmed by Stellar's validators. */
+  unproven: bigint;
 }
 
 export const STELLAR_RPC = "https://soroban-testnet.stellar.org";
 export const MONAD_RPC = "https://testnet-rpc.monad.xyz";
 
 /** Monad is read first: a transfer that lands between the two reads can then only look like one still on its way. */
-export async function readSupply(d: { stellarRail: string; evmToken: string; evmChainId: number }, fetchImpl: typeof fetch = fetch): Promise<Supply> {
+export async function readSupply(d: { stellarRail: string; evmToken: string; evmRail: string; evmChainId: number }, fetchImpl: typeof fetch = fetch): Promise<Supply> {
   const { Address, scValToNative, xdr } = await import("@stellar/stellar-sdk");
   const call = async <T>(url: string, method: string, params: unknown): Promise<T> => {
     const r = await fetchImpl(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(10_000) });
@@ -52,6 +54,7 @@ export async function readSupply(d: { stellarRail: string; evmToken: string; evm
     return body.result;
   };
   const there = BigInt(await call<string>(MONAD_RPC, "eth_call", [{ to: d.evmToken, data: "0x18160ddd" }, "latest"])); // totalSupply()
+  const unproven = BigInt(await call<string>(MONAD_RPC, "eth_call", [{ to: d.evmRail, data: "0x635182a7" }, "latest"])); // unproven()
   const network = new Uint8Array(32);
   new DataView(network.buffer).setUint32(28, d.evmChainId);
   const key = xdr.LedgerKey.contractData(
@@ -66,7 +69,7 @@ export async function readSupply(d: { stellarRail: string; evmToken: string; evm
   if (!entry) throw new Error("the bridge record was not found on Stellar testnet");
   const data = xdr.LedgerEntryData.fromXdr(entry.xdr, "base64");
   if (data.type !== "contractData") throw new Error("unexpected ledger entry");
-  return { left: scValToNative(data.contractData.val) as bigint, there };
+  return { left: scValToNative(data.contractData.val) as bigint, there, unproven };
 }
 
 export const tokens = (units: bigint): string => (Number(units) / 1e7).toLocaleString("en-US", { maximumFractionDigits: 7 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The whole demo in one process: the signers whose keys are here, the watcher, and the web page with its transfer button.
+// The whole demo in one process: the signers whose keys are here, the watcher, the prover, and the web page with its transfer button.
 // Without the deployment's keys it still serves the page, which then shows the recorded evidence only.
 import { appendFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,7 @@ import { deskServer, makeDesk, RAIL_ABI, serve, type Desk } from "../src/index.t
 import { evmClient, hasKeys, localSigners, record } from "./env.ts";
 import { guard } from "./guard.ts";
 import { move } from "./move.ts";
+import { makeProver } from "./prover.ts";
 
 const DIST = fileURLToPath(new URL("../../../web/dist", import.meta.url));
 const DONE = fileURLToPath(new URL("../../../.cache/rail/demo-transfers.jsonl", import.meta.url));
@@ -18,7 +19,7 @@ if (!existsSync(`${DIST}/index.html`)) throw new Error("build the page first: pn
 let desk: Desk | null = null;
 const d = record();
 if (hasKeys(d)) {
-  const open = makeDesk({ move, amount: "5", perHour: 60, log, onDone: (t) => appendFileSync(DONE, `${JSON.stringify({ at: new Date().toISOString(), ...t })}\n`) });
+  const open = makeDesk({ move, amount: "5", perHour: 12, log, onDone: (t) => appendFileSync(DONE, `${JSON.stringify({ at: new Date().toISOString(), ...t })}\n`) });
   desk = open;
   for (const { signer, port } of localSigners(d)) serve(signer, port, (l) => log(`[signer ${port - 7100}] ${l}`));
   if (await evmClient.readContract({ address: d.evm.rail, abi: RAIL_ABI, functionName: "paused" })) open.pause("The bridge is paused.");
@@ -28,6 +29,14 @@ if (hasKeys(d)) {
       log(`[watcher] stopped: ${e.message}`);
       open.pause("The watcher is not running, so transfers are off.");
     },
+  );
+  void makeProver().run(
+    (b, p) => {
+      log(`[prover] burn ${b.nonce} confirmed by Stellar's validators${p.minted ? ", and minted without the signers" : ""} ${p.tx}`);
+      open.proven(b.hash, p.tx);
+      appendFileSync(DONE, `${JSON.stringify({ at: new Date().toISOString(), burn: b.hash, proof: p.tx, secondsAfterBurn: Math.round(Date.now() / 1000 - b.at), gas: String(p.gas), mintedByProof: p.minted })}\n`);
+    },
+    (l) => log(`[prover] ${l}`),
   );
 } else {
   log("no keys for this deployment here: showing recorded evidence, sending is off");

@@ -12,20 +12,19 @@ Open-source tooling for issuers of tokenized assets on Stellar, in two parts: a 
 
 ## The bridge
 
-![A transfer from Monad to Stellar that arrived in 5.3 seconds](docs/media/bridge.png)
+![A transfer from Stellar to Monad that arrived in 5.7 seconds and was then confirmed by Stellar's validators](docs/media/bridge.png)
 
 ```sh
 pnpm install
 pnpm demo        # http://127.0.0.1:7100
 ```
 
-- **Fast.** Usually 6 to 9 s from Stellar to Monad and 5 to 12 s back. Over 14 recorded testnet transfers, two were slower: 17.4 s and 18.8 s.
+- **Fast.** Of 11 recorded testnet transfers approved by the signers, nine took 3.5 to 7.1 s. The other two took 12.7 s and 13.7 s.
 - **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
-- **Stops itself.** We robbed a throwaway copy with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
+- **Checked by Stellar's own validators.** Within minutes of a transfer from Stellar, the Monad contract checks their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
+- **Stops itself.** We robbed a throwaway copy of the earlier contracts with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
 
-Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CDYM5N4GVY6AVCVIFRTHDDZ7JVPWB6KMOX64FFMRMJIEVZMEMOT367RT) · [Monad testnet](https://testnet.monadscan.com/address/0x247cb7e567cdb938eebc520c416fbce4904c8450) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
-
-**Newest part:** on a separate testnet copy, Monad checks the signatures of Stellar's own validators, so a burn can arrive [with every signer switched off](docs/rail/PROOF.md). Stellar to Monad only.
+Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC3RB2KFURZW3JCLQFHX37NJOQJHTRMUE4EIY5HKBULABGY4OK7VBBEO) · [Monad testnet](https://testnet.monadscan.com/address/0xe4e5635713646a41a75bbaae7d82fa6693ab15b8) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
 
 **What is not real yet:** test tokens on test networks, one person running all three signers on one machine ([you can run one](docs/rail/OPERATOR.md)), and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
 

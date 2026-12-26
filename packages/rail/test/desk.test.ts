@@ -50,6 +50,20 @@ test("one transfer at a time, a limit per hour, and nothing while paused", async
   assert.equal(desk.status().closed, "The bridge is paused.");
 });
 
+test("the validators' confirmation joins its own transfer, once, without moving the clock", async () => {
+  let time = 0;
+  const desk = makeDesk({ amount: "5", perHour: 9, now: () => time, move: good });
+  desk.start("to-evm");
+  await tick();
+  time = 200_000;
+  desk.proven("another burn", "cc");
+  desk.proven("aa", "cc");
+  desk.proven("aa", "dd");
+  const t = desk.get(1)!;
+  assert.deepEqual(t.steps.filter((s) => s.name === "proven"), [{ name: "proven", hash: "cc", ms: 200_000 }]);
+  assert.equal(t.ms, 0);
+});
+
 test("a failure keeps provider details in the log, and says when a burn is still waiting", async () => {
   const lines: string[] = [];
   const desk = makeDesk({ amount: "5", perHour: 9, log: (l) => lines.push(l), move: async (_d, _a, started, step) => {

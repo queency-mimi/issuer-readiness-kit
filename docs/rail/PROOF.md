@@ -2,7 +2,7 @@
 
 The signers are fast, but you have to trust them. This is the part that does not need them: the Monad contract checks the signatures of Stellar's own validators and decides for itself whether a burn happened.
 
-**Testnet only, unaudited, and one way: Stellar to Monad.** It runs on a separate testnet copy, [`deployment.proof.json`](../../fixtures/rail/deployment.proof.json). The public demo page still uses the earlier version.
+**Testnet only, unaudited, and one way: Stellar to Monad.** The demo page uses it: `pnpm demo` proves every burn on its own, and the page shows when each one is confirmed. The bridge before this is recorded in [`deployment.v1.json`](../../fixtures/rail/deployment.v1.json).
 
 ## Two lanes
 
@@ -18,9 +18,9 @@ Every fast transfer is meant to be proven afterwards. What that changes:
 - **Signers that disappear** cannot trap anyone's tokens. The burn can be proven and minted without them.
 - **Signers that lie** are caught by the contract. If a proof contradicts what they approved, it pauses itself.
 
-If nobody submits proofs, the fast lane stops once the cap is used. Anyone can submit them, and a false one is refused.
+If nobody submits proofs, the fast lane stops once the cap is used. Anyone can submit them, and a false one is refused. The demo's prover has a key that only pays gas. It gives the signers a minute before it mints in their place.
 
-Tried on 26 December 2026, both in [`proofs.testnet.json`](../../fixtures/rail/proofs.testnet.json): 20 tokens arrived through the signers and were proven 120 seconds after the burn. Then all signers were switched off, and 30 tokens were minted by proof alone, 104 seconds after the burn. Each proof was about 55 KB and cost about 1.8 million gas.
+Tried on 26 December 2026, both in [`proofs.testnet.json`](../../fixtures/rail/proofs.testnet.json): 20 tokens arrived through the signers and were proven 120 seconds after the burn. Then all signers were switched off, and 30 tokens were minted by proof alone, 104 seconds after the burn. Each proof was about 55 KB and cost about 1.8 million gas. The demo's own prover then confirmed six more transfers without help, 38 to 334 seconds after their burns.
 
 ## What the contract checks
 
@@ -51,7 +51,6 @@ This is not the first light client of Stellar. [Externalize](https://github.com/
 ## Try it
 
 ```sh
-export RAIL_PROFILE=proof
 pnpm --filter @sik/rail run signers                 # in another terminal, for the fast lane
 pnpm --filter @sik/rail run transfer to-evm 20
 pnpm --filter @sik/rail run prove HASH_OF_THE_BURN   # needs no signer

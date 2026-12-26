@@ -70,7 +70,7 @@ describe("routes", () => {
 
 describe("bridge", () => {
   const rail = JSON.parse(readFileSync(new URL("../../fixtures/rail/deployment.testnet.json", import.meta.url), "utf8"));
-  const d = { stellarRail: rail.stellar.rail, evmToken: rail.evm.token, evmChainId: rail.evm.chainId };
+  const d = { stellarRail: rail.stellar.rail, evmToken: rail.evm.token, evmRail: rail.evm.rail, evmChainId: rail.evm.chainId };
 
   it("reads both supplies with read-only calls, Monad first", async () => {
     const seen: string[] = [];
@@ -82,12 +82,12 @@ describe("bridge", () => {
       return xdr.LedgerEntryData.contractData(new xdr.ContractDataEntry({ ext: xdr.ExtensionPoint.v0(), contract, key: k.contractData.key, durability, val })).toXdr("base64");
     };
     const fake = (async (_url: string, init: RequestInit) => {
-      const body = JSON.parse(String(init.body)) as { method: string; params: { keys: string[] } };
+      const body = JSON.parse(String(init.body)) as { method: string; params: { keys: string[] } & { to: string }[] };
       seen.push(body.method);
-      return new Response(JSON.stringify({ result: body.method === "eth_call" ? "0xa0eebb00" : { entries: [{ xdr: entry(body.params.keys[0]!) }] } }));
+      return new Response(JSON.stringify({ result: body.method === "eth_call" ? (body.params[0]!.to === rail.evm.rail ? "0x2faf080" : "0xa0eebb00") : { entries: [{ xdr: entry(body.params.keys[0]!) }] } }));
     }) as typeof fetch;
-    assert.deepEqual(await readSupply(d, fake), { left: 2_700_000_000n, there: 2_700_000_000n });
-    assert.deepEqual(seen, ["eth_call", "getLedgerEntries"]);
+    assert.deepEqual(await readSupply(d, fake), { left: 2_700_000_000n, there: 2_700_000_000n, unproven: 50_000_000n });
+    assert.deepEqual(seen, ["eth_call", "eth_call", "getLedgerEntries"]);
   });
 
   it("treats a static host's HTML answer as no demo server", async () => {

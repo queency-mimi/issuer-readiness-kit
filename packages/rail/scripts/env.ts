@@ -3,7 +3,7 @@
 // RAIL_PROFILE picks the deployment:
 //   testnet (default)  the public demo, Stellar testnet and Monad testnet
 //   drill              a throwaway copy on the same networks, where the theft drill runs
-//   proof              the version whose Monad side also checks Stellar's validators, on the same networks
+//   v1                 the demo before its Monad side checked Stellar's validators, kept for its records
 //   local              Stellar testnet with a local anvil node in place of Monad
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -16,7 +16,7 @@ import { evmBurns, makeSigner, stellarBurns, type Deployment, type Signer, type 
 
 const path = (p: string): string => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 export const PROFILE = process.env.RAIL_PROFILE ?? "testnet";
-if (!["testnet", "drill", "proof", "local"].includes(PROFILE)) throw new Error(`unknown RAIL_PROFILE ${PROFILE}`);
+if (!["testnet", "drill", "v1", "local"].includes(PROFILE)) throw new Error(`unknown RAIL_PROFILE ${PROFILE}`);
 export const LOCAL = PROFILE === "local";
 const KEYS_PATH = path(PROFILE === "testnet" ? ".cache/rail/keys.json" : `.cache/rail/keys.${PROFILE}.json`);
 export const RECORD_PATH = path(LOCAL ? ".cache/rail/deployment.local.json" : `fixtures/rail/deployment.${PROFILE}.json`);
@@ -27,7 +27,7 @@ export const SIGNERS_PATH = path(LOCAL ? ".cache/rail/signers.local.json" : `fix
 const FIRST_PORT = 7101;
 
 export const STELLAR_ROLES = ["issuer", "owner", "guardian", "relayer", "alice"] as const;
-export const EVM_ROLES = ["deployer", "guardian", "alice", "signer1", "signer2", "signer3"] as const;
+export const EVM_ROLES = ["deployer", "guardian", "alice", "signer1", "signer2", "signer3", "prover"] as const;
 export interface Keys {
   stellar: Record<(typeof STELLAR_ROLES)[number], string>;
   evm: Record<(typeof EVM_ROLES)[number], Hex>;
@@ -43,7 +43,14 @@ export function keys(): Keys {
     mkdirSync(dirname(KEYS_PATH), { recursive: true, mode: 0o700 });
     writeFileSync(KEYS_PATH, `${JSON.stringify(fresh, null, 2)}\n`, { mode: 0o600 });
   }
-  return JSON.parse(readFileSync(KEYS_PATH, "utf8"));
+  const all = JSON.parse(readFileSync(KEYS_PATH, "utf8")) as Keys;
+  // Key files from before a role existed get that role's key now.
+  const missing = EVM_ROLES.filter((r) => !all.evm[r]);
+  if (missing.length) {
+    for (const r of missing) all.evm[r] = generatePrivateKey();
+    writeFileSync(KEYS_PATH, `${JSON.stringify(all, null, 2)}\n`, { mode: 0o600 });
+  }
+  return all;
 }
 
 /** Every deployment issues a new asset: the previous one has already given its mint right to the previous rail. */

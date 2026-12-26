@@ -5,7 +5,7 @@
 
 export const DIRECTIONS = ["to-evm", "to-stellar"] as const;
 export type Direction = (typeof DIRECTIONS)[number];
-export type StepName = "burned" | "approved" | "arrived" | "final";
+export type StepName = "burned" | "approved" | "arrived" | "final" | "proven";
 
 export interface StepInfo {
   name: StepName;
@@ -78,6 +78,12 @@ export function makeDesk({ move, amount, perHour, now = Date.now, log = () => {}
     get: (id: number): Transfer | null => {
       const e = all[id - 1];
       return e ? view(e) : null;
+    },
+    /** Stellar's validators confirmed a burn, minutes after its tokens arrived. */
+    proven(burn: string, hash: string) {
+      const e = all.find((x) => x.transfer.steps.some((s) => s.name === "burned" && s.hash === burn));
+      if (!e || e.submitted === null || e.transfer.steps.some((s) => s.name === "proven")) return;
+      e.transfer.steps.push({ name: "proven", hash, ms: now() - e.submitted });
     },
     /** The new transfer, or why it did not start. */
     start(direction: Direction): Transfer | string {

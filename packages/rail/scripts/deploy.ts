@@ -50,7 +50,7 @@ const mined = async (purpose: string, hash: Hex) => {
 };
 
 // First, while the deployer has nothing else in flight: Monad limits how far a small balance may drop then.
-for (const [who, amount] of [["alice", "0.5"], ["guardian", "0.3"]] as const) {
+for (const [who, amount] of [["alice", "0.5"], ["guardian", "0.3"], ["prover", "1"]] as const) {
   const to = evmAddress(k.evm[who]);
   if ((await evmClient.getBalance({ address: to })) < parseEther(amount) / 2n) {
     await mined(`gas money for ${who}`, await deployer.sendTransaction({ to, value: parseEther(amount) }));
