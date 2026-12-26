@@ -1,0 +1,25 @@
+{
+  "name": "@sik/rail",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Burn-and-mint rail between Stellar and an EVM chain: message format, signers and relayer. Testnet only, unaudited (gates G-VALUE, G-CRYPTO).",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "vectors": "node scripts/vectors.ts",
+    "keys": "node scripts/keys.ts",
+    "deploy": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/deploy.ts",
+    "signers": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/signers.ts",
+    "transfer": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/transfer.ts",
+    "attack": "node --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=10000 scripts/attack.ts"
+  },
+  "dependencies": {
+    "@sik/demo-token": "workspace:*",
+    "@stellar/stellar-sdk": "17.4.0",
+    "viem": "2.58.15"
+  }
+}
