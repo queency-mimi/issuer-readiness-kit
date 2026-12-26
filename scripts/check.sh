@@ -26,11 +26,21 @@ else
   EXTRAS_ONLY=1 bash scripts/token-invariants/check.sh
 fi
 
-for ws in fork-test contracts/rwa-demo; do
+for ws in fork-test contracts/rwa-demo contracts/rail; do
   if [ -f "$ws/Cargo.toml" ]; then
     echo "== Rust ($ws, separate workspace)"
     (cd "$ws" && cargo test --workspace)
   fi
 done
+
+echo "== Solidity (contracts/rail-evm)"
+if command -v forge >/dev/null; then
+  (cd contracts/rail-evm && forge test)
+elif [ -n "${CI:-}" ]; then
+  echo "forge is missing" >&2
+  exit 1
+else
+  echo "forge is not installed, skipped (https://getfoundry.sh)"
+fi
 
 echo "== all checks passed"
