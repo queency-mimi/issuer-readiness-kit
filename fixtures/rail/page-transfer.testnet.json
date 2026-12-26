@@ -1,37 +1,42 @@
 {
   "schema": "irk.rail-page-transfer/1",
-  "note": "The first transfer sent from the web page, as the demo server reported it. preparingMs was measured in the page. The demo film replays it at its real speed.",
-  "at": "2026-12-26T15:07:13.018Z",
+  "note": "The tenth transfer sent on this deployment's web page, as the demo server reported it. The time of the proven step is worked out from the server's log. preparingMs was not recorded for this one; the value is from the first transfer ever sent from the page. The demo film replays it at its real speed and skips the wait before the proven step.",
+  "at": "2026-12-26T17:39:43.074Z",
   "preparingMs": 757,
   "transfer": {
-    "id": 1,
+    "id": 10,
     "direction": "to-evm",
     "amount": "5",
     "state": "done",
-    "ms": 6902,
+    "ms": 5730,
     "steps": [
       {
         "name": "burned",
-        "hash": "ab0cb3180a831073b94298c0d5a16e8698f17e46bf43f6fb6e522ca5a4173853",
-        "nonce": "5",
-        "ms": 5417
+        "hash": "b4666e96e440900e52a4d4bfd3b62d4847db566ecb753d67c61dd5046f61ce9b",
+        "nonce": "7",
+        "ms": 4002
       },
       {
         "name": "approved",
         "signers": [
-          "0x0b2715073ce58d23cd26139efcfaf8a752cee54a",
-          "0xabf1a0440e134b717298ff6dc44a5ab51871e1a3"
+          "0x373a367591e33d2343ef97f98e028c20e6b8feb1",
+          "0xdc4bafd60155a1a0be338aca8b947f6f2ab46a6a"
         ],
-        "ms": 6217
+        "ms": 4543
       },
       {
         "name": "arrived",
-        "hash": "0x4bf88c6222f2f8164836224efacef7cd8c31da2f6d0220bad09782f7e2611cad",
-        "ms": 6902
+        "hash": "0x324e246b0e3208125871ede47f710e7a8a781a4ad5fb03ea0e49abeeb98f44ab",
+        "ms": 5730
       },
       {
         "name": "final",
-        "ms": 7518
+        "ms": 5916
+      },
+      {
+        "name": "proven",
+        "hash": "0xb7c2bfb7f40b8fa5888b0da87c74a350fc1d837c368572b93e6a750a843d3265",
+        "ms": 100117
       }
     ]
   }

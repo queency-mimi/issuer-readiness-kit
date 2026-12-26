@@ -3,7 +3,7 @@
 //   pnpm web:build && node scripts/rail/film.mjs OUT_DIR    writes film.mp4 (silent) and beats.json
 //   python3 scripts/rail/film-sound.py OUT_DIR              adds the sound effects: film-sound.mp4
 // The transfer on screen is a REPLAY of a real one (fixtures/rail/page-transfer.testnet.json) with its recorded step
-// times, amounts and hashes. It is not a live screen recording. The supply numbers are read from both chains while
+// times, amounts and hashes; the wait for the validators is skipped, and the film says so. It is not a live screen recording. The supply numbers are read from both chains while
 // rendering. The captions, cards, pointer and row highlights are drawn over the page; the page is not changed.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -78,6 +78,7 @@ function clock(replay) {
   let now = 0;
   let id = 0;
   let clicked = null;
+  let skipped = 0;
   let changed = true;
   const timers = new Map();
   let frames = [];
@@ -90,10 +91,10 @@ function clock(replay) {
   window.requestAnimationFrame = (fn) => (frames.push(fn), frames.length);
   const json = (body, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }));
   const transfer = () => {
-    const ms = now - clicked - replay.preparingMs;
+    const ms = now - clicked - replay.preparingMs + skipped;
     const steps = replay.transfer.steps.filter((s) => s.ms <= ms);
     const arrived = steps.find((s) => s.name === "arrived");
-    const done = steps.length === replay.transfer.steps.length;
+    const done = steps.some((s) => s.name === "final");
     return { ...replay.transfer, state: done ? "done" : "running", ms: arrived ? arrived.ms : ms < 0 ? null : ms, steps };
   };
   window.fetch = (url, init) => {
@@ -145,7 +146,7 @@ function clock(replay) {
       await new Promise((r) => nativeTimeout(r, 16));
     }
   })();
-  window.__clock = { advance, async freeze() { live = false; await new Promise((r) => nativeTimeout(r, 200)); } };
+  window.__clock = { advance, skipTo: (ms) => (skipped += ms - (now - clicked - replay.preparingMs + skipped)), async freeze() { live = false; await new Promise((r) => nativeTimeout(r, 200)); } };
 }
 
 const beats = [];
@@ -233,6 +234,22 @@ function overlay() {
     hidePointer() {
       dot.style.opacity = 0;
     },
+    /** Dims every step of the transfer but the last; null brings them back. */
+    lastStep(on) {
+      const steps = [...document.querySelectorAll('section[aria-label="Send a transfer"] ol > li')];
+      steps.forEach((li, n) => {
+        li.style.transition = "opacity .35s";
+        li.style.opacity = on === null || n === steps.length - 1 ? 1 : 0.25;
+      });
+    },
+    /** Brings one recorded transfer to the middle and dims the others. */
+    async record(note) {
+      const rows = [...document.querySelectorAll("main tbody tr")];
+      const r = rows.find((n) => n.textContent.includes(note));
+      rows.forEach((n) => ((n.style.transition = "opacity .35s"), (n.style.opacity = n === r ? 1 : 0.25)));
+      const box = r.getBoundingClientRect();
+      await window.__film.scroll(box.top + scrollY - 300);
+    },
     rows(i) {
       const ol = [...document.querySelectorAll("main h2")].find((n) => n.textContent.startsWith("What happens")).parentElement.querySelector("ol");
       [...ol.children].forEach((li, n) => {
@@ -247,7 +264,7 @@ const row = (label, value, w, note) => `<div data-step style="opacity:0;transiti
 const step = (html, css = "") => `<div data-step style="opacity:0;transition:opacity .4s;${css}">${html}</div>`;
 
 const TITLE = step("30 minutes", "font-size:104px;font-weight:650;letter-spacing:-0.045em;line-height:1") + step("That is how long my token took from Stellar to Monad.", "font-size:31px;color:var(--sik-ink-2);margin-top:18px") + step("So I built my own bridge.", "font-size:31px;font-weight:600;color:var(--sik-accent);margin-top:34px");
-const WEAK = step("Not finished yet", "font-size:54px;font-weight:650;letter-spacing:-0.035em") + step("Test tokens only.", "font-size:29px;margin-top:26px") + step("I run all three signers myself. Next: independent ones.", "font-size:29px;margin-top:12px") + step("Nobody outside has audited it.", "font-size:29px;margin-top:12px");
+const WEAK = step("Not finished yet", "font-size:54px;font-weight:650;letter-spacing:-0.035em") + step("Test tokens only.", "font-size:29px;margin-top:26px") + step("I run all three signers myself, and nobody outside has audited it.", "font-size:29px;margin-top:12px") + step("The validators only check Stellar to Monad, not the way back.", "font-size:29px;margin-top:12px") + step("Next: a ZK prover, to make their check affordable on the main network.", "font-size:29px;font-weight:600;color:var(--sik-accent);margin-top:26px");
 const END = step("Move your token between<br>Stellar and Monad in seconds", "font-size:58px;font-weight:650;letter-spacing:-0.04em;line-height:1.08") + step("Issuer Readiness Kit, open source", "font-size:27px;color:var(--sik-ink-2);margin-top:26px") + step("github.com/queency-mimi/issuer-readiness-kit", "font-size:27px;font-weight:600;color:var(--sik-accent);margin-top:10px");
 const card = (html) => film(`card(${JSON.stringify(html)})`);
 const supply = "/They match/.test(document.querySelector('main dl')?.innerText ?? '')";
@@ -293,7 +310,24 @@ try {
   const took = await page("document.querySelector('[role=timer]').firstChild.textContent");
   await run(1300);
   await say(`Created on Monad, ${took} seconds after it left Stellar`);
-  await run(3600);
+  await run(3200);
+  const proven = REPLAY.transfer.steps.find((s) => s.name === "proven").ms;
+  const later = `${Math.floor(Math.round(proven / 1000) / 60)} min ${Math.round(proven / 1000) % 60} s`;
+  await film("lastStep(true)");
+  await say(`Skipping ahead to ${later}`);
+  await run(1700);
+  await page(`window.__clock.skipTo(${proven})`);
+  // Part of the skipped wait: the page asks every five seconds, and none of that is filmed.
+  for (let i = 0; !(await page("/checked their signatures/.test(document.querySelector('section[aria-label=\"Send a transfer\"] ol').textContent)")); i++) {
+    if (i === 100) throw new Error("the page did not show the confirmation");
+    await page("window.__clock.advance(100)");
+  }
+  shot = null; // the page changed while nothing was filmed
+  beat("confirmed");
+  await say("Now Stellar's own validators confirm it");
+  await run(2700);
+  await say("Monad checks their signatures, not my word.");
+  await run(3500);
 
   await say("");
   await card(row("My USDT0 transfer", "30 minutes", 1, "Real money, on the route I used") + row("This bridge", `${took} seconds`, Math.max(Number(took) / 1800, 0.004), "Test tokens, on test networks"));
@@ -316,7 +350,7 @@ try {
   await say("Bridges get robbed. So I robbed mine.");
   await run(3000);
   await film("rows(0)"); beat("theft");
-  await say("On a spare copy, I used my own keys to make 500 fake tokens");
+  await say("On a spare copy of the first version, I used my own keys to make 500 fake tokens");
   await run(3700);
   await film("rows(1)"); beat("alarm");
   await say("The watcher saw tokens with nothing behind them");
@@ -325,10 +359,16 @@ try {
   await say("It stopped both chains in 13.8 seconds. Nobody touched it.");
   await run(4200);
 
+  await say("What if all my signers disappear?");
+  await film("record('Every signer was switched off')");
+  await run(2800); beat("confirmed");
+  await say("I switched them all off. Stellar's validators still got 30 tokens across.");
+  await run(4300);
+
   await say("");
   await card(WEAK);
   await run(450);
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     await film(`cardStep(${i})`); beat("line");
     await run(950);
   }

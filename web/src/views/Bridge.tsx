@@ -261,7 +261,7 @@ function Mover({ desk, onChange }: { desk: DeskStatus | null | undefined; onChan
             {direction === "to-evm" ? (
               <StepLine
                 n={4}
-                word="Stellar's own validators confirm it"
+                word="Stellar's validators confirm it"
                 detail={proven ? "Monad checked their signatures itself." : arrived ? "They publish their signatures every few minutes. Your tokens are already there." : "Monad checks their signatures, not our word."}
                 step={proven}
                 active={!!arrived && !proven}
