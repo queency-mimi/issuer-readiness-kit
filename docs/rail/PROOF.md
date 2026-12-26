@@ -35,7 +35,7 @@ validators' signatures -> transactions of ledger M -> header M-1 -> ... -> heade
 
 Results are read from the first byte, in order, and never searched. The sender of an ordinary path payment can choose bytes in Stellar's results that look like a contract call, so a verifier that searches can be fooled. There is a test for that.
 
-There is no ZK proof. For a few validators, checking the signatures directly is simpler, and there is no prover to trust or run.
+There is no ZK proof yet. For a few validators, checking the signatures directly is simpler, and there is no prover to trust or run.
 
 ## What you still trust
 
@@ -47,6 +47,13 @@ There is no ZK proof. For a few validators, checking the signatures directly is 
 A new Stellar protocol version stops the proof lane until a new verifier is deployed, because the record layouts may have changed.
 
 This is not the first light client of Stellar. [Externalize](https://github.com/Externalize-Labs/externalize) and [ipsa](https://github.com/lfdt-ibc/ibc/issues/1596) came earlier, and the ledger N+1 trap is described in Externalize's trust model.
+
+## What comes next
+
+Neither of these is built.
+
+- **A ZK prover, for mainnet.** Checking every signature directly is fine for three validators and costs more with each one added. A ZK proof would let Monad check one short proof instead. It would not be faster: the validators' signatures are still needed first, and making the proof takes time.
+- **Faster confirmation.** Most of the wait is for the validators' archives, which are published about every five minutes. Validators send the same signatures to each other as each ledger closes, so a prover running its own Stellar node might collect them within seconds. We have not tried it.
 
 ## Try it
 
