@@ -1,0 +1,14 @@
+{
+  "schema": "irk.rail-transfers/1",
+  "disclaimer": "Every transfer made on the deployment in deployment.testnet.json on 2026-12-26, in order, none left out. Seconds are from submitting the burn to seeing the mint, measured on one laptop with all three signers and the relayer on it.",
+  "transfers": [
+    { "direction": "stellar-to-monad", "nonce": 0, "amount": "250", "seconds": 8.5, "burn": "442968cfc3466fbaf08f1740952d52168321d4b60060ebed68381db2628d1252", "mint": "0xed1e448e78448cecf06ab4cf5a0ebff3d722ee36ece4870e2907d4ab59fb85e9" },
+    { "direction": "stellar-to-monad", "nonce": 1, "amount": "100", "seconds": 7.9, "burn": "d4b2337ef77d219e083f05124fa3ec430e622bfef7e8b1a2a3c263537c9833e3", "mint": "0x54b31bc8040574ce80d025794999fd22af8e9d5f5d5d248cabb27d6e7152dd6f" },
+    { "direction": "monad-to-stellar", "nonce": 0, "amount": "40", "seconds": 18.8, "note": "The relayer waited for a signer whose request hung. Fixed before the next transfer.", "burn": "0x416f9c7511971c657f3134b3db4ed3cba25bf472ab43c67cd11b1386e3f5e038", "mint": "e69be9b6950c2343d046f792548f5c226a6af59bdfed5edb5a38b885472610e0" },
+    { "direction": "monad-to-stellar", "nonce": 1, "amount": "20", "seconds": 10.5, "burn": "0x8b8e19e2d42f639276c56412a32a0858a6b9b1f51e378ef6e43da190f6a016ec", "mint": "6fba2a64cd1b3860c3772920e97ba9e0d344e792476c18d9eec9081069be2350" },
+    { "direction": "stellar-to-monad", "nonce": 2, "amount": "10", "seconds": 7.4, "burn": "f1953944478402f70a9003a7fdbf2d1dafb76bffe23d28deb6d7312c67008366", "mint": "0x1b224b9ea201b32cfb74569895706bfdf4a9c935bd9272a2990cf560d5cd2f11" },
+    { "direction": "monad-to-stellar", "nonce": 2, "amount": "20", "seconds": 8.8, "burn": "0x301944d84771dc4e17e63d0081c40573b5d96f9fa360fe203fb3b94a7a0b02bf", "mint": "9e0f8b9a9bc8f6197444869785c9fd43bc8208f8d5548c17963223d3a1ad2832" },
+    { "direction": "stellar-to-monad", "nonce": 3, "amount": "10", "seconds": 6.4, "burn": "d36654f1ed5b284cbb18c08119fc3522d8fbab0bda1fa9984a08b243f7ddad21", "mint": "0x4f696f0d61eec500d105753b78d28a7540f1ff3952113a535d28154853bcb435" },
+    { "direction": "monad-to-stellar", "nonce": 3, "amount": "20", "seconds": 6.3, "burn": "0x97ce9e6307761199b61cc846815599aafc7bfd148910f25f8c27686b0a1da15c", "mint": "81fa275fea40f36a88d98eb20a07232a1516cb0e1116cf4c72e6a0c6be83ed5c" }
+  ]
+}

@@ -33,38 +33,46 @@ export interface CollectOptions {
   pollMs?: number;
 }
 
+/** Each signer is polled on its own, so one that hangs never delays the ones that have already answered. */
 export async function collect(asks: readonly Ask[], source: Side, nonce: bigint, o: CollectOptions): Promise<Approved> {
   const known = new Set(o.signers.map((s) => s.toLowerCase()));
-  const deadline = Date.now() + (o.timeoutMs ?? 120_000);
   const votes = new Map<Hex, Map<string, Hex>>();
   const problems = new Map<number, string>();
-  const done = new Set<number>();
-  for (;;) {
-    await Promise.all(
-      asks.map(async (ask, i) => {
-        if (done.has(i)) return;
+  let open = true;
+
+  return new Promise<Approved>((resolve, reject) => {
+    const finish = (settle: () => void) => {
+      if (!open) return;
+      open = false;
+      clearTimeout(timer);
+      settle();
+    };
+    const timer = setTimeout(() => {
+      const why = [...problems.values()].join("; ") || "the burn is not final yet";
+      finish(() => reject(new Error(`not enough signatures for ${source} burn ${nonce}: ${why}`)));
+    }, o.timeoutMs ?? 120_000);
+
+    asks.forEach(async (ask, i) => {
+      while (open) {
         try {
           const a = await ask(source, nonce);
-          if (!a) return;
-          const signer = (await recoverAddress({ hash: digest(a.message), signature: a.signature })).toLowerCase();
-          if (!known.has(signer)) throw new Error(`signature by ${signer}, which is not a signer of this rail`);
-          votes.set(a.message, (votes.get(a.message) ?? new Map()).set(signer, a.signature));
-          done.add(i);
+          if (a) {
+            const signer = (await recoverAddress({ hash: digest(a.message), signature: a.signature })).toLowerCase();
+            if (!known.has(signer)) throw new Error(`signature by ${signer}, which is not a signer of this rail`);
+            const sigs = (votes.get(a.message) ?? new Map<string, Hex>()).set(signer, a.signature);
+            votes.set(a.message, sigs);
+            if (sigs.size >= o.threshold) {
+              const chosen = [...sigs].sort(([x], [y]) => (x < y ? -1 : 1)).slice(0, o.threshold);
+              finish(() => resolve({ message: a.message, signatures: chosen.map(([, s]) => s), signers: chosen.map(([x]) => x as Address) }));
+            }
+            return;
+          }
           problems.delete(i);
         } catch (e) {
           problems.set(i, (e as Error).message);
         }
-      }),
-    );
-    for (const [message, sigs] of votes) {
-      if (sigs.size < o.threshold) continue;
-      const chosen = [...sigs].sort(([a], [b]) => (a < b ? -1 : 1)).slice(0, o.threshold);
-      return { message, signatures: chosen.map(([, s]) => s), signers: chosen.map(([a]) => a as Address) };
-    }
-    if (Date.now() >= deadline) {
-      const why = [...problems.values()].join("; ") || "the burn is not final yet";
-      throw new Error(`not enough signatures for ${source} burn ${nonce}: ${why}`);
-    }
-    await new Promise((r) => setTimeout(r, o.pollMs ?? 500));
-  }
+        await new Promise((r) => setTimeout(r, o.pollMs ?? 500));
+      }
+    });
+  });
 }

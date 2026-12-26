@@ -129,3 +129,13 @@ test("a burn that becomes final while waiting is picked up", async () => {
   const got = await collect(asks(signer(1, [late]), signer(2, [late])), "stellar", 3n, { ...options, timeoutMs: 2_000 });
   assert.equal(got.signatures.length, 2);
 });
+
+test("a signer that hangs does not delay the two that answered", async () => {
+  const m = says(burn("stellar"));
+  const hangs: Ask = () => new Promise(() => {});
+  const started = Date.now();
+  const got = await collect([hangs, ...asks(signer(1, [m]), signer(2, [m]))], "stellar", 3n, { ...options, timeoutMs: 5_000 });
+  assert.equal(got.signatures.length, 2);
+  assert.ok(Date.now() - started < 1_000);
+  await assert.rejects(collect([hangs, ...asks(signer(1, [m]))], "stellar", 3n, options), /not enough signatures/);
+});

@@ -25,7 +25,8 @@ export const RAIL_ABI = parseAbi([
 
 export type ReadBurn = (nonce: bigint) => Promise<Hex | null>;
 
-const TIMEOUT = 10_000;
+// Healthy providers answer in under a second. A hung request is dropped early so the signer can be asked again.
+const TIMEOUT = 3_000;
 
 /** Storage key of `Burned(nonce)` in contracts/rail. */
 export function burnedKey(rail: string, nonce: bigint): xdr.LedgerKey {
@@ -58,7 +59,7 @@ export function stellarBurns(url: string, passphrase: string, rail: string): Rea
 
 /** Reads at the `finalized` block only, then finds the event in the block the contract recorded. */
 export function evmBurns(url: string, chainId: number, rail: Address): ReadBurn {
-  const client = createPublicClient({ transport: http(url, { timeout: TIMEOUT, retryCount: 1 }) });
+  const client = createPublicClient({ transport: http(url, { timeout: TIMEOUT, retryCount: 0 }) });
   let checked = false;
   return async (nonce) => {
     if (!checked) {
