@@ -5,9 +5,7 @@
   <img src="docs/media/logo-light.png" alt="Counterfoil logo: a round piece missing from one block, and the same piece beside it" width="360">
 </picture>
 
-**Move your token between Stellar and Monad in seconds, with proof that both sides match.**
-
-A counterfoil is the stub you keep when a cheque or a ticket is torn off: if the two halves match, it is real.
+**Get your stablecoin or tokenized asset ready for Stellar: check it, get the result signed, and move it in seconds.**
 
 [![check](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml/badge.svg)](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -15,29 +13,42 @@ A counterfoil is the stub you keep when a cheque or a ticket is torn off: if the
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
 ![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
-Open-source tooling for issuers of tokenized assets on Stellar, in three parts: a [**bridge**](#the-bridge) that burns a token on one chain and mints it on the other, [**checks**](#the-checks) that record whether the token is ready to issue, and [**signed certificates**](#signed-certificates) that a market can require before it lists the token. The checks came first, as the Issuer Readiness Kit, and the repository and its commands keep that name.
+DTCC and the Stellar Development Foundation [expect DTC-tokenized assets on Stellar in the first half of 2027](https://www.dtcc.com/press-releases/2026/tokenization-service-to-connect-with-stellar-public-blockchain-as-dtc-advances-multi-chain-strategy), and the US stablecoin law [takes effect on 18 January 2027](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html). An issuer who wants to be there needs a token that works on Stellar, proof that others can trust, and a way to bring it over. Counterfoil does one job for each:
 
-## The bridge
+1. **[Check](#the-checks).** Five questions about a token. Every line says pass, fail or not checked.
+2. **[Sign](#signed-certificates).** A reviewer signs that exact report on Stellar. A market can refuse a token without one.
+3. **[Move](#the-bridge).** Burn on one chain, mint on the other, between Stellar and Monad.
 
-![A transfer from Stellar to Monad that arrived in 6.4 seconds and was confirmed by Stellar's validators after 13.6](docs/media/bridge.png)
+**[Open the page](https://queency-mimi.github.io/issuer-readiness-kit/)** · [Check your token](https://queency-mimi.github.io/issuer-readiness-kit/#/check) · [Sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)
 
-```sh
-pnpm install
-pnpm demo        # http://127.0.0.1:7100
-```
+![The home page. The signed stub and the report shown beside it no longer match, because one failure was hidden](docs/media/home.png)
 
-- **Fast.** Of 15 recorded testnet transfers approved by the signers, twelve took 3.5 to 7.1 s. The other three took 10.4 to 13.7 s.
-- **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
-- **Checked by Stellar's own validators.** About 14 seconds after a transfer leaves Stellar, the Monad contract has checked their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
-- **Stops itself.** We robbed a throwaway copy of the earlier contracts with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
+A counterfoil is the stub you keep when a cheque or a ticket is torn off: if the two halves match, it is real. The lines above are drawn from each half's fingerprint, so they meet only when the report is the one that was signed.
 
-Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC3RB2KFURZW3JCLQFHX37NJOQJHTRMUE4EIY5HKBULABGY4OK7VBBEO) · [Monad testnet](https://testnet.monadscan.com/address/0xe4e5635713646a41a75bbaae7d82fa6693ab15b8) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
+This project is not affiliated with DTCC or the Stellar Development Foundation. It began as the Issuer Readiness Kit, and the repository and its commands keep that name.
 
-**What is not real yet:** test tokens on test networks, one person running all three signers on one machine ([you can run one](docs/rail/OPERATOR.md)), and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
+## The checks
 
-**What comes next:** a [ZK prover](docs/rail/PROOF.md#what-comes-next), so the validators' check stays affordable with mainnet's many validators. Not built yet.
+The checks are for issuers, transfer agents and auditors. The kit walks one token through five questions and records the answer to each as evidence that can be re-checked:
 
-**When it was built:** the checks are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
+| # | Question | Tool |
+|---|---|---|
+| 1 | Can the wallets that will hold the token receive it? | preflight-harness |
+| 2 | Does the token behave as SEP-41 / SEP-57 require? | token-invariants |
+| 3 | Did every freeze or forced transfer go through maker-checker approval, with an audit trail? | maker-checker |
+| 4 | Who held the token at the record date, reconciled to supply? | holders-at-ledger |
+| 5 | How ready is the setup against DTC-shaped requirements, row by row? | dtc-kit |
+
+> [!IMPORTANT]
+> **0.2.0, unaudited.** Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
+
+![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
+
+**[Check your token](https://queency-mimi.github.io/issuer-readiness-kit/#/check)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, which wallets can receive it, how it behaves and who holds it now; then save the report. No account or wallet.
+
+**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) (recorded under the earlier name) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
+
+**Contents:** [The checks](#the-checks) · [Signed certificates](#signed-certificates) · [The bridge](#the-bridge) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 
 ## Signed certificates
 
@@ -64,30 +75,29 @@ Certificate contract: [`CBUXUBKA6AKLUX6CRGVVV72U4OM6FXZLV2JKWB5KJNJ7HMQANR22ITXI
 
 **What is not real yet:** the reviewer is this project, with a throwaway key. No outside reviewer has signed a certificate, and the two markets are demos. A certificate shows who signed which report. It is not an audit, and it does not show that the report is right.
 
-**New since the event opened on 14 December 2026:** the certificate contract, the demo markets, the demo and its [page](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/certificate). The checks and reports below are earlier work.
+**New since the event opened on 14 December 2026:** the certificate contract, the demo markets, the demo and its [page](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/certificate). The checks and reports are earlier work.
 
-## The checks
+## The bridge
 
-The checks are for issuers, transfer agents and auditors. The kit walks one token through five questions and records the answer to each as evidence that can be re-checked:
+![A transfer from Stellar to Monad that arrived in 6.4 seconds and was confirmed by Stellar's validators after 13.6](docs/media/bridge.png)
 
-| # | Question | Tool |
-|---|---|---|
-| 1 | Can the wallets that will hold the token receive it? | preflight-harness |
-| 2 | Does the token behave as SEP-41 / SEP-57 require? | token-invariants |
-| 3 | Did every freeze or forced transfer go through maker-checker approval, with an audit trail? | maker-checker |
-| 4 | Who held the token at the record date, reconciled to supply? | holders-at-ledger |
-| 5 | How ready is the setup against DTC-shaped requirements, row by row? | dtc-kit |
+```sh
+pnpm install
+pnpm demo        # http://127.0.0.1:7100
+```
 
-> [!IMPORTANT]
-> **0.2.0, unaudited.** Anything that writes to a network runs on testnet only. Requirement profiles are **DTC-shaped, not DTC-certified**: the kit makes no claim of DTC certification or compatibility.
+- **Fast.** Of 15 recorded testnet transfers approved by the signers, twelve took 3.5 to 7.1 s. The other three took 10.4 to 13.7 s.
+- **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
+- **Checked by Stellar's own validators.** About 14 seconds after a transfer leaves Stellar, the Monad contract has checked their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
+- **Stops itself.** We robbed a throwaway copy of the earlier contracts with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
 
-![The console showing the demo token: 6 lines failed, 50 passed, 52 not checked](docs/media/console.png)
+Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC3RB2KFURZW3JCLQFHX37NJOQJHTRMUE4EIY5HKBULABGY4OK7VBBEO) · [Monad testnet](https://testnet.monadscan.com/address/0xe4e5635713646a41a75bbaae7d82fa6693ab15b8) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
 
-**[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, which wallets can receive it, how it behaves and who holds it now; then save the report. No account or wallet.
+**What is not real yet:** test tokens on test networks, one person running all three signers on one machine ([you can run one](docs/rail/OPERATOR.md)), and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
 
-**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) (recorded under the earlier name) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
+**What comes next:** a [ZK prover](docs/rail/PROOF.md#what-comes-next), so the validators' check stays affordable with mainnet's many validators. Not built yet.
 
-**Contents:** [The bridge](#the-bridge) · [Signed certificates](#signed-certificates) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
+**When it was built:** the checks are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
 
 ## Who it is for
 

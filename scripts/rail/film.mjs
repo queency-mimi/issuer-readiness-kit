@@ -204,7 +204,6 @@ function overlay() {
     async cardStep(i) {
       const n = card.querySelectorAll("[data-step]")[i];
       n.style.opacity = 1;
-      n.querySelectorAll("[data-w]").forEach((b) => (b.style.transform = `scaleX(${b.dataset.w})`));
     },
     async scroll(to, ms = 1100) {
       const from = scrollY;
@@ -219,7 +218,7 @@ function overlay() {
       });
     },
     top: (text, above) => {
-      const h = [...document.querySelectorAll("main h2")].find((n) => n.textContent.startsWith(text));
+      const h = [...document.querySelectorAll("main h1, main h2")].find((n) => n.textContent.startsWith(text));
       return Math.max(0, h.getBoundingClientRect().top + scrollY - above);
     },
     async point(selector) {
@@ -241,14 +240,6 @@ function overlay() {
         li.style.opacity = on === null || n === steps.length - 1 ? 1 : 0.25;
       });
     },
-    /** Brings one recorded transfer to the middle and dims the others. */
-    async record(note) {
-      const rows = [...document.querySelectorAll("main tbody tr")];
-      const r = rows.find((n) => n.textContent.includes(note));
-      rows.forEach((n) => ((n.style.transition = "opacity .35s"), (n.style.opacity = n === r ? 1 : 0.25)));
-      const box = r.getBoundingClientRect();
-      await window.__film.scroll(box.top + scrollY - 300);
-    },
     rows(i) {
       const ol = [...document.querySelectorAll("main h2")].find((n) => n.textContent.startsWith("What happens")).parentElement.querySelector("ol");
       [...ol.children].forEach((li, n) => {
@@ -259,13 +250,13 @@ function overlay() {
   };
 }
 
-const row = (label, value, w, note) => `<div data-step style="opacity:0;transition:opacity .4s;margin-top:34px"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:27px;font-weight:600"><span>${label}</span><span style="font-variant-numeric:tabular-nums">${value}</span></div><div style="height:16px;margin-top:12px;border-radius:4px;background:var(--sik-line)"><div data-w="${w}" style="height:100%;border-radius:4px;background:var(--sik-accent);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)"></div></div><div style="margin-top:8px;font-size:17px;color:var(--sik-ink-2);letter-spacing:0">${note}</div></div>`;
 const step = (html, css = "") => `<div data-step style="opacity:0;transition:opacity .4s;${css}">${html}</div>`;
 
-const TITLE = step("30 minutes", "font-size:104px;font-weight:650;letter-spacing:-0.045em;line-height:1") + step("That is how long my token took from Stellar to Monad.", "font-size:31px;color:var(--sik-ink-2);margin-top:18px") + step("So I built my own bridge.", "font-size:31px;font-weight:600;color:var(--sik-accent);margin-top:34px");
-const WEAK = step("Not finished yet", "font-size:54px;font-weight:650;letter-spacing:-0.035em") + step("Test tokens only.", "font-size:29px;margin-top:26px") + step("I run all three signers myself, and nobody outside has audited it.", "font-size:29px;margin-top:12px") + step("The validators only check Stellar to Monad, not the way back.", "font-size:29px;margin-top:12px") + step("Next: a ZK prover, to make their check affordable on the main network.", "font-size:29px;font-weight:600;color:var(--sik-accent);margin-top:26px");
+const TITLE = step("2027", "font-size:128px;font-weight:650;letter-spacing:-0.05em;line-height:1") + step("Stocks, funds and Treasuries are expected on Stellar.", "font-size:33px;color:var(--sik-ink-2);margin-top:18px") + step("Is your token ready to meet them?", "font-size:33px;font-weight:600;color:var(--sik-accent);margin-top:30px");
+const SLOW = step("30 minutes", "font-size:104px;font-weight:650;letter-spacing:-0.045em;line-height:1") + step("That is how long my own token took from Stellar to Monad.", "font-size:31px;color:var(--sik-ink-2);margin-top:18px");
+const WEAK = step("Not finished yet", "font-size:54px;font-weight:650;letter-spacing:-0.035em") + step("No issuer uses it yet, and nobody outside has audited it.", "font-size:29px;margin-top:26px") + step("I sign the reports and run all three bridge signers myself.", "font-size:29px;margin-top:12px") + step("The bridge moves test tokens only.", "font-size:29px;margin-top:12px") + step("DTCC has not published its Stellar rules, so most of those lines say not checked.", "font-size:29px;margin-top:12px");
 const LOGO = '<svg viewBox="0 0 512 512" style="width:84px;height:84px"><path fill="var(--sik-ink)" d="M64 32H236V134A122 122 0 0 0 236 378V480H64A48 48 0 0 1 16 432V80A48 48 0 0 1 64 32Z"/><circle fill="var(--sik-accent)" cx="374" cy="256" r="122"/></svg>';
-const END = step(`<div style="display:flex;align-items:center;gap:26px">${LOGO}<span>Counterfoil</span></div>`, "font-size:84px;font-weight:650;letter-spacing:-0.015em;line-height:1") + step("Move your token between Stellar and Monad in seconds.<br>Open source.", "font-size:29px;line-height:1.4;color:var(--sik-ink-2);margin-top:30px") + step("github.com/queency-mimi/issuer-readiness-kit", "font-size:27px;font-weight:600;color:var(--sik-accent);margin-top:22px");
+const END = step(`<div style="display:flex;align-items:center;gap:26px">${LOGO}<span>Counterfoil</span></div>`, "font-size:84px;font-weight:650;letter-spacing:-0.015em;line-height:1") + step("Get your token ready for Stellar.<br>Check it. Sign it. Move it.", "font-size:29px;line-height:1.4;color:var(--sik-ink-2);margin-top:30px") + step("github.com/queency-mimi/issuer-readiness-kit", "font-size:27px;font-weight:600;color:var(--sik-accent);margin-top:22px");
 const card = (html) => film(`card(${JSON.stringify(html)})`);
 const supply = "/They match/.test(document.querySelector('main dl')?.innerText ?? '')";
 
@@ -275,27 +266,67 @@ try {
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
   await send("Page.addScriptToEvaluateOnNewDocument", { source: `(${clock})(${JSON.stringify(REPLAY)})` });
   await send("Page.navigate", { url: `http://127.0.0.1:${site.address().port}/` });
-  for (const end = Date.now() + 40_000; !(await page(`!!document.querySelector('[role=timer]') && ${supply}`)); await real(300)) if (Date.now() > end) throw new Error("the page did not load, or a chain did not answer");
+  for (const end = Date.now() + 40_000; !(await page("!!document.querySelector('.slip-pair')")); await real(300)) if (Date.now() > end) throw new Error("the page did not load");
   await page(`document.fonts.ready.then(() => (${overlay})())`);
   await page("window.__clock.freeze()");
   await card(TITLE);
   await page("window.__clock.advance(600)"); // the card is up before the first frame
-  await page("scrollTo(0, 208)");
 
   await run(300);
   await film("cardStep(0)"); beat("title");
-  await run(1400);
+  await run(1300);
   await film("cardStep(1)");
-  await run(2300);
+  await run(2200);
   await film("cardStep(2)"); beat("answer");
-  await run(2100);
+  await run(2200);
 
-  await say("The same trip, on my bridge");
+  await card(null);
+  await say("Counterfoil checks it, gets it signed, and moves it");
+  await run(3400);
+
+  await film("scroll(window.__film.top('Check what', 96))");
+  await say("Every line says pass, fail or not checked");
+  await run(3400);
+  await say("This is my own test token. It has 6 failures, and it says so.");
+  await run(3600);
+
+  await film("scroll(0)");
+  await say("A reviewer signs that exact report on Stellar");
+  await run(2700);
+  await film("point('Hide a failure')");
+  await run(1100);
+  beat("click");
+  await page("[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Hide a failure')).click()");
+  beat("theft");
+  await say("Hide one failure, and the two halves stop matching");
+  await run(700);
+  await film("hidePointer()");
+  await run(3600);
+  await film("scroll(window.__film.top('Have it signed', 96))");
+  await say("A market can refuse a token without a good signed report");
+  await run(4200);
+
+  await say("");
+  await card(SLOW);
+  await run(450);
+  await film("cardStep(0)"); beat("title");
+  await run(1100);
+  await film("cardStep(1)");
+  await run(2400);
+  await page("location.hash = '#/bridge'");
+  // Behind the card the clock may run: nothing is filmed. A chain that does not answer is asked again.
+  for (const end = Date.now() + 60_000; !(await page(`!!document.querySelector('[role=timer]') && ${supply}`)); await real(300)) {
+    if (Date.now() > end) throw new Error("the bridge page did not load, or a chain did not answer");
+    await page("window.__clock.advance(300)");
+    await page("[...document.querySelectorAll('button')].find((b) => b.textContent === 'Ask again')?.click()");
+  }
+  await page("document.querySelector('section[aria-label=\"Send a transfer\"]').scrollIntoView(); scrollBy(0, -84)");
+  await say("The same trip, on Counterfoil's bridge");
   await run(300);
   await card(null);
-  await run(2000);
+  await run(1700);
   await say("One real transfer, at its real speed");
-  await run(1500);
+  await run(1200);
   await film("point('Send')");
   await run(1100);
   beat("click");
@@ -318,26 +349,17 @@ try {
   await say("Confirmed in under 14 seconds. Monad checks their signatures, not my word.");
   await run(3500);
 
-  await say("");
-  await card(row("My USDT0 transfer", "30 minutes", 1, "Real money, on the route I used") + row("This bridge", `${took} seconds`, Math.max(Number(took) / 1800, 0.004), "Test tokens, on test networks"));
-  await run(450);
-  await film("cardStep(0)"); beat("bar");
-  await run(1600);
-  await film("cardStep(1)"); beat("bar");
-  await run(3800);
   for (const end = Date.now() + 20_000; !(await page(supply)); await real(300)) if (Date.now() > end) throw new Error("the supply check did not match");
-  await page("scrollTo(0, window.__film.top('Nothing extra', 150))");
+  await film("scroll(window.__film.top('Nothing extra', 150))");
   await say("Your own browser asks both chains: do the numbers match?");
-  await run(300);
-  await card(null);
-  await run(3300); beat("match");
+  await run(2900); beat("match");
   await say("Every token that left Stellar is on Monad. No extras.");
   await run(3300);
 
   await film("rows(-1)");
   await film("scroll(window.__film.top('What happens', 84))");
   await say("Bridges get robbed. So I robbed mine.");
-  await run(3000);
+  await run(2600);
   await film("rows(0)"); beat("theft");
   await say("On a spare copy of the first version, I used my own keys to make 500 fake tokens");
   await run(3700);
@@ -347,12 +369,6 @@ try {
   await film("rows(3)"); beat("stopped");
   await say("It stopped both chains in 13.8 seconds. Nobody touched it.");
   await run(4200);
-
-  await say("What if all my signers disappear?");
-  await film("record('Every signer was switched off')");
-  await run(2800); beat("confirmed");
-  await say("I switched them all off. Stellar's validators still got 30 tokens across.");
-  await run(4300);
 
   await say("");
   await card(WEAK);

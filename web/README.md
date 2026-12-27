@@ -1,6 +1,6 @@
 # Console
 
-The bridge, a check for any classic asset, then the five sample checks, the evidence pack and a live testnet tab.
+The first page says who this is for and shows check, sign and move with recorded results. Behind it: a check for any classic asset, the signed certificate, the bridge, and the sample report.
 
 ```sh
 pnpm web          # development server
@@ -9,6 +9,7 @@ pnpm web:build    # typecheck and build to web/dist (static files, any host)
 
 | View | Shows |
 |---|---|
+| Home | The signed stub beside a report, which stop matching when a failure is hidden; the two 2027 dates; recorded results of each step. Needs no network |
 | Bridge | Sends a small test transfer through the demo server and times it; reads both supplies from the visitor's browser; the theft drill and recorded transfers. Without a server it shows recordings only |
 | Check an asset | For any `CODE:ISSUER`: whether its website lists it, what the issuer can do, how many keys that takes, whether addresses you enter can receive it, six behaviour probes, holders now, and a saved report. `#/check/<network>/<CODE:ISSUER>` links to a result |
 | Overview (sample report) | Passed, failed and not checked, per question |

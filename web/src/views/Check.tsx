@@ -151,7 +151,7 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
 
   return (
     <>
-      <PageHeader title="Check an asset" lede="See who an asset's issuer says they are, and what they can do to the people holding it." />
+      <PageHeader title="Check your token" lede="See your stablecoin or asset as a holder or an auditor would, from public data." />
       <p className="mb-4 max-w-[70ch] text-sm text-ink-2">
         New: a reviewer can sign a report, and a market can turn away a token without one.{" "}
         <a href="#/demo/certificate" className="text-accent underline-offset-2 hover:underline">
@@ -159,17 +159,17 @@ export function CheckView({ network, asset }: { network: Network; asset?: string
         </a>
         .
       </p>
-      <form onSubmit={submit} className="rounded-md border border-line bg-surface p-4">
+      <form onSubmit={submit} className="rounded-md border border-line bg-surface p-5">
         <label htmlFor="asset" className="block text-sm font-medium text-ink">
           Asset code and issuer address
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-          <input id="asset" value={text} onChange={(e) => setText(e.target.value)} placeholder="CODE:ISSUER" spellCheck={false} autoComplete="off" required className="h-8 min-w-0 flex-1 rounded-sm border border-line-strong bg-canvas px-2 font-mono text-xs text-ink" />
-          <select aria-label="Network" value={chosen} onChange={(e) => setChosen(e.target.value as Network)} className="h-8 rounded-sm border border-line-strong bg-surface px-2 text-sm text-ink">
+          <input id="asset" value={text} onChange={(e) => setText(e.target.value)} placeholder="CODE:ISSUER" spellCheck={false} autoComplete="off" required className="h-11 min-w-0 rounded-sm border border-line-strong bg-canvas px-3 font-mono text-sm text-ink sm:flex-1" />
+          <select aria-label="Network" value={chosen} onChange={(e) => setChosen(e.target.value as Network)} className="h-11 rounded-sm border border-line-strong bg-surface px-3 text-sm text-ink">
             <option value="mainnet">Mainnet</option>
             <option value="testnet">Testnet</option>
           </select>
-          <Button type="submit" variant="primary" className="justify-center" disabled={state.phase === "asking"}>
+          <Button type="submit" variant="primary" className="h-11 justify-center px-5" disabled={state.phase === "asking"}>
             {state.phase === "asking" ? "Reading" : "Check"}
           </Button>
         </div>

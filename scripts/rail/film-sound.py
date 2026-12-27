@@ -15,7 +15,6 @@ out = sys.argv[1]
 film = json.load(open(os.path.join(out, "beats.json")))
 SR = 48_000
 mix = np.zeros(int(film["seconds"] * SR) + SR)
-rng = np.random.default_rng(7)
 
 
 def t(seconds):
@@ -32,12 +31,6 @@ def thud(freq=62):
     return np.sin(2 * np.pi * (freq * x + 14 * (1 - np.exp(-x * 18)) / 18 * 6)) * np.exp(-x * 5.5) * np.minimum(1, x / 0.003)
 
 
-def air(seconds=0.5):
-    x = t(seconds)
-    noise = np.convolve(rng.standard_normal(len(x)), np.ones(24) / 24, "same")
-    return noise * np.sin(np.pi * x / seconds) ** 2
-
-
 def put(at, sound, gain):
     i = int(at * SR)
     end = min(len(mix), i + len(sound))
@@ -52,7 +45,6 @@ SOUNDS = {
     "burned": [(0, note(440, 1.1, 5), 0.2)],
     "arrived": [(0, note(659.25, 1.8, 3), 0.22), (0.11, note(880, 2.0, 3), 0.2), (0.22, note(1318.5, 2.2, 3), 0.14)],
     "confirmed": [(0, note(587.33, 1.6, 3), 0.2), (0.12, note(880, 2.0, 3), 0.18)],
-    "bar": [(0, air(), 0.5)],
     "match": [(0, note(783.99, 1.2, 5), 0.13)],
     "theft": [(0, note(196, 0.9, 4), 0.28), (0.18, note(155.56, 1.1, 4), 0.28)],
     "alarm": [(0, note(740, 0.3, 14), 0.2), (0.22, note(740, 0.3, 14), 0.2)],

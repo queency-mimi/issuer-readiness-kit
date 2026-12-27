@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { describe, it } from "node:test";
 import { nativeToScVal, xdr } from "@stellar/stellar-sdk";
 import { TESTNET_RPC, askCertificate, askToken } from "../src/live.ts";
 import { deskStatus, readSupply } from "../src/rail.ts";
+import { SLIP, linesOf, seedOf } from "../src/home/pattern.ts";
 import { href, parseRoute } from "../src/route.ts";
 import { readFileSync } from "node:fs";
 
@@ -51,8 +53,11 @@ describe("routes", () => {
     assert.equal(href(parseRoute("#/demo/check", tokens)), "#/demo/overview");
   });
 
-  it("starts on the bridge", () => {
-    assert.deepEqual(parseRoute("", ["demo"]), { token: "demo", view: "bridge" });
+  it("starts on the home page, and keeps links to the bridge", () => {
+    assert.deepEqual(parseRoute("", ["demo"]), { token: "demo", view: "home" });
+    assert.equal(href(parseRoute("#/", ["demo"])), "#/");
+    assert.equal(parseRoute("#/demo/home", ["demo"]).view, "overview");
+    assert.deepEqual(parseRoute("#/bridge", ["demo"]), { token: "demo", view: "bridge" });
     assert.equal(href(parseRoute("#/bridge", ["demo"])), "#/bridge");
     assert.equal(parseRoute("#/demo/bridge", ["demo"]).view, "overview");
   });
@@ -66,6 +71,22 @@ describe("routes", () => {
     assert.equal(href(parseRoute(link, tokens)), link);
     assert.equal(parseRoute("#/check/mainnet/%E0%A4%A", tokens).asset, "%E0%A4%A");
   });
+});
+
+describe("the slip", () => {
+  const ends = (d: string) => d.slice(1).split("L").map((p) => p.split(" ").map(Number) as [number, number]);
+  const fingerprint = (n: number) => `sha256:${createHash("sha256").update(String(n)).digest("hex")}`;
+
+  it("halves drawn from one fingerprint meet at the tear, and no line leaves the slip", () => {
+    for (let n = 0; n < 200; n++) {
+      const seed = seedOf(fingerprint(n));
+      const [stub, body] = [linesOf(seed, 0, SLIP.tear), linesOf(seed, SLIP.tear, SLIP.width)];
+      stub.forEach((line, i) => assert.deepEqual(ends(line).at(-1), ends(body[i]!)[0]));
+      for (const [, y] of [...stub, ...body].flatMap(ends)) assert.ok(y >= 0 && y <= SLIP.height, `${n}: ${y}`);
+    }
+  });
+
+  it("refuses something that is not a fingerprint", () => assert.throws(() => seedOf("sha256:12")));
 });
 
 describe("signed certificate", () => {

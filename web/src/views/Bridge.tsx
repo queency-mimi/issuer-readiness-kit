@@ -380,7 +380,7 @@ export function BridgeView() {
   const rows = [...(desk?.recent ?? []).map(rowOf).filter((r) => r !== null), ...RECORDED].filter((r, i, all) => all.findIndex((x) => x.key === r.key) === i);
   return (
     <>
-      <PageHeader title="Move a token between Stellar and Monad in seconds" lede="It is destroyed on one chain and created on the other. No pool, no wrapped copy." meta={<GateBadge kind="testnet-only" description="Both chains are test networks. The tokens have no value." />} />
+      <PageHeader title="Move your token between Stellar and Monad in seconds" lede="It is destroyed on one chain and created on the other. No pool, no wrapped copy." meta={<GateBadge kind="testnet-only" description="Both chains are test networks. The tokens have no value." />} />
       <Mover desk={desk} onChange={refresh} />
       <SupplyCheck turn={turn} />
       <Drill />

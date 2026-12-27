@@ -2,3 +2,23 @@
 @import './styles/kit/tailwind-theme.css';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
+
+/* The tear of the counterfoil: a column of half holes on each side. Shadows are cast by the pair, so they follow it. */
+.slip-stub,
+.slip-body {
+  --hole: 3.5px;
+  mask-size: 100% 13px;
+  mask-repeat: repeat-y;
+}
+.slip-stub {
+  mask-image: radial-gradient(circle at 100% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.5px));
+}
+.slip-body {
+  mask-image: radial-gradient(circle at 0 50%, transparent var(--hole), #000 calc(var(--hole) + 0.5px));
+}
+.slip-pair {
+  filter: drop-shadow(0 1px 1px rgb(23 27 33 / 0.1)) drop-shadow(0 14px 22px rgb(23 27 33 / 0.1));
+}
+[data-theme="dark"] .slip-pair {
+  filter: drop-shadow(0 0 1px rgb(238 240 243 / 0.5)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.45));
+}
