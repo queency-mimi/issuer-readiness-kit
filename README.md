@@ -1,6 +1,13 @@
-# Issuer Readiness Kit
+# Counterfoil
 
-**Move your token between Stellar and Monad in seconds, and prove it is ready to issue.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.png">
+  <img src="docs/media/logo-light.png" alt="Counterfoil logo: a round piece missing from one block, and the same piece beside it" width="360">
+</picture>
+
+**Move your token between Stellar and Monad in seconds, with proof that both sides match.**
+
+A counterfoil is the stub you keep when a cheque or a ticket is torn off: if the two halves match, it is real.
 
 [![check](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml/badge.svg)](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -8,7 +15,7 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
 ![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
-Open-source tooling for issuers of tokenized assets on Stellar, in three parts: a [**bridge**](#the-bridge) that burns a token on one chain and mints it on the other, **checks** that record whether the token is ready to issue, and [**signed certificates**](#signed-certificates) that a market can require before it lists the token.
+Open-source tooling for issuers of tokenized assets on Stellar, in three parts: a [**bridge**](#the-bridge) that burns a token on one chain and mints it on the other, [**checks**](#the-checks) that record whether the token is ready to issue, and [**signed certificates**](#signed-certificates) that a market can require before it lists the token. The checks came first, as the Issuer Readiness Kit, and the repository and its commands keep that name.
 
 ## The bridge
 
@@ -78,7 +85,7 @@ The checks are for issuers, transfer agents and auditors. The kit walks one toke
 
 **[Check an asset](https://queency-mimi.github.io/issuer-readiness-kit/)**: paste `CODE:ISSUER` to see whether the issuer's website points back at it, what the issuer can do to holders, how many keys that takes, which wallets can receive it, how it behaves and who holds it now; then save the report. No account or wallet.
 
-**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
+**[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) (recorded under the earlier name) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
 
 **Contents:** [The bridge](#the-bridge) · [Signed certificates](#signed-certificates) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 

@@ -1,6 +1,6 @@
 # maker-checker (`@sik/maker-checker`, ticket prefix MKR)
 
-> Part of the [Issuer Readiness Kit](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
+> Part of [Counterfoil](../../README.md). Written for the standalone project: see [how to read paths](../README.md#reading-the-per-tool-documents).
 
 ## Commands in this repository
 

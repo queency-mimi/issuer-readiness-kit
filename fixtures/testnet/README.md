@@ -1,6 +1,6 @@
 # Testnet demo token
 
-> Part of the [Issuer Readiness Kit](../../README.md). Run the commands from the repository root.
+> Part of [Counterfoil](../../README.md). Run the commands from the repository root.
 
 All five checks are meant to run against one token. It is a SEP-57 token (OpenZeppelin `stellar-tokens` 0.7.1) with 0 decimals and a deliberately minimal identity and compliance registry, recorded in [`fixtures/testnet/demo-token.json`](demo-token.json): holders, one frozen address, one never-verified account.
 

@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Issuer readiness kit for tokenized assets on Stellar: wallet receive checks, token invariants, maker-checker controls, record-date holder snapshots, DTC-shaped readiness reports.",
+  "description": "Counterfoil: a burn-and-mint bridge between Stellar and Monad, and readiness checks for tokenized assets on Stellar: wallet receive checks, token invariants, maker-checker controls, record-date holder snapshots, DTC-shaped readiness reports.",
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.22.0",
   "engines": {

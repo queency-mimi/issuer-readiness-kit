@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useState } from "react";
 import { PACKS, SECTION_NAMES, TOKEN_NAMES, type SectionId } from "./data.ts";
+import { Logo } from "./Logo.tsx";
 import { href, parseRoute, type Route, type View } from "./route.ts";
 import { AppShell, GateBadge } from "./ui/kit";
 import { BridgeView } from "./views/Bridge.tsx";
@@ -33,7 +34,7 @@ export function App() {
   const pack = PACKS[route.token]!;
   return (
     <AppShell
-      project={{ name: "Issuer Readiness Kit", code: "SIK", family: "Stellar tokenized assets", href: "#/bridge" }}
+      project={{ name: "Counterfoil", code: "Counterfoil", mark: <Logo />, family: "Bridge and issuer checks", href: "#/bridge" }}
       gates={
         <>
           <GateBadge kind="unaudited" />
