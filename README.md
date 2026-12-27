@@ -8,7 +8,7 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
 ![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
-Open-source tooling for issuers of tokenized assets on Stellar, in two parts: a **bridge** that burns a token on one chain and mints it on the other, and **checks** that record whether the token is ready to issue.
+Open-source tooling for issuers of tokenized assets on Stellar, in three parts: a [**bridge**](#the-bridge) that burns a token on one chain and mints it on the other, **checks** that record whether the token is ready to issue, and [**signed certificates**](#signed-certificates) that a market can require before it lists the token.
 
 ## The bridge
 
@@ -30,7 +30,34 @@ Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC
 
 **What comes next:** a [ZK prover](docs/rail/PROOF.md#what-comes-next), so the validators' check stays affordable with mainnet's many validators. Not built yet.
 
-**When it was built:** the checks below are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
+**When it was built:** the checks are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
+
+## Signed certificates
+
+**A market can now refuse a token whose readiness report nobody has signed.** The kit checks a token and writes a sealed report. A reviewer signs that exact report on Stellar, until a date. A market contract then turns away any token with no signed report, an expired or revoked one, or more failures than it accepts. Hide one failure in the report and it no longer matches what was signed.
+
+**Entry for Stellar Hacks: Full Orbit.** Stellar testnet only, not audited.
+
+```sh
+pnpm demo:certificate   # checks the certificate, then tries to get round it; no keys needed
+```
+
+Certificate contract: [`CBUXUBKA6AKLUX6CRGVVV72U4OM6FXZLV2JKWB5KJNJ7HMQANR22ITXI`](https://stellar.expert/explorer/testnet/contract/CBUXUBKA6AKLUX6CRGVVV72U4OM6FXZLV2JKWB5KJNJ7HMQANR22ITXI) (source: [`contracts/readiness-certificate`](contracts/readiness-certificate/src/lib.rs)). The recorded run, with the kit's own demo token and its 6 real failures:
+
+| Step | Result | Transaction |
+|---|---|---|
+| The token asks for a listing with no certificate | Refused: no certificate from this reviewer | [`0d5b16b1`](https://stellar.expert/explorer/testnet/tx/0d5b16b1ac69868cc4a25b9504df9726616c3e0752193c3be9d5a3c44d5fc520) |
+| The token asks again with a certificate that has run out | Refused: the certificate expired | [`27e6a131`](https://stellar.expert/explorer/testnet/tx/27e6a1311b3a7675bcd8aa723b8de566f25b2513a1b76234bea2040a2b99a4d9) |
+| The reviewer signs the exact report | Signed for 90 days, with its 6 failures on record | [`a3f899da`](https://stellar.expert/explorer/testnet/tx/a3f899daf3bacf6f281ef85f5f70f87f9b40457255ac1a267bfeb3b439bb9707) |
+| A market that accepts no failures | Refused: the report has more failures than this market accepts | [`65f22e39`](https://stellar.expert/explorer/testnet/tx/65f22e39bc5e1709a17a4ab2113a6d0e1fbd2a9edc54adb995d2b4b57fa6acb3) |
+| A test market that accepts the known failures | Listed | [`143ef8f8`](https://stellar.expert/explorer/testnet/tx/143ef8f8cd77c4a17a3734dbba6392571f7ff533ac73fc0390ca93d91d3a9d8a) |
+| The reviewer takes the certificate back | Revoked | [`7347c3e9`](https://stellar.expert/explorer/testnet/tx/7347c3e96c380675fab3322e9df938e4f2d07054b72a82cbf5f9c5c5b5d8aab6) |
+| The same test market, after that | Refused: the reviewer revoked the certificate | [`ac65702d`](https://stellar.expert/explorer/testnet/tx/ac65702d0eaff0482307cb097bff9d16751d640b92c2f9d0242ecbbbd834aaf9) |
+| The reviewer signs again | Signed for 90 days | [`c34f331e`](https://stellar.expert/explorer/testnet/tx/c34f331e4f4cd4a8dce1337cada93f6f473ef90461eeebf0ee74db2a07bf47dc) |
+
+**What is not real yet:** the reviewer is this project, with a throwaway key. No outside reviewer has signed a certificate, and the two markets are demos. A certificate shows who signed which report. It is not an audit, and it does not show that the report is right.
+
+**New since the event opened on 14 December 2026:** the certificate contract, the demo markets, the demo and its [page](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/certificate). The checks and reports below are earlier work.
 
 ## The checks
 
@@ -53,7 +80,7 @@ The checks are for issuers, transfer agents and auditors. The kit walks one toke
 
 **[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
 
-**Contents:** [The bridge](#the-bridge) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
+**Contents:** [The bridge](#the-bridge) · [Signed certificates](#signed-certificates) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 
 ## Who it is for
 
@@ -106,6 +133,7 @@ The evidence pack covers four built-in tokens: the testnet demo token and read-o
 | [maker-checker](docs/maker-checker/README.md#commands-in-this-repository) | TypeScript, Soroban | `packages/maker-checker`, `contracts/rwa-demo` | In repo: 70 tests; demo contract builds and passes its 4 tests as its own workspace |
 | [holders-at-ledger](docs/holders-at-ledger/README.md#commands-in-this-repository) | Rust | `crates/holders-at-ledger-*`, `fork-test/` | In repo: 7 crates, 71 tests offline; testnet record-date snapshot of the demo token; fork-test loads a real pubnet fork as its own workspace; independent Python verifier passes |
 | [token-invariants](docs/token-invariants/README.md#commands-in-this-repository) | Rust | `crates/token-invariants-*` | In repo: 6 crates, 69 tests, 56 planted bugs all caught; mainnet census re-derives offline |
+| [readiness-certificate](contracts/readiness-certificate/src/lib.rs) | Soroban, TypeScript | `contracts/readiness-certificate`, `packages/irk/src/certificate` | On testnet: the certificate contract and a demo market, 9 tests |
 
 Each tool name links to its document: commands, specification, tests and limits. What is done, what has gaps and what comes next is in [`MILESTONES.md`](MILESTONES.md).
 

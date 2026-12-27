@@ -1,0 +1,73 @@
+{
+  "schema": "sik.readiness-certificate-run/1",
+  "disclaimer": "Testnet demonstration. The reviewer is this project, not an independent auditor. Not audited, not an approval.",
+  "network": "testnet",
+  "capturedAt": "2026-12-25T12:56:15.702Z",
+  "certificates": {
+    "contractId": "CBUXUBKA6AKLUX6CRGVVV72U4OM6FXZLV2JKWB5KJNJ7HMQANR22ITXI",
+    "wasmSha256": "1f5b8e38ff9527b8cbf54677f44701bbf5fda6b43e0d4e9c377b89eb0a42835c"
+  },
+  "strictMarket": {
+    "contractId": "CAFL4AJUOBB3NYBBB427HSBPLPKW47VO5DCV3BVBPCLTFG67PVISIKTP",
+    "wasmSha256": "d9f8a247a2885a922ac3d465b40237b7e7d84c761c2e9cf7c0bf21606ea69578",
+    "maxFailed": 0
+  },
+  "testMarket": {
+    "contractId": "CBYLVSBYDJFLVJWF745UQL43WHIY57QRS2QLQ4P5P6LY4PKFZY7GHH3Z",
+    "wasmSha256": "d9f8a247a2885a922ac3d465b40237b7e7d84c761c2e9cf7c0bf21606ea69578",
+    "maxFailed": 6
+  },
+  "reviewer": {
+    "address": "GDMEOLOIPEVG3M64MYYMJ2NW6ID62ZIGYWGORZYWC5TSJDJZN5NG73ID",
+    "note": "A throwaway key this project made. No outside reviewer has signed a certificate yet."
+  },
+  "token": "CBT7H3OLUBJA4K35J2OHDTCRE7X6FFE3EGPVJ77VC6TVJLDJXKOFPYS7",
+  "report": {
+    "path": "fixtures/packs/demo/pack.json",
+    "hash": "sha256:2086f5f1629f71c3353e81c76f580bea42fba998bc5788df74e6070994ea7173",
+    "failed": 6,
+    "notChecked": 52
+  },
+  "steps": [
+    {
+      "title": "The token asks for a listing with no certificate",
+      "result": "Refused: no certificate from this reviewer",
+      "hash": "0d5b16b1ac69868cc4a25b9504df9726616c3e0752193c3be9d5a3c44d5fc520"
+    },
+    {
+      "title": "The token asks again with a certificate that has run out",
+      "result": "Refused: the certificate expired",
+      "hash": "27e6a1311b3a7675bcd8aa723b8de566f25b2513a1b76234bea2040a2b99a4d9"
+    },
+    {
+      "title": "The reviewer signs the exact report",
+      "result": "Signed for 90 days, with its 6 failures on record",
+      "hash": "a3f899daf3bacf6f281ef85f5f70f87f9b40457255ac1a267bfeb3b439bb9707"
+    },
+    {
+      "title": "A market that accepts no failures",
+      "result": "Refused: the report has more failures than this market accepts",
+      "hash": "65f22e39bc5e1709a17a4ab2113a6d0e1fbd2a9edc54adb995d2b4b57fa6acb3"
+    },
+    {
+      "title": "A test market that accepts the known failures",
+      "result": "Listed",
+      "hash": "143ef8f8cd77c4a17a3734dbba6392571f7ff533ac73fc0390ca93d91d3a9d8a"
+    },
+    {
+      "title": "The reviewer takes the certificate back",
+      "result": "Revoked",
+      "hash": "7347c3e96c380675fab3322e9df938e4f2d07054b72a82cbf5f9c5c5b5d8aab6"
+    },
+    {
+      "title": "The same test market, after that",
+      "result": "Refused: the reviewer revoked the certificate",
+      "hash": "ac65702d0eaff0482307cb097bff9d16751d640b92c2f9d0242ecbbbd834aaf9"
+    },
+    {
+      "title": "The reviewer signs again",
+      "result": "Signed for 90 days",
+      "hash": "c34f331e4f4cd4a8dce1337cada93f6f473ef90461eeebf0ee74db2a07bf47dc"
+    }
+  ]
+}
