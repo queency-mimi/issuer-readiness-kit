@@ -3,7 +3,7 @@
 //   pnpm web:build && node scripts/rail/film.mjs OUT_DIR    writes film.mp4 (silent) and beats.json
 //   python3 scripts/rail/film-sound.py OUT_DIR              adds the sound effects: film-sound.mp4
 // The transfer on screen is a REPLAY of a real one (fixtures/rail/page-transfer.testnet.json) with its recorded step
-// times, amounts and hashes; the wait for the validators is skipped, and the film says so. It is not a live screen recording. The supply numbers are read from both chains while
+// times, amounts and hashes. It is not a live screen recording. The supply numbers are read from both chains while
 // rendering. The captions, cards, pointer and row highlights are drawn over the page; the page is not changed.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -78,7 +78,6 @@ function clock(replay) {
   let now = 0;
   let id = 0;
   let clicked = null;
-  let skipped = 0;
   let changed = true;
   const timers = new Map();
   let frames = [];
@@ -91,7 +90,7 @@ function clock(replay) {
   window.requestAnimationFrame = (fn) => (frames.push(fn), frames.length);
   const json = (body, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }));
   const transfer = () => {
-    const ms = now - clicked - replay.preparingMs + skipped;
+    const ms = now - clicked - replay.preparingMs;
     const steps = replay.transfer.steps.filter((s) => s.ms <= ms);
     const arrived = steps.find((s) => s.name === "arrived");
     const done = steps.some((s) => s.name === "final");
@@ -146,7 +145,7 @@ function clock(replay) {
       await new Promise((r) => nativeTimeout(r, 16));
     }
   })();
-  window.__clock = { advance, skipTo: (ms) => (skipped += ms - (now - clicked - replay.preparingMs + skipped)), async freeze() { live = false; await new Promise((r) => nativeTimeout(r, 200)); } };
+  window.__clock = { advance, async freeze() { live = false; await new Promise((r) => nativeTimeout(r, 200)); } };
 }
 
 const beats = [];
@@ -311,22 +310,11 @@ try {
   await run(1300);
   await say(`Created on Monad, ${took} seconds after it left Stellar`);
   await run(3200);
-  const proven = REPLAY.transfer.steps.find((s) => s.name === "proven").ms;
-  const later = `${Math.floor(Math.round(proven / 1000) / 60)} min ${Math.round(proven / 1000) % 60} s`;
   await film("lastStep(true)");
-  await say(`Skipping ahead to ${later}`);
-  await run(1700);
-  await page(`window.__clock.skipTo(${proven})`);
-  // Part of the skipped wait: the page asks every five seconds, and none of that is filmed.
-  for (let i = 0; !(await page("/checked their signatures/.test(document.querySelector('section[aria-label=\"Send a transfer\"] ol').textContent)")); i++) {
-    if (i === 100) throw new Error("the page did not show the confirmation");
-    await page("window.__clock.advance(100)");
-  }
-  shot = null; // the page changed while nothing was filmed
-  beat("confirmed");
-  await say("Now Stellar's own validators confirm it");
-  await run(2700);
-  await say("Monad checks their signatures, not my word.");
+  await say("Then Stellar's own validators check it too");
+  await until("/checked their signatures/.test(document.querySelector('section[aria-label=\"Send a transfer\"] ol').textContent)", 9_000); beat("confirmed");
+  await run(600);
+  await say("Confirmed in under 14 seconds. Monad checks their signatures, not my word.");
   await run(3500);
 
   await say("");

@@ -1,42 +1,42 @@
 {
   "schema": "irk.rail-page-transfer/1",
-  "note": "The tenth transfer sent on this deployment's web page, as the demo server reported it. The time of the proven step is worked out from the server's log. preparingMs was not recorded for this one; the value is from the first transfer ever sent from the page. The demo film replays it at its real speed and skips the wait before the proven step.",
-  "at": "2026-12-26T17:39:43.074Z",
-  "preparingMs": 757,
+  "note": "A transfer sent from the web page on 27 December 2026, as the demo server reported it. preparingMs was measured in the page, and the time of the proven step is the one the page showed. The demo film replays it at its real speed, without cuts.",
+  "at": "2026-12-27T14:07:53.148Z",
+  "preparingMs": 675,
   "transfer": {
-    "id": 10,
+    "id": 4,
     "direction": "to-evm",
     "amount": "5",
     "state": "done",
-    "ms": 5730,
+    "ms": 6378,
     "steps": [
       {
         "name": "burned",
-        "hash": "b4666e96e440900e52a4d4bfd3b62d4847db566ecb753d67c61dd5046f61ce9b",
-        "nonce": "7",
-        "ms": 4002
+        "hash": "62f1b9330cee392cef03c7150496076d0bc7b32fc20917b1316647b9d5370b15",
+        "nonce": "11",
+        "ms": 5099
       },
       {
         "name": "approved",
         "signers": [
           "0x373a367591e33d2343ef97f98e028c20e6b8feb1",
-          "0xdc4bafd60155a1a0be338aca8b947f6f2ab46a6a"
+          "0x806b9524c045a7697939eae45a9accf1e3cefcc7"
         ],
-        "ms": 4543
+        "ms": 5741
       },
       {
         "name": "arrived",
-        "hash": "0x324e246b0e3208125871ede47f710e7a8a781a4ad5fb03ea0e49abeeb98f44ab",
-        "ms": 5730
+        "hash": "0x02a91ff948861f6e3eaafcd0c768b94d0de3b27c124afac405c07361bea5266d",
+        "ms": 6378
       },
       {
         "name": "final",
-        "ms": 5916
+        "ms": 6986
       },
       {
         "name": "proven",
-        "hash": "0xb7c2bfb7f40b8fa5888b0da87c74a350fc1d837c368572b93e6a750a843d3265",
-        "ms": 100117
+        "hash": "0x09c562bf6acaa5f9ad1975ad14d722c519b72b12430855eeba3827d626b1eee2",
+        "ms": 13600
       }
     ]
   }
