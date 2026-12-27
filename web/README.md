@@ -1,6 +1,6 @@
 # Console
 
-A check for any classic asset, then the five sample checks, the evidence pack and a live testnet tab.
+The bridge, a check for any classic asset, then the five sample checks, the evidence pack and a live testnet tab.
 
 ```sh
 pnpm web          # development server
@@ -9,6 +9,7 @@ pnpm web:build    # typecheck and build to web/dist (static files, any host)
 
 | View | Shows |
 |---|---|
+| Bridge | Sends a small test transfer through the demo server and times it; reads both supplies from the visitor's browser; the theft drill and recorded transfers. Without a server it shows recordings only |
 | Check an asset | For any `CODE:ISSUER`: whether its website lists it, what the issuer can do, how many keys that takes, whether addresses you enter can receive it, six behaviour probes, holders now, and a saved report. `#/check/<network>/<CODE:ISSUER>` links to a result |
 | Overview (sample report) | Passed, failed and not checked, per question |
 | Wallets, Token behaviour, Controls, Record date, DTC requirements | Every line of that section with its evidence file |
@@ -23,7 +24,7 @@ out of the link and not stored. Behaviour (`behaviour.ts`) simulates the read-on
 (`holders.ts`) pages through Horizon and keeps totals only; the saved report (`report.ts`) is built and
 sealed in the browser. Nothing is signed, sent or stored.
 
-Everything except the asset check and the live tab is bundled at build time from `fixtures/packs/*/pack.json`, so it works
+Everything except the bridge, the asset check and the live tab is bundled at build time from `fixtures/packs/*/pack.json`, so it works
 without a network and shows what `pnpm irk readiness` wrote. Rebuild after regenerating a pack.
 
 The live tab sends only `simulateTransaction` requests to `https://soroban-testnet.stellar.org`. It has

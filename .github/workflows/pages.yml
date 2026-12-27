@@ -8,6 +8,8 @@ on:
       - "web/**"
       - "fixtures/packs/**"
       - "fixtures/testnet/demo-token.json"
+      - "fixtures/rail/**"
+      - "packages/rail/src/desk.ts"
       - "packages/irk/src/**"
       - "packages/irk/package.json"
       - "packages/canonical/**"

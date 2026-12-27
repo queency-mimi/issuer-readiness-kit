@@ -1,6 +1,6 @@
 # Issuer Readiness Kit
 
-**Verifiable evidence that a tokenized asset on Stellar is ready to issue.**
+**Move your token between Stellar and Monad in seconds, and prove it is ready to issue.**
 
 [![check](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml/badge.svg)](https://github.com/queency-mimi/issuer-readiness-kit/actions/workflows/check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -8,12 +8,37 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange.svg)
 ![Status: 0.2.0, unaudited](https://img.shields.io/badge/status-0.2.0%2C%20unaudited-lightgrey.svg)
 
+Open-source tooling for issuers of tokenized assets on Stellar, in three parts: a [**bridge**](#the-bridge) that burns a token on one chain and mints it on the other, **checks** that record whether the token is ready to issue, and [**signed certificates**](#signed-certificates) that a market can require before it lists the token.
+
+## The bridge
+
+![A transfer from Stellar to Monad that arrived in 6.4 seconds and was confirmed by Stellar's validators after 13.6](docs/media/bridge.png)
+
+```sh
+pnpm install
+pnpm demo        # http://127.0.0.1:7100
+```
+
+- **Fast.** Of 15 recorded testnet transfers approved by the signers, twelve took 3.5 to 7.1 s. The other three took 10.4 to 13.7 s.
+- **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
+- **Checked by Stellar's own validators.** About 14 seconds after a transfer leaves Stellar, the Monad contract has checked their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
+- **Stops itself.** We robbed a throwaway copy of the earlier contracts with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
+
+Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC3RB2KFURZW3JCLQFHX37NJOQJHTRMUE4EIY5HKBULABGY4OK7VBBEO) · [Monad testnet](https://testnet.monadscan.com/address/0xe4e5635713646a41a75bbaae7d82fa6693ab15b8) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)
+
+**What is not real yet:** test tokens on test networks, one person running all three signers on one machine ([you can run one](docs/rail/OPERATOR.md)), and no audit. Sending needs the deployment's keys, which are not in the repository; without them `pnpm demo` shows the recorded transfers and reads both chains live. Design, attacks tried and weak points: [`docs/rail/README.md`](docs/rail/README.md).
+
+**What comes next:** a [ZK prover](docs/rail/PROOF.md#what-comes-next), so the validators' check stays affordable with mainnet's many validators. Not built yet.
+
+**When it was built:** the checks are earlier work, from 22 November to 7 December 2026. The bridge (`contracts/rail`, `contracts/rail-evm`, `packages/rail`, `fixtures/rail` and its web page) was started and built on 26 December 2026.
+
+## Signed certificates
+
 **A market can now refuse a token whose readiness report nobody has signed.** The kit checks a token and writes a sealed report. A reviewer signs that exact report on Stellar, until a date. A market contract then turns away any token with no signed report, an expired or revoked one, or more failures than it accepts. Hide one failure in the report and it no longer matches what was signed.
 
 **Entry for Stellar Hacks: Full Orbit.** Stellar testnet only, not audited.
 
 ```sh
-pnpm install
 pnpm demo:certificate   # checks the certificate, then tries to get round it; no keys needed
 ```
 
@@ -34,9 +59,9 @@ Certificate contract: [`CBUXUBKA6AKLUX6CRGVVV72U4OM6FXZLV2JKWB5KJNJ7HMQANR22ITXI
 
 **New since the event opened on 14 December 2026:** the certificate contract, the demo markets, the demo and its [page](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/certificate). The checks and reports below are earlier work.
 
-## The checks behind the report
+## The checks
 
-The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and auditors of tokenized assets on Stellar. It walks one token through five questions and records the answer to each as evidence that can be re-checked:
+The checks are for issuers, transfer agents and auditors. The kit walks one token through five questions and records the answer to each as evidence that can be re-checked:
 
 | # | Question | Tool |
 |---|---|---|
@@ -55,7 +80,7 @@ The Issuer Readiness Kit is open-source tooling for issuers, transfer agents and
 
 **[Open the sample report](https://queency-mimi.github.io/issuer-readiness-kit/#/demo/overview)** · [Watch the one-minute walkthrough](docs/media/demo.mp4) · [Demo script](DEMO.md) · [What works and what does not](docs/releases/0.2.0.md)
 
-**Contents:** [The checks behind the report](#the-checks-behind-the-report) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
+**Contents:** [The bridge](#the-bridge) · [Signed certificates](#signed-certificates) · [The checks](#the-checks) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Try it](#try-it) · [Status](#status) · [Working on the kit](#working-on-the-kit) · [Evidence pack](#one-command-one-evidence-pack) · [Console](#console) · [Recorded tokens](#recorded-tokens) · [Layout](#repository-layout) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [License](#license)
 
 ## Who it is for
 
@@ -165,9 +190,9 @@ wallet, nothing sent. See [web/README.md](web/README.md).
 ```
 packages/    TypeScript packages (one pnpm workspace); canonical/ is the shared hash format
 crates/      Rust crates (one Cargo workspace)
-contracts/   Soroban contracts (separate Cargo workspace; soroban-sdk pins differ)
+contracts/   Soroban contracts (separate Cargo workspaces; soroban-sdk pins differ) and the EVM side of the bridge
 fork-test/   fork tests (separate Cargo workspace; soroban-sdk 29)
-web/         web console for the five checks
+web/         web page for the bridge and the five checks
 fixtures/    recorded testnet and mainnet evidence, each file with provenance
 schemas/     published JSON Schemas
 scripts/     repository-wide and per-tool scripts
@@ -178,7 +203,8 @@ Code lives in `packages/` and `crates/`, prefixed with the tool name. Everything
 
 ## Documentation
 
-- [`DEMO.md`](DEMO.md): demo script
+- [`docs/rail/README.md`](docs/rail/README.md): the bridge, its design, attacks tried and weak points
+- [`DEMO.md`](DEMO.md): demo script for the checks
 - [`docs/releases/`](docs/releases/): release notes
 - [`MILESTONES.md`](MILESTONES.md): roadmap to the MVP and beyond
 - [`docs/README.md`](docs/README.md): documentation index

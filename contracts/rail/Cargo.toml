@@ -1,0 +1,34 @@
+[package]
+name = "irk-rail"
+description = "Burn-and-mint rail for a classic Stellar asset: the Stellar side. Testnet only, not audited."
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.91"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+# hazmat-address: a signed message carries 32 raw bytes plus a type tag, and the exact address is rebuilt from both.
+soroban-sdk = { version = "=25.3.2", features = ["hazmat-address"] }
+
+[dev-dependencies]
+soroban-sdk = { version = "=25.3.2", features = ["testutils", "hazmat-address"] }
+k256 = { version = "0.13", features = ["ecdsa"] }
+serde_json = "1"
+hex = "0.4"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[workspace]

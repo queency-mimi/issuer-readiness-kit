@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { PACKS, SECTION_NAMES, TOKEN_NAMES, type SectionId } from "./data.ts";
 import { href, parseRoute, type Route, type View } from "./route.ts";
 import { AppShell, GateBadge } from "./ui/kit";
+import { BridgeView } from "./views/Bridge.tsx";
 import { CertificateView } from "./views/Certificate.tsx";
 import { CheckView } from "./views/Check.tsx";
 import { LiveView } from "./views/Live.tsx";
@@ -12,7 +13,7 @@ import { SectionView } from "./views/Section.tsx";
 
 const TOKENS = Object.keys(PACKS);
 
-const NAV: [View, string][] = [["check", "Check an asset"], ["overview", "Sample report"], ...(Object.entries(SECTION_NAMES) as [SectionId, string][]), ["pack", "Evidence pack"], ["certificate", "Signed certificate"], ["live", "Live testnet"]];
+const NAV: [View, string][] = [["bridge", "Bridge"], ["check", "Check an asset"], ["overview", "Sample report"], ...(Object.entries(SECTION_NAMES) as [SectionId, string][]), ["pack", "Evidence pack"], ["certificate", "Signed certificate"], ["live", "Live testnet"]];
 
 function useRoute(): Route {
   const [route, setRoute] = useState(() => parseRoute(location.hash, TOKENS));
@@ -32,7 +33,7 @@ export function App() {
   const pack = PACKS[route.token]!;
   return (
     <AppShell
-      project={{ name: "Issuer Readiness Kit", code: "SIK", family: "Stellar tokenized assets", href: "#/check" }}
+      project={{ name: "Issuer Readiness Kit", code: "SIK", family: "Stellar tokenized assets", href: "#/bridge" }}
       gates={
         <>
           <GateBadge kind="unaudited" />
@@ -41,7 +42,7 @@ export function App() {
       }
       nav={NAV.map(([view, label]) => ({ label, href: href({ ...route, view }), active: view === route.view }))}
     >
-      {route.view !== "live" && route.view !== "check" && route.view !== "certificate" && (
+      {route.view !== "live" && route.view !== "check" && route.view !== "bridge" && route.view !== "certificate" && (
         <label className="mb-4 flex items-center gap-2 text-sm text-ink-2">
           Sample token
           <select
@@ -59,7 +60,9 @@ export function App() {
           </select>
         </label>
       )}
-      {route.view === "check" ? (
+      {route.view === "bridge" ? (
+        <BridgeView />
+      ) : route.view === "check" ? (
         <CheckView network={route.network ?? "mainnet"} asset={route.asset} />
       ) : route.view === "overview" ? (
         <Overview pack={pack} route={route} />

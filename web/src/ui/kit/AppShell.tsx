@@ -232,7 +232,7 @@ export function AppShell({
           )}
         >
           <p>
-            This console signs and sends nothing. Mainnet is read-only. DTC-shaped, not DTC-certified.
+            Your browser holds no key and signs nothing. Mainnet is read-only. DTC-shaped, not DTC-certified.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {footer}

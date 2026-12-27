@@ -1,0 +1,81 @@
+{
+  "schema": "irk.rail-deployment/1",
+  "disclaimer": "DEMO-ONLY. Testnet, not audited, not for value. All three signers are run by one operator.",
+  "asset": "RAIL:GCOSA6B7LUA7GEJE3NHAYQNQZDCIESNF2YCUONS3HRZ3T25Z7VI2AZV2",
+  "createdAt": "2026-12-26T14:37:01.069Z",
+  "stellar": {
+    "passphrase": "Test SDF Network ; September 2015",
+    "rail": "CBJIZWJGMZIPHJADF6EWGMZZBNZSTDFO6ZQ7CQ3GJN6J2DXIAN43D53L",
+    "token": "CBQ74XOUCQIH52KIYSDAV534RWDIGWXVW7YDMCLTHWEDX5GYP3GSGYD6"
+  },
+  "evm": {
+    "chainId": 10143,
+    "rail": "0xacf590cfecbcdcd4efcf2c3feb81d33929d4e9c4",
+    "token": "0x1323BBc7F47d6Cdf7D4751E952a86ACBd2d4DBEe"
+  },
+  "threshold": 2,
+  "signers": [
+    "0x852c3b65F176284bba409F5939aA79e1762fdA9B",
+    "0xA3C5BD211C0794dEc671986b6Ab1595a1553CC4A",
+    "0xf8F1d6794De3C1a7cc8C712Fc928B0DbCfb06ca3"
+  ],
+  "accounts": {
+    "issuer": "GCOSA6B7LUA7GEJE3NHAYQNQZDCIESNF2YCUONS3HRZ3T25Z7VI2AZV2",
+    "owner": "GB6W7S6FZPNPLOEOMYD7G3ROY4E6XNGCUHPRTM3SACBYEXQRHHAERXJU",
+    "alice": "GCYZHLLIZ2AXQG4NXDBJ6VDH3ZPVLFQJDE3YIK7MDGAKPDZEKYGAJNJG",
+    "evmOwner": "0x0E6d6c85dB6F9059AF57a9c60fe639Bc959e443D",
+    "evmAlice": "0xeeBFaA7c4CeaE2d5A2d7C1F98d4755865D940f20"
+  },
+  "transactions": [
+    {
+      "purpose": "gas money for alice",
+      "chain": "evm",
+      "hash": "0xe69b49dab4a346d4b8cd29591efa9062cc0c30d10e1926b55e3a3d563972c5e2"
+    },
+    {
+      "purpose": "gas money for guardian",
+      "chain": "evm",
+      "hash": "0x76af357c38ea250c7a6b12b8b937154097b53dd7c644cd12130ca4ca5c46fd02"
+    },
+    {
+      "purpose": "allow freeze and clawback, then issue 100000 to alice",
+      "chain": "stellar",
+      "hash": "48ec996226c8121c6746cada693256d57f4d38ecb7c90f20735fa80b2888dddb"
+    },
+    {
+      "purpose": "deploy the asset contract",
+      "chain": "stellar",
+      "hash": "237a68b6ea8f06cef2bf27203a81ea951443448bab910c270f936b163a9e20ac"
+    },
+    {
+      "purpose": "upload the rail",
+      "chain": "stellar",
+      "hash": "ef5148f1c57fa7ad8357041d602ca0595cd73c0018c749b598e9293b34bab8e3"
+    },
+    {
+      "purpose": "deploy the rail",
+      "chain": "stellar",
+      "hash": "bfcef3d21aa34105096f417bb314ef937de4b74b38f9e1423951019767a7dada"
+    },
+    {
+      "purpose": "deploy the rail and its token",
+      "chain": "evm",
+      "hash": "0xe5f39c9499361ffa96417e611e070ece8d2204a3843dcf7b5f25bd2bb3e19a89"
+    },
+    {
+      "purpose": "link the EVM rail",
+      "chain": "stellar",
+      "hash": "a7dee8e59a57034469162c181b9c863c025a457e8d50a2de77e7707635c20803"
+    },
+    {
+      "purpose": "link the Stellar rail",
+      "chain": "evm",
+      "hash": "0xd5a6280ae005a251e2ba61dbb69bd6512753e6e16d1e5f7e8215ae4b67f6801b"
+    },
+    {
+      "purpose": "give the rail the mint right",
+      "chain": "stellar",
+      "hash": "bd67831ce4a8678ca2bb174509f4e74f32b4ab257abc318f8d324b61ab14d11d"
+    }
+  ]
+}

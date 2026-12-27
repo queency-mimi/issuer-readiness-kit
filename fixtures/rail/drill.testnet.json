@@ -1,0 +1,22 @@
+{
+  "schema": "irk.rail-drill/1",
+  "disclaimer": "A SIMULATED THEFT by the project on its own throwaway testnet deployment (deployment.drill.json), using its own signer keys. One run. Seconds are from submitting the forged mint. The deployment is left paused, with 500 unbacked test tokens.",
+  "date": "2026-12-26",
+  "theft": {
+    "seconds": 0.6,
+    "hash": "0x8ee6bb9f9553306b7a6a8573898b04d1b0dda94363e2ad17e82e5a69536d9153"
+  },
+  "alarm": {
+    "seconds": 6.6,
+    "reason": "mint 1798295829792 on evm has no burn on stellar"
+  },
+  "monadPaused": {
+    "seconds": 9.3,
+    "hash": "0x80980c7597c35f82ceb76d87b535cfff598ebfc5b9c3cfe9987594520186058c"
+  },
+  "stellarPaused": {
+    "seconds": 13.8,
+    "hash": "649f0bc162cf681e8aa96d0c073b590980da17e0751c569be677e8e98c8eb864"
+  },
+  "secondTheft": "refused, IsPaused (simulated)"
+}

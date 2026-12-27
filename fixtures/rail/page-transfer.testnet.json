@@ -1,0 +1,43 @@
+{
+  "schema": "irk.rail-page-transfer/1",
+  "note": "A transfer sent from the web page on 27 December 2026, as the demo server reported it. preparingMs was measured in the page, and the time of the proven step is the one the page showed. The demo film replays it at its real speed, without cuts.",
+  "at": "2026-12-27T14:07:53.148Z",
+  "preparingMs": 675,
+  "transfer": {
+    "id": 4,
+    "direction": "to-evm",
+    "amount": "5",
+    "state": "done",
+    "ms": 6378,
+    "steps": [
+      {
+        "name": "burned",
+        "hash": "62f1b9330cee392cef03c7150496076d0bc7b32fc20917b1316647b9d5370b15",
+        "nonce": "11",
+        "ms": 5099
+      },
+      {
+        "name": "approved",
+        "signers": [
+          "0x373a367591e33d2343ef97f98e028c20e6b8feb1",
+          "0x806b9524c045a7697939eae45a9accf1e3cefcc7"
+        ],
+        "ms": 5741
+      },
+      {
+        "name": "arrived",
+        "hash": "0x02a91ff948861f6e3eaafcd0c768b94d0de3b27c124afac405c07361bea5266d",
+        "ms": 6378
+      },
+      {
+        "name": "final",
+        "ms": 6986
+      },
+      {
+        "name": "proven",
+        "hash": "0x09c562bf6acaa5f9ad1975ad14d722c519b72b12430855eeba3827d626b1eee2",
+        "ms": 13600
+      }
+    ]
+  }
+}

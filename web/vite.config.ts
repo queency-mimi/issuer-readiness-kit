@@ -7,5 +7,5 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "./",
-  server: { fs: { allow: [".."] } },
+  server: { fs: { allow: [".."] }, proxy: { "/api": "http://127.0.0.1:7100" } },
 });

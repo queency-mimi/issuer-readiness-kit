@@ -54,6 +54,9 @@ jobs:
             fork-test
             contracts/rwa-demo
             contracts/readiness-certificate
+            contracts/rail
+
+      - uses: foundry-rs/foundry-toolchain@v1
 
       - run: pnpm install --frozen-lockfile
 
