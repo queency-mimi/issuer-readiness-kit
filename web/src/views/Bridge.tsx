@@ -11,7 +11,7 @@ const CHAINS = { "to-evm": ["Stellar", "Monad"], "to-stellar": ["Monad", "Stella
 const DIRECTIONS: Direction[] = ["to-evm", "to-stellar"];
 const link = (hash: string) => (hash.startsWith("0x") ? `https://testnet.monadscan.com/tx/${hash}` : `https://stellar.expert/explorer/testnet/tx/${hash}`);
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
-/** Proofs take minutes, and tenths of a second say nothing there. */
+/** Past a minute, tenths of a second say nothing. */
 const lapse = (ms: number) => {
   const whole = Math.round(ms / 1000);
   return whole < 60 ? `${seconds(ms)} s` : `${Math.floor(whole / 60)} min ${whole % 60} s`;
@@ -124,7 +124,7 @@ function Mover({ desk, onChange }: { desk: DeskStatus | null | undefined; onChan
     };
   }, [running, transfer?.id, onChange]);
 
-  // The tokens have arrived; the validators' confirmation follows minutes later.
+  // The tokens have arrived; the validators' confirmation follows.
   const unconfirmed = transfer?.state === "done" && transfer.direction === "to-evm" && !transfer.steps.some((s) => s.name === "proven");
   useEffect(() => {
     if (!unconfirmed) return;
@@ -137,9 +137,9 @@ function Mover({ desk, onChange }: { desk: DeskStatus | null | undefined; onChan
             setTransfer(next);
             onChange();
           },
-          () => {}, // asked again in five seconds
+          () => {}, // asked again in a second
         ),
-      5_000,
+      1_000,
     );
     return () => {
       open = false;
@@ -262,7 +262,7 @@ function Mover({ desk, onChange }: { desk: DeskStatus | null | undefined; onChan
               <StepLine
                 n={4}
                 word="Stellar's validators confirm it"
-                detail={proven ? "Monad checked their signatures itself." : arrived ? "They publish their signatures every few minutes. Your tokens are already there." : "Monad checks their signatures, not our word."}
+                detail={proven ? "Monad checked their signatures itself." : arrived ? "This takes a few seconds more. Your tokens are already there." : "Monad checks their signatures, not our word."}
                 step={proven}
                 active={!!arrived && !proven}
               />

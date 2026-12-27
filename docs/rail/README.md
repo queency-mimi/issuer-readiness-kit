@@ -10,22 +10,23 @@ A USDT0 transfer from Stellar to Monad took its sender about 30 minutes, because
 
 ## Measured
 
-Every transfer in [`fixtures/rail/transfers.testnet.json`](../../fixtures/rail/transfers.testnet.json), from submitting the burn to seeing the mint, with everything on one laptop on 26 December 2026:
+Every transfer in [`fixtures/rail/transfers.testnet.json`](../../fixtures/rail/transfers.testnet.json), from submitting the burn to seeing the mint, with everything on one laptop on 26 and 27 December 2026:
 
 | Direction | Transfers | Seconds to arrive | Confirmed by Stellar's validators |
 |---|---|---|---|
-| Stellar to Monad | 7 | 3.5 to 5.7, and two of 12.7 and 13.7 | after 38 to 334 s |
+| Stellar to Monad, votes heard live | 4 | 4.9 to 6.4, and one of 10.4 | 13.2 to 14.8 s after sending |
+| Stellar to Monad, votes from the archives | 7 | 3.5 to 5.7, and two of 12.7 and 13.7 | 38 to 334 s after the burn |
 | Stellar to Monad, signers switched off | 1 | 104 | the same moment |
 | Monad to Stellar | 4 | 5.3 to 7.1 | no, signers only |
 
-In the 12.7 s transfer a Stellar provider did not answer the signers within three seconds. How long the confirmation takes depends on when the validators next publish, about every five minutes. The 14 transfers of the bridge before this, up to 18.8 s, are in [`transfers.v1.json`](../../fixtures/rail/transfers.v1.json). The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
+In the 10.4 s and 12.7 s transfers a Stellar provider did not answer the signers within three seconds. The first seven had to wait for the validators' archives, which are written about every five minutes. The prover now listens to the validators directly and uses the archives only as a backup. The 14 transfers of the bridge before this, up to 18.8 s, are in [`transfers.v1.json`](../../fixtures/rail/transfers.v1.json). The clock starts when the burn is submitted. Preparing the transaction before that usually takes under a second, and took about six once.
 
 ## How it works
 
 1. **Burn.** The holder calls `burn` on the source chain. The contract stores the full message under the next number.
 2. **Approve.** Three signers are asked "did burn N happen?", never "sign this". Each looks it up itself, in final state only, checks every field against what it was configured with, and signs. Two signatures are enough.
 3. **Mint.** Anyone can deliver the message and signatures. The destination checks the signers, source contract, token, destination and cap, records the number, and mints. A number mints once.
-4. **Confirm, Stellar to Monad only.** Minutes later the Monad contract checks the signatures of Stellar's own validators over the same burn. Until then the amount counts against the cap. See [`PROOF.md`](PROOF.md).
+4. **Confirm, Stellar to Monad only.** Seconds later the Monad contract checks the signatures of Stellar's own validators over the same burn. Until then the amount counts against the cap. See [`PROOF.md`](PROOF.md).
 
 | Part | Where |
 |---|---|

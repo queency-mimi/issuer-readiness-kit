@@ -12,16 +12,16 @@ Open-source tooling for issuers of tokenized assets on Stellar, in two parts: a 
 
 ## The bridge
 
-![A transfer from Stellar to Monad that arrived in 5.7 seconds and was then confirmed by Stellar's validators](docs/media/bridge.png)
+![A transfer from Stellar to Monad that arrived in 6.4 seconds and was confirmed by Stellar's validators after 13.6](docs/media/bridge.png)
 
 ```sh
 pnpm install
 pnpm demo        # http://127.0.0.1:7100
 ```
 
-- **Fast.** Of 11 recorded testnet transfers approved by the signers, nine took 3.5 to 7.1 s. The other two took 12.7 s and 13.7 s.
+- **Fast.** Of 15 recorded testnet transfers approved by the signers, twelve took 3.5 to 7.1 s. The other three took 10.4 to 13.7 s.
 - **Nothing to rob in the middle.** Tokens are burned and minted, never locked in a pool. Two of three signers must each find the burn themselves.
-- **Checked by Stellar's own validators.** Within minutes of a transfer from Stellar, the Monad contract checks their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
+- **Checked by Stellar's own validators.** About 14 seconds after a transfer leaves Stellar, the Monad contract has checked their signatures over the burn itself. With every signer switched off, [the tokens still arrive](docs/rail/PROOF.md). Stellar to Monad only.
 - **Stops itself.** We robbed a throwaway copy of the earlier contracts with our own signer keys. The watcher paused both chains 13.8 s later, with nobody touching it.
 
 Contracts: [Stellar testnet](https://stellar.expert/explorer/testnet/contract/CC3RB2KFURZW3JCLQFHX37NJOQJHTRMUE4EIY5HKBULABGY4OK7VBBEO) · [Monad testnet](https://testnet.monadscan.com/address/0xe4e5635713646a41a75bbaae7d82fa6693ab15b8) · [every transfer](fixtures/rail/transfers.testnet.json) · [the theft drill](fixtures/rail/drill.testnet.json)

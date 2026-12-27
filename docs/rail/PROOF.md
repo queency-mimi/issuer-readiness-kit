@@ -9,7 +9,7 @@ The signers are fast, but you have to trust them. This is the part that does not
 | | Fast lane, `mint` | Proof lane, `prove` |
 |---|---|---|
 | Who vouches for the burn | Two of the rail's three signers | Two of Stellar's three testnet validators |
-| Time | Seconds | Up to about six minutes, because validators publish every 64 ledgers |
+| Time | Seconds | About 14 seconds. Up to about six minutes if the votes have to come from the archives |
 | Limit | 10,000 tokens **in total** until proven | 10,000 per hour |
 
 Every fast transfer is meant to be proven afterwards. What that changes:
@@ -20,7 +20,9 @@ Every fast transfer is meant to be proven afterwards. What that changes:
 
 If nobody submits proofs, the fast lane stops once the cap is used. Anyone can submit them, and a false one is refused. The demo's prover has a key that only pays gas. It gives the signers a minute before it mints in their place.
 
-Tried on 26 December 2026, both in [`proofs.testnet.json`](../../fixtures/rail/proofs.testnet.json): 20 tokens arrived through the signers and were proven 120 seconds after the burn. Then all signers were switched off, and 30 tokens were minted by proof alone, 104 seconds after the burn. Each proof was about 55 KB and cost about 1.8 million gas. The demo's own prover then confirmed six more transfers without help, 38 to 334 seconds after their burns.
+Tried on 26 December 2026, both in [`proofs.testnet.json`](../../fixtures/rail/proofs.testnet.json): 20 tokens arrived through the signers and were proven 120 seconds after the burn. Then all signers were switched off, and 30 tokens were minted by proof alone, 104 seconds after the burn. Each proof was about 55 KB and cost about 1.8 million gas; later ones cost up to 2.6 million. The demo's own prover then confirmed six more transfers without help, 38 to 334 seconds after their burns, waiting for the archives.
+
+On 27 December 2026 the prover began to listen to the validators directly, and four transfers were confirmed 13.2 to 14.8 seconds after they were sent.
 
 ## What the contract checks
 
@@ -37,6 +39,14 @@ Results are read from the first byte, in order, and never searched. The sender o
 
 There is no ZK proof yet. For a few validators, checking the signatures directly is simpler, and there is no prover to trust or run.
 
+## Where the evidence comes from
+
+- **The ledgers** come from any Stellar RPC provider's `getLedgers`, seconds after they close. That feed has a place for the validators' votes, but it was empty at both providers we asked.
+- **The votes** come from the validators. The prover joins the testnet network as an ordinary peer that only listens, and hears each final vote as the ledger closes.
+- **The archives** hold the same votes, about five minutes apart. The prover turns to them when nothing was heard within a minute.
+
+None of these is trusted. A wrong ledger or a forged vote makes a proof the contract refuses. If the validators stop accepting such peers, or move to a newer peer protocol, confirmation falls back to minutes.
+
 ## What you still trust
 
 - **Stellar's testnet validators.** There are three, and the Stellar Development Foundation runs all of them. Mainnet has far more, run by many organisations, and would need a verifier that counts organisations. This one does not.
@@ -50,17 +60,14 @@ This is not the first light client of Stellar. [Externalize](https://github.com/
 
 ## What comes next
 
-Neither of these is built.
-
-- **A ZK prover, for mainnet.** Checking every signature directly is fine for three validators and costs more with each one added. A ZK proof would let Monad check one short proof instead. It would not be faster: the validators' signatures are still needed first, and making the proof takes time.
-- **Faster confirmation.** Most of the wait is for the validators' archives, which are published about every five minutes. Validators send the same signatures to each other as each ledger closes, so a prover running its own Stellar node might collect them within seconds. We have not tried it.
+**A ZK prover, for mainnet.** It is not built. Checking every signature directly is fine for three validators and costs more with each one added. A ZK proof would let Monad check one short proof instead. It would not be faster: the validators' signatures are still needed first, and making the proof takes time.
 
 ## Try it
 
 ```sh
 pnpm --filter @sik/rail run signers                 # in another terminal, for the fast lane
 pnpm --filter @sik/rail run transfer to-evm 20
-pnpm --filter @sik/rail run prove HASH_OF_THE_BURN   # needs no signer
+pnpm --filter @sik/rail run prove HASH_OF_THE_BURN   # needs no signer; waits for the archives if it was not listening
 ```
 
 The keys of this copy are not in the repository; `deploy` makes your own. The tests need no keys and run on a real burn and its real signatures: `cd contracts/rail-evm && forge test`.

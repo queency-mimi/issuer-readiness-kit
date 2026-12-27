@@ -79,7 +79,7 @@ export function makeDesk({ move, amount, perHour, now = Date.now, log = () => {}
       const e = all[id - 1];
       return e ? view(e) : null;
     },
-    /** Stellar's validators confirmed a burn, minutes after its tokens arrived. */
+    /** Stellar's validators confirmed a burn, after its tokens arrived. */
     proven(burn: string, hash: string) {
       const e = all.find((x) => x.transfer.steps.some((s) => s.name === "burned" && s.hash === burn));
       if (!e || e.submitted === null || e.transfer.steps.some((s) => s.name === "proven")) return;

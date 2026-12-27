@@ -5,7 +5,8 @@
 //
 // Validators never sign the header of ledger N itself. It is only confirmed by a later ledger, whose transaction set
 // names the header before it. A verifier that stops at ledger N can be shown false results.
-// Everything here comes from the validators' public archives and is untrusted: the contract checks all of it again.
+// Everything here comes from the validators' public archives, or live from live.ts, and is untrusted: the contract
+// checks all of it again.
 import { createHash, createPublicKey, verify as verifySignature } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { StrKey, xdr } from "@stellar/stellar-sdk";
@@ -77,7 +78,14 @@ export interface Ledger {
   header: Buffer;
   txSet: Buffer;
   results: Buffer;
-  votes: { node: Buffer; statement: Buffer; signature: Buffer }[];
+  votes: VoteBytes[];
+}
+
+/** One validator's signed SCP statement. */
+export interface VoteBytes {
+  node: Buffer;
+  statement: Buffer;
+  signature: Buffer;
 }
 
 const records = (b: Buffer): Buffer[] => {
@@ -131,6 +139,10 @@ const signedBytes = (t: Trust, node: Uint8Array, statement: Uint8Array): Buffer 
 const isSigned = (t: Trust, node: Uint8Array, statement: Uint8Array, signature: Uint8Array): boolean =>
   verifySignature(null, signedBytes(t, node, statement), createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), node]), format: "der", type: "spki" }), signature);
 
+/** A final vote by one of the trusted validators, with a good signature. */
+export const isExternalize = (t: Trust, v: VoteBytes): boolean =>
+  t.validators.some((k) => v.node.equals(k)) && v.statement.readUInt32BE(8) === EXTERNALIZE && isSigned(t, v.node, v.statement, v.signature);
+
 /** How far past the burn to look for a small transaction set. Each step costs one more header. */
 const REACH = 16;
 
@@ -149,7 +161,7 @@ export function buildProof(ledgers: Map<number, Ledger>, burn: BurnPlace, t: Tru
     if (!l) break;
     const good = l.votes
       .map((v) => ({ ...v, validator: t.validators.findIndex((k) => v.node.equals(k)) }))
-      .filter((v) => v.validator >= 0 && v.statement.readUInt32BE(8) === EXTERNALIZE && isSigned(t, v.node, v.statement, v.signature))
+      .filter((v, i, all) => isExternalize(t, v) && all.findIndex((o) => o.validator === v.validator) === i)
       .sort((a, b) => a.validator - b.validator)
       .slice(0, t.threshold);
     const size = l.txSet.length + headers.reduce((n, x) => n + x.length, 0);

@@ -11,3 +11,4 @@ export * from "./proof.ts";
 export * from "./operator.ts";
 export * from "./desk.ts";
 export * from "./desk-http.ts";
+export * from "./live.ts";
